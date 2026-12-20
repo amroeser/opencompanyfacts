@@ -1,0 +1,33 @@
+[project]
+name = "opencompanyfacts"
+version = "1.4.0"
+description = "A client library for accessing Open Company Facts API"
+authors = []
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9,<4.0"
+dependencies = [
+    "httpx>=0.20.0,<0.29.0",
+    "attrs>=22.2.0",
+    "python-dateutil>=2.8.0",
+]
+
+[project.scripts]
+ocf = "ocf_cli.cli:main"
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.build]
+# the generated client and the hand-written command-line client (ocf_cli survives a regeneration of opencompanyfacts/)
+includes = ["opencompanyfacts", "ocf_cli"]
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F", "I", "UP"]

@@ -1,0 +1,27 @@
+{
+ "id": "aixtron-se-2025",
+ "company": "AIXTRON SE",
+ "slug": "aixtron-se",
+ "country": "DE",
+ "report_fy": 2025,
+ "layout": "pdf-text-de",
+ "source": {
+  "filing_url": "http://www.aixtron.com/investoren/publikationen/2025/de/Gesch%C3%A4ftsbericht%202025.pdf",
+  "text_storage_key": "markdown/pdf/213ec68b36953c03ffceb07e8c1587cd34dfb4c4d36d36687900cd55318665a8-v0.2.md",
+  "converter": "pdfium-text",
+  "text_sha256": "fa38a0bc1f308e71670e9aad75c2239a838f59a14557d4994f1ebe0528860b29",
+  "pages": {
+   "IS": [
+    223
+   ],
+   "BS": [
+    225
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "223": "KONZERNABSCHLUSS\nKonzern-Gewinn-\tund\tVerlustrechnung\nin\tEUR\tTsd. Anhang 2025 2024\nUmsatzerlöse 3 556.552 633.159\nUmsatzkosten 3 334.187 370.688\nBruttoergebnis 222.365 262.471\nVertriebskosten 16.327 14.182\nAllgemeine\tVerwaltungskosten 32.142 31.870\nForschungs-\tund\tEntwicklungskosten 4 81.116 91.365\nSonstige\tbetriebliche\tErträge 5 20.430 8.954\nSonstige\tbetriebliche\tAufwendungen 6 12.919 2.775\nBetriebsergebnis 100.291 131.233\nFinanzerträge 943 1.389\nFinanzaufwendungen 799 429\nFinanzergebnis 8 144 960\nErgebnis\tvor\tSteuern 100.435 132.193\nErtragsteuern 9 15.182 25.945\nKonzernjahresüberschuss 85.253 106.248\nDavon:\nAnteil\tder\tAktionäre\tder\tAIXTRON\tSE 85.227 106.283\nNicht\tbeherrschende\tAnteile 26 -35\nUnverwässertes\tErgebnis\tje\tAktie\tEUR 20 0,76 0,94\nVerwässertes\tErgebnis\tje\tAktie\tEUR 20 0,76 0,94\nErläuterungen\tsiehe\tAnhang\tzum\tKonzernabschluss.\nKONZERNABSCHLUSS\n\n223\nAIXTRON\tGESCHÄFTSBERICHT\t2025",
+  "225": "Konzern-Bilanz\nin\tEUR\tTsd. Anhang 31.12.25 31.12.24\nAktiva\nSachanlagen 11 \t 241.873\t \t 226.915\nGeschäfts-\tund\tFirmenwerte 12 \t 71.616\t \t 73.488\nSonstige\timmaterielle\tVermögenswerte 12 \t 6.085\t \t 7.442\nSonstige\tlangfristige\tVermögenswerte 13 \t 8.594\t \t 3.794\nSonstige\tlangfristige\tfinanzielle\tVermögenswerte 13 \t 381\t \t 675\nLatente\tSteueransprüche 14 \t 27.275\t \t 34.739\nSumme\tlangfristige\tVermögenswerte \t 355.824\t \t 347.053\nVorräte 15 \t 283.587\t \t 369.123\nForderungen\taus\tLieferungen\tund\tLeistungen 16 \t 130.660\t \t 193.370\nForderungen\taus\tlaufenden\tSteuern 10 \t 6.507\t \t 120\nSonstige\tkurzfristige\tVermögenswerte 16 \t 38.596\t \t 44.123\nSonstige\tfinanzielle\tVermögenswerte 17 \t 116.468\t \t 511\nZahlungsmittel\tund\tZahlungsmitteläquivalente 18 \t 108.141\t \t 64.087\nSumme\tkurzfristige\tVermögenswerte \t 683.959\t \t 671.334\nSumme\tAktiva \t 1.039.783\t \t 1.018.387\nPassiva\nAusgegebenes\tKapital 19 \t 112.786\t \t 112.672\nKapitalrücklage \t 403.583\t \t 400.115\nAndere\tRücklagen\tinkl.\tKonzernjahresüberschuss \t 395.090\t \t 326.776\nUnterschiedsbetrag\taus\tWährungsumrechnung \t -1.233\t \t 8.302\nEigenkapital\tder\tAktionäre\tder\tAIXTRON\tSE \t 910.226\t \t 847.865\nNicht\tbeherrschende\tAnteile \t 181\t \t 178\nSumme\tEigenkapital \t 910.407\t \t 848.043\nLangfristige\tVerbindlichkeiten 27 \t 2.909\t \t 3.512\nSonstige\tlangfristige\tRückstellungen 23 \t 3.540\t \t 2.743\nLatente\tSteuerschulden 14 \t 984\t \t 1.204\nSumme\tlangfristige\tSchulden \t 7.433\t \t 7.459\nVerbindlichkeiten\taus\tLieferungen\tund\tLeistungen 24 \t 33.554\t \t 33.853\nErhaltene\tAnzahlungen 26 \t 44.457\t \t 81.719\nKurzfristige\tRückstellungen 23 \t 27.198\t \t 33.417\nSonstige\tkurzfristige\tVerbindlichkeiten 24 \t 7.607\t \t 5.529\nVerbindlichkeiten\taus\tlaufenden\tSteuern 10 \t 9.127\t \t 8.367\nSumme\tkurzfristige\tSchulden \t 121.943\t \t 162.885\nSumme\tSchulden \t 129.376\t \t 170.344\nSumme\tPassiva \t 1.039.783\t \t 1.018.387\nErläuterungen\tsiehe\tAnhang\tzum\tKonzernabschluss.\nKONZERNABSCHLUSS\n\n225\nAIXTRON\tGESCHÄFTSBERICHT\t2025"
+ }
+}

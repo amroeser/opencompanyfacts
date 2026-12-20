@@ -1,0 +1,2360 @@
+[
+ {
+  "id": "airbus-se-2025-IS-2025",
+  "doc": "airbus-se-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-en",
+  "country": "NL",
+  "expected": {
+   "net_income": {
+    "value": 4960000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "MINO79WLOO247M1IL051-2025-12-31-ESEF-NL-0",
+     "url": "https://filings.xbrl.org/MINO79WLOO247M1IL051/2025-12-31/ESEF/NL/0/MINO79WLOO247M1IL051-2025-12-31-1-en/reports/ixbrlviewer.html",
+     "period_end": "2025-12-31"
+    }
+   },
+   "revenue": {
+    "value": 73420000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "MINO79WLOO247M1IL051-2025-12-31-ESEF-NL-0",
+     "url": "https://filings.xbrl.org/MINO79WLOO247M1IL051/2025-12-31/ESEF/NL/0/MINO79WLOO247M1IL051-2025-12-31-1-en/reports/ixbrlviewer.html",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "airbus-se-2025-IS-2024",
+  "doc": "airbus-se-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "NL",
+  "expected": {
+   "net_income": {
+    "value": 4078000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "MINO79WLOO247M1IL051-2024-12-31-ESEF-NL-0",
+     "url": "https://filings.xbrl.org/MINO79WLOO247M1IL051/2024-12-31/ESEF/NL/0/MINO79WLOO247M1IL051-2024-12-31-1-en/reports/ixbrlviewer.html",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 69230000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "MINO79WLOO247M1IL051-2024-12-31-ESEF-NL-0",
+     "url": "https://filings.xbrl.org/MINO79WLOO247M1IL051/2024-12-31/ESEF/NL/0/MINO79WLOO247M1IL051-2024-12-31-1-en/reports/ixbrlviewer.html",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "airbus-se-2025-BS-2025",
+  "doc": "airbus-se-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-en",
+  "country": "NL",
+  "expected": {
+   "total_assets": {
+    "value": 134939000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "MINO79WLOO247M1IL051-2025-12-31-ESEF-NL-0",
+     "url": "https://filings.xbrl.org/MINO79WLOO247M1IL051/2025-12-31/ESEF/NL/0/MINO79WLOO247M1IL051-2025-12-31-1-en/reports/ixbrlviewer.html",
+     "period_end": "2025-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 26184000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "MINO79WLOO247M1IL051-2025-12-31-ESEF-NL-0",
+     "url": "https://filings.xbrl.org/MINO79WLOO247M1IL051/2025-12-31/ESEF/NL/0/MINO79WLOO247M1IL051-2025-12-31-1-en/reports/ixbrlviewer.html",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "airbus-se-2025-BS-2024",
+  "doc": "airbus-se-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "NL",
+  "expected": {
+   "total_assets": {
+    "value": 129213000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "MINO79WLOO247M1IL051-2024-12-31-ESEF-NL-0",
+     "url": "https://filings.xbrl.org/MINO79WLOO247M1IL051/2024-12-31/ESEF/NL/0/MINO79WLOO247M1IL051-2024-12-31-1-en/reports/ixbrlviewer.html",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 19696000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "MINO79WLOO247M1IL051-2024-12-31-ESEF-NL-0",
+     "url": "https://filings.xbrl.org/MINO79WLOO247M1IL051/2024-12-31/ESEF/NL/0/MINO79WLOO247M1IL051-2024-12-31-1-en/reports/ixbrlviewer.html",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "fresenius-medical-care-2025-IS-2025",
+  "doc": "fresenius-medical-care-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": 1191267000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001104659-26-019005",
+     "url": "https://www.sec.gov/Archives/edgar/data/1333141/000110465926019005/0001104659-26-019005-index.htm",
+     "period_end": "2025-12-31"
+    }
+   },
+   "revenue": {
+    "value": 19627602000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001104659-26-019005",
+     "url": "https://www.sec.gov/Archives/edgar/data/1333141/000110465926019005/0001104659-26-019005-index.htm",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "fresenius-medical-care-2025-IS-2024",
+  "doc": "fresenius-medical-care-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": 740870000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001104659-25-016784",
+     "url": "https://www.sec.gov/Archives/edgar/data/1333141/000110465925016784/0001104659-25-016784-index.htm",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 19335909000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001104659-25-016784",
+     "url": "https://www.sec.gov/Archives/edgar/data/1333141/000110465925016784/0001104659-25-016784-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "fresenius-medical-care-2025-BS-2025",
+  "doc": "fresenius-medical-care-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 31002333000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001104659-26-019005",
+     "url": "https://www.sec.gov/Archives/edgar/data/1333141/000110465926019005/0001104659-26-019005-index.htm",
+     "period_end": "2025-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 14282809000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001104659-26-019005",
+     "url": "https://www.sec.gov/Archives/edgar/data/1333141/000110465926019005/0001104659-26-019005-index.htm",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "fresenius-medical-care-2025-BS-2024",
+  "doc": "fresenius-medical-care-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 33566579000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001104659-25-016784",
+     "url": "https://www.sec.gov/Archives/edgar/data/1333141/000110465925016784/0001104659-25-016784-index.htm",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 15768513000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001104659-25-016784",
+     "url": "https://www.sec.gov/Archives/edgar/data/1333141/000110465925016784/0001104659-25-016784-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "beiersdorf-2025-IS-2024",
+  "doc": "beiersdorf-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": 928000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "685f934e50956e1b266bf885fdf56c3932a96720a3dc281707ab4b352596e6cc",
+     "url": "https://www.beiersdorf.de/~/media/Beiersdorf/investors/financial-publication/2025/annual-report/Beiersdorf-annual-report-ka-2024.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 9850000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "685f934e50956e1b266bf885fdf56c3932a96720a3dc281707ab4b352596e6cc",
+     "url": "https://www.beiersdorf.de/~/media/Beiersdorf/investors/financial-publication/2025/annual-report/Beiersdorf-annual-report-ka-2024.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "beiersdorf-2025-BS-2024",
+  "doc": "beiersdorf-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 13011000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "685f934e50956e1b266bf885fdf56c3932a96720a3dc281707ab4b352596e6cc",
+     "url": "https://www.beiersdorf.de/~/media/Beiersdorf/investors/financial-publication/2025/annual-report/Beiersdorf-annual-report-ka-2024.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 8495000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "685f934e50956e1b266bf885fdf56c3932a96720a3dc281707ab4b352596e6cc",
+     "url": "https://www.beiersdorf.de/~/media/Beiersdorf/investors/financial-publication/2025/annual-report/Beiersdorf-annual-report-ka-2024.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "deutsche-bank-2025-IS-2024",
+  "doc": "deutsche-bank-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": 3505000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "2f96e77648bc3fa70a02ca075acbc3f380e3b806e31ff10db254ccf110afbd54",
+     "url": "https://investor-relations.db.com/files/documents/annual-reports/2024/Deutsche-Bank-AG-KA-KLB-ESEF-2024-12-31.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "deutsche-bank-2025-BS-2024",
+  "doc": "deutsche-bank-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 1387177000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "2f96e77648bc3fa70a02ca075acbc3f380e3b806e31ff10db254ccf110afbd54",
+     "url": "https://investor-relations.db.com/files/documents/annual-reports/2024/Deutsche-Bank-AG-KA-KLB-ESEF-2024-12-31.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 79432000000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "2f96e77648bc3fa70a02ca075acbc3f380e3b806e31ff10db254ccf110afbd54",
+     "url": "https://investor-relations.db.com/files/documents/annual-reports/2024/Deutsche-Bank-AG-KA-KLB-ESEF-2024-12-31.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "k-s-aktiengesellschaft-2025-IS-2024",
+  "doc": "k-s-aktiengesellschaft-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": -66500000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "96ef735dcafac01518f528b9db22767a3912049dd8dd8dea5f4263991bbe37eb",
+     "url": "https://www.kpluss.com/.downloads/ir/2025/kpluss-2024-12-31-de.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 3653100000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "96ef735dcafac01518f528b9db22767a3912049dd8dd8dea5f4263991bbe37eb",
+     "url": "https://www.kpluss.com/.downloads/ir/2025/kpluss-2024-12-31-de.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "k-s-aktiengesellschaft-2025-BS-2024",
+  "doc": "k-s-aktiengesellschaft-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 9353500000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "96ef735dcafac01518f528b9db22767a3912049dd8dd8dea5f4263991bbe37eb",
+     "url": "https://www.kpluss.com/.downloads/ir/2025/kpluss-2024-12-31-de.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 6216300000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "96ef735dcafac01518f528b9db22767a3912049dd8dd8dea5f4263991bbe37eb",
+     "url": "https://www.kpluss.com/.downloads/ir/2025/kpluss-2024-12-31-de.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "sma-solar-technology-ag-2025-IS-2025",
+  "doc": "sma-solar-technology-ag-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-de",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": -181131000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "5d7fb8f382f63acc72c1cc74da2dd468cac722243035910bfd4fd06898b09bc4",
+     "url": "https://www.sma.de/fileadmin/content/global/Investor_Relations/Documents/Publications/Finanzberichte/2025/Geschaeftsbericht-SMA-Gruppe-2025-ESEF-Version.zip",
+     "period_end": "2025-12-31"
+    }
+   },
+   "revenue": {
+    "value": 1516015000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "5d7fb8f382f63acc72c1cc74da2dd468cac722243035910bfd4fd06898b09bc4",
+     "url": "https://www.sma.de/fileadmin/content/global/Investor_Relations/Documents/Publications/Finanzberichte/2025/Geschaeftsbericht-SMA-Gruppe-2025-ESEF-Version.zip",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "sma-solar-technology-ag-2025-IS-2024",
+  "doc": "sma-solar-technology-ag-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-de",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": -117728000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "9b67740b183651334ce6227055a0cdc846f120223e31b61467f90773cc0f9880",
+     "url": "https://www.sma.de/fileadmin/content/global/Investor_Relations/Documents/Publications/Finanzberichte/2024/Geschaeftsbericht-SMA-Gruppe-2024-ESEF-Version.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 1529999000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "9b67740b183651334ce6227055a0cdc846f120223e31b61467f90773cc0f9880",
+     "url": "https://www.sma.de/fileadmin/content/global/Investor_Relations/Documents/Publications/Finanzberichte/2024/Geschaeftsbericht-SMA-Gruppe-2024-ESEF-Version.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "sma-solar-technology-ag-2025-BS-2025",
+  "doc": "sma-solar-technology-ag-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-de",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 1305971000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "5d7fb8f382f63acc72c1cc74da2dd468cac722243035910bfd4fd06898b09bc4",
+     "url": "https://www.sma.de/fileadmin/content/global/Investor_Relations/Documents/Publications/Finanzberichte/2025/Geschaeftsbericht-SMA-Gruppe-2025-ESEF-Version.zip",
+     "period_end": "2025-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 365536000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "5d7fb8f382f63acc72c1cc74da2dd468cac722243035910bfd4fd06898b09bc4",
+     "url": "https://www.sma.de/fileadmin/content/global/Investor_Relations/Documents/Publications/Finanzberichte/2025/Geschaeftsbericht-SMA-Gruppe-2025-ESEF-Version.zip",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "sma-solar-technology-ag-2025-BS-2024",
+  "doc": "sma-solar-technology-ag-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-de",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 1541226000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "9b67740b183651334ce6227055a0cdc846f120223e31b61467f90773cc0f9880",
+     "url": "https://www.sma.de/fileadmin/content/global/Investor_Relations/Documents/Publications/Finanzberichte/2024/Geschaeftsbericht-SMA-Gruppe-2024-ESEF-Version.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 553316000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "9b67740b183651334ce6227055a0cdc846f120223e31b61467f90773cc0f9880",
+     "url": "https://www.sma.de/fileadmin/content/global/Investor_Relations/Documents/Publications/Finanzberichte/2024/Geschaeftsbericht-SMA-Gruppe-2024-ESEF-Version.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "aroundtown-sa-2025-IS-2025",
+  "doc": "aroundtown-sa-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-en",
+  "country": "LU",
+  "expected": {
+   "net_income": {
+    "value": 1127900000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "c247ca36e6788636233a65eb1fcb1a7f893eb0269c304d98d6fade60b0f9feb1",
+     "url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/529900H4DWG3KWMBMQ39-2025-12-31-1-en.zip",
+     "period_end": "2025-12-31"
+    }
+   },
+   "revenue": {
+    "value": 1543100000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "c247ca36e6788636233a65eb1fcb1a7f893eb0269c304d98d6fade60b0f9feb1",
+     "url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/529900H4DWG3KWMBMQ39-2025-12-31-1-en.zip",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "aroundtown-sa-2025-IS-2024",
+  "doc": "aroundtown-sa-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "LU",
+  "expected": {
+   "net_income": {
+    "value": 309300000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "fcb363bbdb62bc1a32ea01392fc8dc61f298940f13c59cfb63eb6b0fe8129f54",
+     "url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2024_Financials/529900H4DWG3KWMBMQ39-2024-12-31-0-en.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 1542300000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "fcb363bbdb62bc1a32ea01392fc8dc61f298940f13c59cfb63eb6b0fe8129f54",
+     "url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2024_Financials/529900H4DWG3KWMBMQ39-2024-12-31-0-en.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "aroundtown-sa-2025-BS-2025",
+  "doc": "aroundtown-sa-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-en",
+  "country": "LU",
+  "expected": {
+   "total_assets": {
+    "value": 33690600000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "c247ca36e6788636233a65eb1fcb1a7f893eb0269c304d98d6fade60b0f9feb1",
+     "url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/529900H4DWG3KWMBMQ39-2025-12-31-1-en.zip",
+     "period_end": "2025-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 15021800000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "c247ca36e6788636233a65eb1fcb1a7f893eb0269c304d98d6fade60b0f9feb1",
+     "url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/529900H4DWG3KWMBMQ39-2025-12-31-1-en.zip",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "aroundtown-sa-2025-BS-2024",
+  "doc": "aroundtown-sa-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "LU",
+  "expected": {
+   "total_assets": {
+    "value": 33619900000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "fcb363bbdb62bc1a32ea01392fc8dc61f298940f13c59cfb63eb6b0fe8129f54",
+     "url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2024_Financials/529900H4DWG3KWMBMQ39-2024-12-31-0-en.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 15009700000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "fcb363bbdb62bc1a32ea01392fc8dc61f298940f13c59cfb63eb6b0fe8129f54",
+     "url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2024_Financials/529900H4DWG3KWMBMQ39-2024-12-31-0-en.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "aixtron-se-2025-IS-2025",
+  "doc": "aixtron-se-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-de",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": 85253000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "a84b6bad62b787b61d132c2aad144c444d82441214df20506e4c70222f0a03bf",
+     "url": "https://www.aixtron.com/presse/ESEF-Report%202025.zip",
+     "period_end": "2025-12-31"
+    }
+   },
+   "revenue": {
+    "value": 556552000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "a84b6bad62b787b61d132c2aad144c444d82441214df20506e4c70222f0a03bf",
+     "url": "https://www.aixtron.com/presse/ESEF-Report%202025.zip",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "aixtron-se-2025-BS-2025",
+  "doc": "aixtron-se-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-de",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 1039783000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "a84b6bad62b787b61d132c2aad144c444d82441214df20506e4c70222f0a03bf",
+     "url": "https://www.aixtron.com/presse/ESEF-Report%202025.zip",
+     "period_end": "2025-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 910407000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "a84b6bad62b787b61d132c2aad144c444d82441214df20506e4c70222f0a03bf",
+     "url": "https://www.aixtron.com/presse/ESEF-Report%202025.zip",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "grand-city-properties-s-a-2025-IS-2025",
+  "doc": "grand-city-properties-s-a-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-en",
+  "country": "LU",
+  "expected": {
+   "net_income": {
+    "value": 587612000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "0bf2f1f6794aaa5511397a667de121ec1f438ebbb781abffd9ee3df5b1670b02",
+     "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/5299002QLUYKK2WBMB18-2025-12-31-1-en.zip",
+     "period_end": "2025-12-31"
+    }
+   },
+   "revenue": {
+    "value": 601457000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "0bf2f1f6794aaa5511397a667de121ec1f438ebbb781abffd9ee3df5b1670b02",
+     "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/5299002QLUYKK2WBMB18-2025-12-31-1-en.zip",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "grand-city-properties-s-a-2025-IS-2024",
+  "doc": "grand-city-properties-s-a-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "LU",
+  "expected": {
+   "net_income": {
+    "value": 242131000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "1445583490634f2d00955fef6cc63a3461c217b8af4f5a36d6defbb9ae6cda94",
+     "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2024_Financials/5299002QLUYKK2WBMB18-2024-12-31-0-en.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 597018000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "1445583490634f2d00955fef6cc63a3461c217b8af4f5a36d6defbb9ae6cda94",
+     "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2024_Financials/5299002QLUYKK2WBMB18-2024-12-31-0-en.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "grand-city-properties-s-a-2025-BS-2025",
+  "doc": "grand-city-properties-s-a-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "pdf-text-en",
+  "country": "LU",
+  "expected": {
+   "total_assets": {
+    "value": 11503423000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "0bf2f1f6794aaa5511397a667de121ec1f438ebbb781abffd9ee3df5b1670b02",
+     "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/5299002QLUYKK2WBMB18-2025-12-31-1-en.zip",
+     "period_end": "2025-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 5937587000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "0bf2f1f6794aaa5511397a667de121ec1f438ebbb781abffd9ee3df5b1670b02",
+     "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/5299002QLUYKK2WBMB18-2025-12-31-1-en.zip",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "grand-city-properties-s-a-2025-BS-2024",
+  "doc": "grand-city-properties-s-a-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "LU",
+  "expected": {
+   "total_assets": {
+    "value": 11218811000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "1445583490634f2d00955fef6cc63a3461c217b8af4f5a36d6defbb9ae6cda94",
+     "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2024_Financials/5299002QLUYKK2WBMB18-2024-12-31-0-en.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 5414205000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "1445583490634f2d00955fef6cc63a3461c217b8af4f5a36d6defbb9ae6cda94",
+     "url": "https://www.grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2024_Financials/5299002QLUYKK2WBMB18-2024-12-31-0-en.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "sixt-se-2025-IS-2024",
+  "doc": "sixt-se-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "net_income": {
+    "value": 243913000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "95238faabb55da0af544e5daf35a3333ede95867bde9ccce4faaa9865243348f",
+     "url": "https://about.sixt.com/wp-content/uploads/2025/03/SIXT_SE_KAuKLB_ESEF-2024-12-31-de.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 4002172000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "95238faabb55da0af544e5daf35a3333ede95867bde9ccce4faaa9865243348f",
+     "url": "https://about.sixt.com/wp-content/uploads/2025/03/SIXT_SE_KAuKLB_ESEF-2024-12-31-de.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "sixt-se-2025-BS-2024",
+  "doc": "sixt-se-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "pdf-text-en",
+  "country": "DE",
+  "expected": {
+   "total_assets": {
+    "value": 6550656000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "95238faabb55da0af544e5daf35a3333ede95867bde9ccce4faaa9865243348f",
+     "url": "https://about.sixt.com/wp-content/uploads/2025/03/SIXT_SE_KAuKLB_ESEF-2024-12-31-de.zip",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 2128658000.0,
+    "currency": "EUR",
+    "provenance": {
+     "kind": "xbrl-esef",
+     "filing": "95238faabb55da0af544e5daf35a3333ede95867bde9ccce4faaa9865243348f",
+     "url": "https://about.sixt.com/wp-content/uploads/2025/03/SIXT_SE_KAuKLB_ESEF-2024-12-31-de.zip",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "snap-on-inc-2025-IS-2025",
+  "doc": "snap-on-inc-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 1042300000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000091440-26-000045",
+     "url": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/0000091440-26-000045-index.htm",
+     "period_end": "2026-01-03"
+    }
+   }
+  },
+  "not_printed": [
+   "revenue"
+  ]
+ },
+ {
+  "id": "snap-on-inc-2025-IS-2024",
+  "doc": "snap-on-inc-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 1068900000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000091440-25-000010",
+     "url": "https://www.sec.gov/Archives/edgar/data/91440/000009144025000010/0000091440-25-000010-index.htm",
+     "period_end": "2024-12-28"
+    }
+   }
+  },
+  "not_printed": [
+   "revenue"
+  ]
+ },
+ {
+  "id": "snap-on-inc-2025-BS-2025",
+  "doc": "snap-on-inc-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 8412300000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000091440-26-000045",
+     "url": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/0000091440-26-000045-index.htm",
+     "period_end": "2026-01-03"
+    }
+   },
+   "total_equity": {
+    "value": 5956800000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000091440-26-000045",
+     "url": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/0000091440-26-000045-index.htm",
+     "period_end": "2026-01-03"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "snap-on-inc-2025-BS-2024",
+  "doc": "snap-on-inc-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 7896800000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000091440-25-000010",
+     "url": "https://www.sec.gov/Archives/edgar/data/91440/000009144025000010/0000091440-25-000010-index.htm",
+     "period_end": "2024-12-28"
+    }
+   },
+   "total_equity": {
+    "value": 5417000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000091440-25-000010",
+     "url": "https://www.sec.gov/Archives/edgar/data/91440/000009144025000010/0000091440-25-000010-index.htm",
+     "period_end": "2024-12-28"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "dover-corp-2025-IS-2025",
+  "doc": "dover-corp-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 1093956000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000029905-26-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/0000029905-26-000009-index.htm",
+     "period_end": "2025-12-31"
+    }
+   },
+   "revenue": {
+    "value": 8092571000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000029905-26-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/0000029905-26-000009-index.htm",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "dover-corp-2025-IS-2024",
+  "doc": "dover-corp-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 2697126000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000029905-25-000006",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000006/0000029905-25-000006-index.htm",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 7745909000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000029905-25-000006",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000006/0000029905-25-000006-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "dover-corp-2025-BS-2025",
+  "doc": "dover-corp-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 13422423000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000029905-26-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/0000029905-26-000009-index.htm",
+     "period_end": "2025-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 7405206000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000029905-26-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/0000029905-26-000009-index.htm",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "dover-corp-2025-BS-2024",
+  "doc": "dover-corp-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 12509160000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000029905-25-000006",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000006/0000029905-25-000006-index.htm",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 6953996000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000029905-25-000006",
+     "url": "https://www.sec.gov/Archives/edgar/data/29905/000002990525000006/0000029905-25-000006-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "graco-inc-2024-IS-2024",
+  "doc": "graco-inc-2024",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 486084000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000042888-25-000011",
+     "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288825000011/0000042888-25-000011-index.htm",
+     "period_end": "2024-12-27"
+    }
+   },
+   "revenue": {
+    "value": 2113316000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000042888-25-000011",
+     "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288825000011/0000042888-25-000011-index.htm",
+     "period_end": "2024-12-27"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "graco-inc-2024-IS-2023",
+  "doc": "graco-inc-2024",
+  "statement": "IS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 506511000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000042888-24-000010",
+     "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288824000010/0000042888-24-000010-index.htm",
+     "period_end": "2023-12-29"
+    }
+   },
+   "revenue": {
+    "value": 2195606000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000042888-24-000010",
+     "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288824000010/0000042888-24-000010-index.htm",
+     "period_end": "2023-12-29"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "graco-inc-2024-BS-2024",
+  "doc": "graco-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 3139212000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000042888-25-000011",
+     "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288825000011/0000042888-25-000011-index.htm",
+     "period_end": "2024-12-27"
+    }
+   },
+   "total_equity": {
+    "value": 2584135000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000042888-25-000011",
+     "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288825000011/0000042888-25-000011-index.htm",
+     "period_end": "2024-12-27"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "graco-inc-2024-BS-2023",
+  "doc": "graco-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 2722007000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000042888-24-000010",
+     "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288824000010/0000042888-24-000010-index.htm",
+     "period_end": "2023-12-29"
+    }
+   },
+   "total_equity": {
+    "value": 2224225000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000042888-24-000010",
+     "url": "https://www.sec.gov/Archives/edgar/data/42888/000004288824000010/0000042888-24-000010-index.htm",
+     "period_end": "2023-12-29"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "mccormick-co-inc-2024-BS-2024",
+  "doc": "mccormick-co-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 13070300000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000063754-25-000005",
+     "url": "https://www.sec.gov/Archives/edgar/data/63754/000006375425000005/0000063754-25-000005-index.htm",
+     "period_end": "2024-11-30"
+    }
+   },
+   "total_equity": {
+    "value": 5316800000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000063754-25-000005",
+     "url": "https://www.sec.gov/Archives/edgar/data/63754/000006375425000005/0000063754-25-000005-index.htm",
+     "period_end": "2024-11-30"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "mccormick-co-inc-2024-BS-2023",
+  "doc": "mccormick-co-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 12862300000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000063754-24-000027",
+     "url": "https://www.sec.gov/Archives/edgar/data/63754/000006375424000027/0000063754-24-000027-index.htm",
+     "period_end": "2023-11-30"
+    }
+   },
+   "total_equity": {
+    "value": 5083500000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000063754-24-000027",
+     "url": "https://www.sec.gov/Archives/edgar/data/63754/000006375424000027/0000063754-24-000027-index.htm",
+     "period_end": "2023-11-30"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "polaris-inc-2023-IS-2023",
+  "doc": "polaris-inc-2023",
+  "statement": "IS",
+  "fiscal_year": 2023,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 502700000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-24-005284",
+     "url": "https://www.sec.gov/Archives/edgar/data/931015/000162828024005284/0001628280-24-005284-index.htm",
+     "period_end": "2023-12-31"
+    }
+   },
+   "revenue": {
+    "value": 8934400000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-24-005284",
+     "url": "https://www.sec.gov/Archives/edgar/data/931015/000162828024005284/0001628280-24-005284-index.htm",
+     "period_end": "2023-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "polaris-inc-2023-IS-2022",
+  "doc": "polaris-inc-2023",
+  "statement": "IS",
+  "fiscal_year": 2022,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 447600000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-23-004043",
+     "url": "https://www.sec.gov/Archives/edgar/data/931015/000162828023004043/0001628280-23-004043-index.htm",
+     "period_end": "2022-12-31"
+    }
+   },
+   "revenue": {
+    "value": 8589000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-23-004043",
+     "url": "https://www.sec.gov/Archives/edgar/data/931015/000162828023004043/0001628280-23-004043-index.htm",
+     "period_end": "2022-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "polaris-inc-2023-BS-2023",
+  "doc": "polaris-inc-2023",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 5516300000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-24-005284",
+     "url": "https://www.sec.gov/Archives/edgar/data/931015/000162828024005284/0001628280-24-005284-index.htm",
+     "period_end": "2023-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 1420800000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-24-005284",
+     "url": "https://www.sec.gov/Archives/edgar/data/931015/000162828024005284/0001628280-24-005284-index.htm",
+     "period_end": "2023-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "polaris-inc-2023-BS-2022",
+  "doc": "polaris-inc-2023",
+  "statement": "BS",
+  "fiscal_year": 2022,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 5217900000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-23-004043",
+     "url": "https://www.sec.gov/Archives/edgar/data/931015/000162828023004043/0001628280-23-004043-index.htm",
+     "period_end": "2022-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 1101500000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-23-004043",
+     "url": "https://www.sec.gov/Archives/edgar/data/931015/000162828023004043/0001628280-23-004043-index.htm",
+     "period_end": "2022-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "autodesk-inc-2024-IS-2024",
+  "doc": "autodesk-inc-2024",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 906000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000769397-24-000090",
+     "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/0000769397-24-000090-index.htm",
+     "period_end": "2024-01-31"
+    }
+   },
+   "revenue": {
+    "value": 5497000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000769397-24-000090",
+     "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/0000769397-24-000090-index.htm",
+     "period_end": "2024-01-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "autodesk-inc-2024-IS-2023",
+  "doc": "autodesk-inc-2024",
+  "statement": "IS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 823000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000769397-23-000036",
+     "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939723000036/0000769397-23-000036-index.htm",
+     "period_end": "2023-01-31"
+    }
+   },
+   "revenue": {
+    "value": 5005000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000769397-23-000036",
+     "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939723000036/0000769397-23-000036-index.htm",
+     "period_end": "2023-01-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "autodesk-inc-2024-BS-2024",
+  "doc": "autodesk-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 9912000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000769397-24-000090",
+     "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/0000769397-24-000090-index.htm",
+     "period_end": "2024-01-31"
+    }
+   },
+   "total_equity": {
+    "value": 1855000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000769397-24-000090",
+     "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/0000769397-24-000090-index.htm",
+     "period_end": "2024-01-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "autodesk-inc-2024-BS-2023",
+  "doc": "autodesk-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 9438000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000769397-23-000036",
+     "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939723000036/0000769397-23-000036-index.htm",
+     "period_end": "2023-01-31"
+    }
+   },
+   "total_equity": {
+    "value": 1145000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000769397-23-000036",
+     "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939723000036/0000769397-23-000036-index.htm",
+     "period_end": "2023-01-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "illumina-inc-2022-IS-2022",
+  "doc": "illumina-inc-2022",
+  "statement": "IS",
+  "fiscal_year": 2022,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": -4404000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001110803-23-000023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080323000023/0001110803-23-000023-index.htm",
+     "period_end": "2023-01-01"
+    }
+   },
+   "revenue": {
+    "value": 4584000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001110803-23-000023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080323000023/0001110803-23-000023-index.htm",
+     "period_end": "2023-01-01"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "illumina-inc-2022-IS-2021",
+  "doc": "illumina-inc-2022",
+  "statement": "IS",
+  "fiscal_year": 2021,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 762000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001110803-22-000013",
+     "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080322000013/0001110803-22-000013-index.htm",
+     "period_end": "2022-01-02"
+    }
+   },
+   "revenue": {
+    "value": 4526000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001110803-22-000013",
+     "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080322000013/0001110803-22-000013-index.htm",
+     "period_end": "2022-01-02"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "illumina-inc-2022-BS-2022",
+  "doc": "illumina-inc-2022",
+  "statement": "BS",
+  "fiscal_year": 2022,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 12252000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001110803-23-000023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080323000023/0001110803-23-000023-index.htm",
+     "period_end": "2023-01-01"
+    }
+   },
+   "total_equity": {
+    "value": 6599000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001110803-23-000023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080323000023/0001110803-23-000023-index.htm",
+     "period_end": "2023-01-01"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "illumina-inc-2022-BS-2021",
+  "doc": "illumina-inc-2022",
+  "statement": "BS",
+  "fiscal_year": 2021,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 15217000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001110803-22-000013",
+     "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080322000013/0001110803-22-000013-index.htm",
+     "period_end": "2022-01-02"
+    }
+   },
+   "total_equity": {
+    "value": 10740000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001110803-22-000013",
+     "url": "https://www.sec.gov/Archives/edgar/data/1110803/000111080322000013/0001110803-22-000013-index.htm",
+     "period_end": "2022-01-02"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "wec-energy-group-inc-2024-BS-2024",
+  "doc": "wec-energy-group-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 47363200000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000107815-25-000103",
+     "url": "https://www.sec.gov/Archives/edgar/data/783325/000010781525000103/0000107815-25-000103-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": [
+   "total_equity"
+  ]
+ },
+ {
+  "id": "wec-energy-group-inc-2024-BS-2023",
+  "doc": "wec-energy-group-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 43939700000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000107815-24-000095",
+     "url": "https://www.sec.gov/Archives/edgar/data/783325/000010781524000095/0000107815-24-000095-index.htm",
+     "period_end": "2023-12-31"
+    }
+   }
+  },
+  "not_printed": [
+   "total_equity"
+  ]
+ },
+ {
+  "id": "northern-trust-corp-2025-IS-2025",
+  "doc": "northern-trust-corp-2025",
+  "statement": "IS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 1736900000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000073124-26-000016",
+     "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000016/0000073124-26-000016-index.htm",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": [
+   "revenue"
+  ]
+ },
+ {
+  "id": "northern-trust-corp-2025-IS-2024",
+  "doc": "northern-trust-corp-2025",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 2031100000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000073124-25-000105",
+     "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312425000105/0000073124-25-000105-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": [
+   "revenue"
+  ]
+ },
+ {
+  "id": "northern-trust-corp-2025-BS-2025",
+  "doc": "northern-trust-corp-2025",
+  "statement": "BS",
+  "fiscal_year": 2025,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 177132700000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000073124-26-000016",
+     "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000016/0000073124-26-000016-index.htm",
+     "period_end": "2025-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 12957900000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000073124-26-000016",
+     "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312426000016/0000073124-26-000016-index.htm",
+     "period_end": "2025-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "northern-trust-corp-2025-BS-2024",
+  "doc": "northern-trust-corp-2025",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 155508400000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000073124-25-000105",
+     "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312425000105/0000073124-25-000105-index.htm",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 12788400000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000073124-25-000105",
+     "url": "https://www.sec.gov/Archives/edgar/data/73124/000007312425000105/0000073124-25-000105-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "realty-income-corp-2024-BS-2024",
+  "doc": "realty-income-corp-2024",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 68835039000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000726728-25-000055",
+     "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672825000055/0000726728-25-000055-index.htm",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 39051686000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000726728-25-000055",
+     "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672825000055/0000726728-25-000055-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "realty-income-corp-2024-BS-2023",
+  "doc": "realty-income-corp-2024",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 57779357000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000726728-24-000047",
+     "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672824000047/0000726728-24-000047-index.htm",
+     "period_end": "2023-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 33106969000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000726728-24-000047",
+     "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672824000047/0000726728-24-000047-index.htm",
+     "period_end": "2023-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "cna-financial-corp-2023-IS-2023",
+  "doc": "cna-financial-corp-2023",
+  "statement": "IS",
+  "fiscal_year": 2023,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 1205000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000021175-24-000007",
+     "url": "https://www.sec.gov/Archives/edgar/data/21175/000002117524000007/0000021175-24-000007-index.htm",
+     "period_end": "2023-12-31"
+    }
+   }
+  },
+  "not_printed": [
+   "revenue"
+  ]
+ },
+ {
+  "id": "cna-financial-corp-2023-BS-2023",
+  "doc": "cna-financial-corp-2023",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_equity": {
+    "value": 8667000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000021175-23-000039",
+     "url": "https://www.sec.gov/Archives/edgar/data/21175/000002117523000039/0000021175-23-000039-index.htm",
+     "period_end": "2023-03-31"
+    }
+   }
+  },
+  "not_printed": [
+   "total_assets"
+  ]
+ },
+ {
+  "id": "jabil-inc-2023-IS-2023",
+  "doc": "jabil-inc-2023",
+  "statement": "IS",
+  "fiscal_year": 2023,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 818000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001193125-23-259599",
+     "url": "https://www.sec.gov/Archives/edgar/data/898293/000119312523259599/0001193125-23-259599-index.htm",
+     "period_end": "2023-08-31"
+    }
+   },
+   "revenue": {
+    "value": 34702000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001193125-23-259599",
+     "url": "https://www.sec.gov/Archives/edgar/data/898293/000119312523259599/0001193125-23-259599-index.htm",
+     "period_end": "2023-08-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "jabil-inc-2023-IS-2022",
+  "doc": "jabil-inc-2023",
+  "statement": "IS",
+  "fiscal_year": 2022,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 996000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001193125-22-268383",
+     "url": "https://www.sec.gov/Archives/edgar/data/898293/000119312522268383/0001193125-22-268383-index.htm",
+     "period_end": "2022-08-31"
+    }
+   },
+   "revenue": {
+    "value": 33478000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001193125-22-268383",
+     "url": "https://www.sec.gov/Archives/edgar/data/898293/000119312522268383/0001193125-22-268383-index.htm",
+     "period_end": "2022-08-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "jabil-inc-2023-BS-2023",
+  "doc": "jabil-inc-2023",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 19424000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001193125-23-259599",
+     "url": "https://www.sec.gov/Archives/edgar/data/898293/000119312523259599/0001193125-23-259599-index.htm",
+     "period_end": "2023-08-31"
+    }
+   },
+   "total_equity": {
+    "value": 2867000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001193125-23-259599",
+     "url": "https://www.sec.gov/Archives/edgar/data/898293/000119312523259599/0001193125-23-259599-index.htm",
+     "period_end": "2023-08-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "jabil-inc-2023-BS-2022",
+  "doc": "jabil-inc-2023",
+  "statement": "BS",
+  "fiscal_year": 2022,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 19717000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001193125-22-268383",
+     "url": "https://www.sec.gov/Archives/edgar/data/898293/000119312522268383/0001193125-22-268383-index.htm",
+     "period_end": "2022-08-31"
+    }
+   },
+   "total_equity": {
+    "value": 2452000000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001193125-22-268383",
+     "url": "https://www.sec.gov/Archives/edgar/data/898293/000119312522268383/0001193125-22-268383-index.htm",
+     "period_end": "2022-08-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "werner-enterprises-inc-2024-IS-2024",
+  "doc": "werner-enterprises-inc-2024",
+  "statement": "IS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 33570000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000793074-25-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307425000009/0000793074-25-000009-index.htm",
+     "period_end": "2024-12-31"
+    }
+   },
+   "revenue": {
+    "value": 3030258000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000793074-25-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307425000009/0000793074-25-000009-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "werner-enterprises-inc-2024-IS-2023",
+  "doc": "werner-enterprises-inc-2024",
+  "statement": "IS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "net_income": {
+    "value": 112290000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000793074-24-000014",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307424000014/0000793074-24-000014-index.htm",
+     "period_end": "2023-12-31"
+    }
+   },
+   "revenue": {
+    "value": 3283499000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000793074-24-000014",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307424000014/0000793074-24-000014-index.htm",
+     "period_end": "2023-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "werner-enterprises-inc-2024-BS-2024",
+  "doc": "werner-enterprises-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2024,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 3052237000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000793074-25-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307425000009/0000793074-25-000009-index.htm",
+     "period_end": "2024-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 1455932000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000793074-25-000009",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307425000009/0000793074-25-000009-index.htm",
+     "period_end": "2024-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "werner-enterprises-inc-2024-BS-2023",
+  "doc": "werner-enterprises-inc-2024",
+  "statement": "BS",
+  "fiscal_year": 2023,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 3157936000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000793074-24-000014",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307424000014/0000793074-24-000014-index.htm",
+     "period_end": "2023-12-31"
+    }
+   },
+   "total_equity": {
+    "value": 1528339000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0000793074-24-000014",
+     "url": "https://www.sec.gov/Archives/edgar/data/793074/000079307424000014/0000793074-24-000014-index.htm",
+     "period_end": "2023-12-31"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "lennar-corp-new-2022-BS-2022",
+  "doc": "lennar-corp-new-2022",
+  "statement": "BS",
+  "fiscal_year": 2022,
+  "prior": false,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 37984295000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-23-001606",
+     "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828023001606/0001628280-23-001606-index.htm",
+     "period_end": "2022-11-30"
+    }
+   },
+   "total_equity": {
+    "value": 24240367000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-23-001606",
+     "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828023001606/0001628280-23-001606-index.htm",
+     "period_end": "2022-11-30"
+    }
+   }
+  },
+  "not_printed": []
+ },
+ {
+  "id": "lennar-corp-new-2022-BS-2021",
+  "doc": "lennar-corp-new-2022",
+  "statement": "BS",
+  "fiscal_year": 2021,
+  "prior": true,
+  "layout": "sec-10k-markdown",
+  "country": "US",
+  "expected": {
+   "total_assets": {
+    "value": 33207778000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-22-001450",
+     "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828022001450/0001628280-22-001450-index.htm",
+     "period_end": "2021-11-30"
+    }
+   },
+   "total_equity": {
+    "value": 20996282000.0,
+    "currency": "USD",
+    "provenance": {
+     "kind": "xbrl-sec",
+     "filing": "0001628280-22-001450",
+     "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828022001450/0001628280-22-001450-index.htm",
+     "period_end": "2021-11-30"
+    }
+   }
+  },
+  "not_printed": []
+ }
+]

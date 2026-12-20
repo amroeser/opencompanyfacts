@@ -1,0 +1,61 @@
+{
+ "series": [
+  {
+   "ticker": "KXCPI",
+   "title": "CPI",
+   "category": "Economics",
+   "categories": [
+    "Economics"
+   ],
+   "frequency": "monthly",
+   "tags": [
+    "Inflation"
+   ]
+  },
+  {
+   "ticker": "KXCOSTCOHOTDOG",
+   "title": "Costco hot dog price increase",
+   "category": "Economics",
+   "categories": [
+    "Economics",
+    "Companies",
+    "Financials"
+   ],
+   "frequency": "custom",
+   "tags": [
+    "Inflation",
+    "Company news",
+    "Costco",
+    "KPIs",
+    "Earnings & KPIs",
+    "KPI metrics"
+   ]
+  },
+  {
+   "ticker": "KXFED",
+   "title": "Fed funds rate",
+   "category": "Economics",
+   "categories": [
+    "Economics"
+   ],
+   "frequency": "custom",
+   "tags": [
+    "Fed"
+   ]
+  },
+  {
+   "ticker": "KXAAAGASDMO",
+   "title": "Missouri gas price",
+   "category": "Economics",
+   "categories": [
+    "Economics",
+    "Commodities"
+   ],
+   "frequency": "daily",
+   "tags": [
+    "Oil and energy",
+    "Econ Daily"
+   ]
+  }
+ ]
+}

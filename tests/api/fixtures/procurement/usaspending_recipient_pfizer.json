@@ -1,0 +1,59 @@
+{
+ "name": "PFIZER INC",
+ "alternate_names": [
+  "ARRAY BIOPHARMA INC.",
+  "GLOBAL BLOOD THERAPEUTICS  INC.",
+  "GREENSTONE LLC",
+  "HOSPIRA  INC.",
+  "HOSPIRA WORLDWIDE  LLC",
+  "MERIDIAN MEDICAL TECHNOLOGIES  LLC",
+  "MERIDIAN MEDICAL TECHNOLOGIES INC",
+  "MYLAN INSTITUTIONAL LLC",
+  "PFIZER INC.",
+  "PFIZER INCORPORATED (5170)",
+  "VIATRIS INC."
+ ],
+ "duns": "001326495",
+ "uei": "MHBQULRMEEJ5",
+ "recipient_id": "515252d5-06e8-c533-c04f-cbeabd17d69f-C",
+ "recipient_level": "C",
+ "parent_id": "515252d5-06e8-c533-c04f-cbeabd17d69f-P",
+ "parent_name": "PFIZER INC",
+ "parent_duns": "001326495",
+ "parent_uei": "MHBQULRMEEJ5",
+ "parents": [
+  {
+   "parent_duns": "001326495",
+   "parent_name": "PFIZER INC",
+   "parent_id": "515252d5-06e8-c533-c04f-cbeabd17d69f-P",
+   "parent_uei": "MHBQULRMEEJ5"
+  }
+ ],
+ "business_types": [
+  "category_business",
+  "corporate_entity_not_tax_exempt",
+  "manufacturer_of_goods",
+  "other_than_small_business",
+  "special_designations",
+  "us_owned_business"
+ ],
+ "location": {
+  "address_line1": "66 HUDSON BOULEVARD EAST",
+  "address_line2": null,
+  "address_line3": null,
+  "foreign_province": null,
+  "city_name": "NEW YORK",
+  "county_name": null,
+  "state_code": "NY",
+  "zip": "10001",
+  "zip4": null,
+  "foreign_postal_code": null,
+  "country_name": "UNITED STATES",
+  "country_code": "USA",
+  "congressional_code": "12"
+ },
+ "total_transaction_amount": 1029386827.48,
+ "total_transactions": 1119,
+ "total_face_value_loan_amount": 0.0,
+ "total_face_value_loan_transactions": 0
+}

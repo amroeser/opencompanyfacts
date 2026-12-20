@@ -1,0 +1,731 @@
+# Open Company Facts catalog of commonly reported KPIs ("as reported" in annual / sustainability reports).
+# Written for Open Company Facts (own wording). Each entry:
+#   code, label, label_de (the label in German), cat (financial | segment | operating | workforce | esg_climate | esg_energy | esg_water |
+#   esg_waste | esg_social | esg_governance | taxonomy),
+#   family: unit family the table must state (money | percent | ghg | energy | water | mass | headcount | count | ratio | per_share | days),
+#   en / de: label patterns (case-insensitive regex, matched against the row label),
+#   exclude: patterns that disqualify a row (targets, base years, shares of something else …),
+#   range: [min, max] plausible in base units (money in currency units; percent 0..100),
+# esg: code of the same datapoint in app/esg/mapping.py when one exists.
+version: "2026.11-t1"
+kpis:
+# ── financial (non-GAAP / management KPIs) ────────────────────────────────────
+- {code: revenue_reported, label: Revenue (as reported), label_de: "Umsatzerlöse (wie berichtet)", cat: financial, family: money, en: ['^(total )?(net )?(revenue|revenues|sales|net sales|turnover)$', '^revenue from contracts with customers$'], de: ['^umsatz(erlöse)?$', '^umsatzerlöse$', '^(konzern)?umsatz$'], exclude: ['growth', 'change', '%', 'per ', 'share of'], range: [0, 2.0e12]}
+- {code: revenue_growth_reported, label: Revenue growth (as reported), label_de: "Umsatzwachstum (wie berichtet)", cat: financial, family: percent, en: ['^revenue growth', '^(comparable|organic) (revenue|sales) growth', '^sales growth'], de: ['^umsatzwachstum', '^(vergleichbares|organisches) umsatzwachstum'], range: [-100, 500]}
+- {code: organic_growth, label: Organic / comparable growth, label_de: "Organisches / vergleichbares Wachstum", cat: financial, family: percent, en: ['^organic (sales |revenue )?growth', '^comparable (sales |revenue )?growth', 'like-for-like'], de: ['organisch', 'vergleichbar.*wachstum'], range: [-100, 500]}
+- {code: order_intake, label: Order intake, label_de: "Auftragseingang", cat: financial, family: money, en: ['^orders? (intake|received|booked)$', '^new orders$', '^order intake$', '^bookings$'], de: ['^auftragseingang$', '^auftragseingänge$'], exclude: ['%', 'growth', 'ratio'], range: [0, 2.0e12]}
+- {code: order_backlog, label: Order backlog, label_de: "Auftragsbestand", cat: financial, family: money, en: ['^(order )?backlog$', '^orders on hand$', '^order book$'], de: ['^auftragsbestand$', '^auftragsbestände$'], exclude: ['%'], range: [0, 5.0e12]}
+- {code: book_to_bill, label: Book-to-bill ratio, label_de: "Book-to-Bill-Verhältnis", cat: financial, family: ratio, en: ['^book[- ]to[- ]bill'], de: ['^book[- ]to[- ]bill'], range: [0, 10]}
+- {code: gross_margin_reported, label: Gross margin, label_de: "Bruttomarge", cat: financial, family: percent, en: ['^gross (profit )?margin'], de: ['^bruttomarge', '^bruttoergebnismarge'], range: [-100, 100]}
+- {code: ebitda_reported, label: EBITDA (as reported), label_de: "EBITDA (wie berichtet)", cat: financial, family: money, en: ['^ebitda$', '^ebitda \(reported\)$'], de: ['^ebitda$'], exclude: ['margin', 'adjusted', 'bereinigt', '%'], range: [-5.0e11, 1.0e12]}
+- {code: ebitda_adjusted, label: Adjusted EBITDA, label_de: "Bereinigtes EBITDA", cat: financial, family: money, en: ['^adjusted ebitda$', '^ebitda adjusted$', '^ebitda before special items$', '^underlying ebitda$'], de: ['^bereinigtes ebitda$', '^ebitda (vor sondereinflüssen|bereinigt)$'], exclude: ['margin', '%'], range: [-5.0e11, 1.0e12]}
+- {code: ebitda_margin, label: EBITDA margin, label_de: "EBITDA-Marge", cat: financial, family: percent, en: ['^ebitda margin'], de: ['^ebitda[- ]marge'], exclude: ['adjusted', 'bereinigt', 'before special', 'vor sondereinfl', 'underlying'], range: [-200, 100]}
+- {code: ebit_reported, label: EBIT (as reported), label_de: "EBIT (wie berichtet)", cat: financial, family: money, en: ['^ebit$', '^operating (profit|income|result)$', '^profit from operations$'], de: ['^ebit$', '^operatives ergebnis$', '^betriebsergebnis$'], exclude: ['margin', 'adjusted', 'bereinigt', '%'], range: [-5.0e11, 1.0e12]}
+- {code: ebit_adjusted, label: Adjusted EBIT, label_de: "Bereinigtes EBIT", cat: financial, family: money, en: ['^adjusted ebit(a)?$', '^ebit (adjusted|before special items)$', '^underlying (ebit|operating profit)$', '^adjusted operating (profit|income)$'], de: ['^bereinigtes ebit$', '^ebit (bereinigt|vor sondereinflüssen)$', '^bereinigtes operatives ergebnis$'], exclude: ['margin', '%'], range: [-5.0e11, 1.0e12]}
+- {code: ebit_margin, label: EBIT / operating margin, label_de: "EBIT- / operative Marge", cat: financial, family: percent, en: ['^(ebit|operating) margin', '^return on sales'], de: ['^ebit[- ]marge', '^umsatzrendite', '^operative marge'], exclude: ['adjusted', 'bereinigt', 'before special', 'vor sondereinfl', 'underlying'], range: [-200, 100]}
+- {code: net_income_reported, label: Net income (as reported), label_de: "Jahresüberschuss (wie berichtet)", cat: financial, family: money, en: ['^net (income|profit|result)( for the (year|period))?$', '^profit (for the (year|period)|after tax)$'], de: ['^(konzern)?jahresüberschuss$', '^periodenergebnis$', '^ergebnis nach steuern$', '^konzernergebnis$'], exclude: ['margin', '%', 'per share', 'je aktie'], range: [-5.0e11, 1.0e12]}
+- {code: net_income_adjusted, label: Adjusted net income, label_de: "Bereinigter Jahresüberschuss", cat: financial, family: money, en: ['^adjusted net (income|profit)', '^underlying net (income|profit)', '^core net (income|profit)'], de: ['^bereinigtes (konzern)?ergebnis', '^bereinigter jahresüberschuss'], exclude: ['per share', '%'], range: [-5.0e11, 1.0e12]}
+- {code: eps_reported, label: Earnings per share (as reported), label_de: "Ergebnis je Aktie (wie berichtet)", cat: financial, family: per_share, en: ['^(basic )?earnings per share', '^eps( \(basic\))?$'], de: ['^ergebnis je aktie', '^unverwässertes ergebnis je aktie'], exclude: ['adjusted', 'diluted', 'bereinigt', 'verwässert'], range: [-1000, 10000]}
+- {code: eps_adjusted, label: Adjusted EPS, label_de: "Bereinigtes Ergebnis je Aktie", cat: financial, family: per_share, en: ['^adjusted (basic )?eps', '^adjusted earnings per share', '^core eps', '^underlying eps'], de: ['^bereinigtes ergebnis je aktie'], range: [-1000, 10000]}
+- {code: eps_diluted, label: Diluted EPS, label_de: "Verwässertes Ergebnis je Aktie", cat: financial, family: per_share, en: ['^diluted (earnings per share|eps)'], de: ['^verwässertes ergebnis je aktie'], range: [-1000, 10000]}
+- {code: dps, label: Dividend per share, label_de: "Dividende je Aktie", cat: financial, family: per_share, en: ['^dividend per (ordinary )?share', '^(proposed )?dividend per share'], de: ['^dividende je aktie', '^dividende pro aktie'], range: [0, 1000]}
+- {code: payout_ratio, label: Payout ratio, label_de: "Ausschüttungsquote", cat: financial, family: percent, en: ['^(dividend )?payout ratio'], de: ['^ausschüttungsquote'], range: [0, 500]}
+- {code: total_dividend, label: Total dividend paid / proposed, label_de: "Dividendensumme gezahlt / vorgeschlagen", cat: financial, family: money, en: ['^(total )?dividends? (paid|proposed|distribution)$', '^dividend payout$'], de: ['^(gezahlte|vorgeschlagene) dividende', '^dividendensumme', '^ausschüttung(ssumme)?$'], exclude: ['per share', 'je aktie', '%'], range: [0, 2.0e11]}
+- {code: share_buyback, label: Share buyback, label_de: "Aktienrückkauf", cat: financial, family: money, en: ['^share (buy-?back|repurchase)s?', '^purchase of (own|treasury) shares'], de: ['^aktienrückkauf', '^erwerb eigener aktien'], exclude: ['%', 'number'], range: [0, 2.0e11]}
+- {code: fcf_reported, label: Free cash flow (as reported), label_de: "Freier Cashflow (wie berichtet)", cat: financial, family: money, en: ['^free cash flow$', '^free cash flow \(reported\)$', '^industrial free cash flow$'], de: ['^free cash ?flow$', '^freier cashflow$'], exclude: ['margin', 'conversion', 'per share', '%', 'adjusted', 'bereinigt'], range: [-5.0e11, 1.0e12]}
+- {code: fcf_adjusted, label: Adjusted free cash flow, label_de: "Bereinigter freier Cashflow", cat: financial, family: money, en: ['^adjusted free cash flow', '^free cash flow (adjusted|before)', '^underlying free cash flow'], de: ['^bereinigter free cash ?flow', '^free cash ?flow (bereinigt|vor)'], exclude: ['%'], range: [-5.0e11, 1.0e12]}
+- {code: fcf_conversion, label: Cash conversion rate, label_de: "Cash-Conversion-Rate", cat: financial, family: percent, en: ['^(free )?cash conversion( rate)?'], de: ['^cash[- ]conversion', '^cash[- ]conversion[- ]rate'], range: [-500, 500]}
+- {code: operating_cash_flow_reported, label: Cash flow from operating activities (as reported), label_de: "Cashflow aus laufender Geschäftstätigkeit (wie berichtet)", cat: financial, family: money, en: ['^(net )?cash (flows? )?(from|provided by|generated from) operating activities$', '^operating cash flow$'], de: ['^cashflow aus (der )?(betrieblicher|laufender) (geschäfts)?tätigkeit$', '^mittelzufluss aus (der )?laufenden geschäftstätigkeit$'], range: [-5.0e11, 1.0e12]}
+- {code: capex_reported, label: Capital expenditure (as reported), label_de: "Investitionsausgaben (wie berichtet)", cat: financial, family: money, en: ['^capital expenditures?$', '^capex$', '^investments in property, plant and equipment( and intangible assets)?$', '^additions to property, plant and equipment'], de: ['^investitionen$', '^sachinvestitionen$', '^investitionen in sachanlagen( und immaterielle vermögenswerte)?$'], exclude: ['%', 'ratio', 'quote', 'of revenue', 'financial assets', 'finanzanlagen'], range: [0, 5.0e11]}
+- {code: capex_ratio, label: Capex ratio (% of revenue), label_de: "Investitionsquote (% vom Umsatz)", cat: financial, family: percent, en: ['^capex (ratio|in % of (revenue|sales))', '^capital expenditure (ratio|as a % of)'], de: ['^investitionsquote', '^capex[- ]quote'], range: [0, 100]}
+- {code: rd_expense_reported, label: R&D expenses (as reported), label_de: "F&E-Aufwand (wie berichtet)", cat: financial, family: money, en: ['^research and development (expenses?|costs?|spending)$', '^r&d (expenses?|costs?|spending)$'], de: ['^forschungs- und entwicklungs(kosten|aufwendungen|ausgaben)$', '^f&e[- ](kosten|aufwendungen|ausgaben)$'], exclude: ['%', 'ratio', 'quote', 'intensity'], range: [0, 2.0e11]}
+- {code: rd_ratio, label: R&D ratio (% of revenue), label_de: "F&E-Quote (% vom Umsatz)", cat: financial, family: percent, en: ['^r&d (ratio|intensity|in % of)', '^research and development (ratio|intensity)'], de: ['^f&e[- ]quote', '^forschungsquote', '^f&e[- ]intensität'], range: [0, 100]}
+- {code: net_debt_reported, label: Net debt (as reported), label_de: "Nettoverschuldung (wie berichtet)", cat: financial, family: money, en: ['^net (financial )?debt$', '^net debt \(reported\)$', '^industrial net (debt|cash|liquidity)$'], de: ['^nettofinanzverschuldung$', '^netto(finanz)?schulden$', '^nettoverschuldung$'], exclude: ['ratio', '/', 'to ebitda', 'zu ebitda', '%'], range: [-1.0e12, 2.0e12]}
+- {code: net_cash_reported, label: Net cash / net liquidity (as reported), label_de: "Nettofinanzposition / Nettoliquidität (wie berichtet)", cat: financial, family: money, en: ['^net cash( position)?$', '^net liquidity$'], de: ['^nettoliquidität$', '^netto-?finanzposition$'], exclude: ['flow', '%'], range: [-1.0e12, 2.0e12]}
+- {code: leverage_ratio, label: Net debt / EBITDA, label_de: "Nettoverschuldung / EBITDA", cat: financial, family: ratio, en: ['^(net debt|leverage) ?(/|to) ?(adjusted )?ebitda', '^leverage ratio$'], de: ['^(netto)?verschuldung(sgrad)? ?(/|zu) ?ebitda', '^nettofinanzverschuldung ?/ ?ebitda'], range: [-20, 50]}
+- {code: equity_ratio_reported, label: Equity ratio, label_de: "Eigenkapitalquote", cat: financial, family: percent, en: ['^equity ratio$'], de: ['^eigenkapitalquote$'], range: [-100, 100]}
+- {code: gearing, label: Gearing, label_de: "Gearing (Nettoverschuldungsgrad)", cat: financial, family: percent, en: ['^gearing( ratio)?$'], de: ['^gearing$', '^verschuldungsgrad$'], range: [-500, 2000]}
+- {code: roce_reported, label: ROCE (as reported), label_de: "ROCE (wie berichtet)", cat: financial, family: percent, en: ['^roce$', '^return on capital employed'], de: ['^roce$', '^rendite auf das eingesetzte kapital'], range: [-200, 300]}
+- {code: roic_reported, label: ROIC (as reported), label_de: "ROIC (wie berichtet)", cat: financial, family: percent, en: ['^roic$', '^return on invested capital'], de: ['^roic$', '^rendite auf das investierte kapital'], range: [-200, 300]}
+- {code: roe_reported, label: ROE (as reported), label_de: "Eigenkapitalrendite (wie berichtet)", cat: financial, family: percent, en: ['^roe$', '^return on (average )?equity'], de: ['^eigenkapitalrendite$'], exclude: ['tangible'], range: [-500, 500]}
+- {code: rote, label: Return on tangible equity, label_de: "Rendite auf das materielle Eigenkapital", cat: financial, family: percent, en: ['^rote$', '^return on (average )?tangible equity'], de: ['^rendite auf das materielle eigenkapital'], range: [-500, 500]}
+- {code: eva, label: Economic value added, label_de: "Economic Value Added (Geschäftswertbeitrag)", cat: financial, family: money, en: ['^economic value added', '^eva$'], de: ['^wertbeitrag$', '^eva$'], range: [-1.0e11, 1.0e11]}
+- {code: working_capital_reported, label: Working capital (as reported), label_de: "Working Capital (wie berichtet)", cat: financial, family: money, en: ['^(net |trade |operating )?working capital$'], de: ['^(netto-?)?umlaufvermögen$', '^working capital$', '^net working capital$'], exclude: ['%', 'ratio', 'change', 'veränderung', 'days'], range: [-5.0e11, 5.0e11]}
+- {code: tax_rate_reported, label: Effective tax rate, label_de: "Effektive Steuerquote", cat: financial, family: percent, en: ['^effective (income )?tax rate'], de: ['^(effektive )?steuerquote', '^konzernsteuerquote'], range: [-200, 200]}
+- {code: special_items, label: Special items, label_de: "Sondereinflüsse", cat: financial, family: money, en: ['^special items$', '^exceptional items$', '^non-recurring items$'], de: ['^sondereinflüsse$', '^sondereffekte$'], range: [-2.0e11, 2.0e11]}
+- {code: market_cap_reported, label: Market capitalisation (as reported), label_de: "Marktkapitalisierung (wie berichtet)", cat: financial, family: money, en: ['^market capitali[sz]ation'], de: ['^marktkapitalisierung', '^börsenwert'], range: [0, 1.0e13]}
+- {code: shares_outstanding_reported, label: Shares outstanding (as reported), label_de: "Ausstehende Aktien (wie berichtet)", cat: financial, family: count, en: ['^(number of )?shares outstanding', '^number of shares( issued)?$'], de: ['^anzahl (der )?aktien', '^ausstehende aktien'], exclude: ['%', 'average', 'durchschnitt', 'treasury'], range: [1.0e3, 1.0e12]}
+- {code: avg_shares, label: Average number of shares, label_de: "Durchschnittliche Anzahl der Aktien", cat: financial, family: count, en: ['^(weighted )?average (number of )?shares'], de: ['^(gewichtete )?durchschnittliche anzahl (der )?aktien'], range: [1.0e3, 1.0e12]}
+# ── banks / insurers (as reported) ────────────────────────────────────────────
+- {code: cet1_ratio, label: CET1 ratio, label_de: "Harte Kernkapitalquote (CET1)", cat: financial, family: percent, en: ['^cet ?1 (capital )?ratio', '^common equity tier 1 (capital )?ratio'], de: ['^harte kernkapitalquote', '^cet ?1[- ]quote'], exclude: ['requirement', 'target', 'anforderung'], range: [0, 60]}
+- {code: total_capital_ratio, label: Total capital ratio, label_de: "Gesamtkapitalquote", cat: financial, family: percent, en: ['^total capital ratio'], de: ['^gesamtkapitalquote'], exclude: ['requirement'], range: [0, 80]}
+- {code: leverage_ratio_bank, label: Leverage ratio (CRR), label_de: "Verschuldungsquote (CRR)", cat: financial, family: percent, en: ['^leverage ratio \(crr|^crr leverage ratio|^leverage ratio$'], de: ['^verschuldungsquote$'], range: [0, 30]}
+- {code: lcr, label: Liquidity coverage ratio, label_de: "Liquiditätsdeckungsquote (LCR)", cat: financial, family: percent, en: ['^liquidity coverage ratio', '^lcr$'], de: ['^liquiditätsdeckungsquote', '^lcr$'], range: [0, 1000]}
+- {code: nsfr, label: Net stable funding ratio, label_de: "Strukturelle Liquiditätsquote (NSFR)", cat: financial, family: percent, en: ['^net stable funding ratio', '^nsfr$'], de: ['^strukturelle liquiditätsquote', '^nsfr$'], range: [0, 1000]}
+- {code: cost_income_ratio_reported, label: Cost-income ratio, label_de: "Aufwand-Ertrag-Verhältnis (Cost-Income-Ratio)", cat: financial, family: percent, en: ['^cost[/ -]income ratio'], de: ['^aufwand[- ]ertrag[- ]relation', '^cost[- ]income[- ]ratio'], range: [0, 300]}
+- {code: npl_ratio_reported, label: NPL ratio, label_de: "NPL-Quote (notleidende Kredite)", cat: financial, family: percent, en: ['^npl ratio', '^non-performing (loan|exposure) ratio'], de: ['^npl[- ]quote'], range: [0, 100]}
+- {code: rwa_reported, label: Risk-weighted assets, label_de: "Risikogewichtete Aktiva", cat: financial, family: money, en: ['^risk[- ]weighted assets', '^rwa$'], de: ['^risikogewichtete aktiva', '^rwa$'], range: [0, 5.0e12]}
+- {code: solvency_ratio, label: Solvency II ratio, label_de: "Solvency-II-Quote", cat: financial, family: percent, en: ['^solvency (ii )?ratio', '^scr (coverage )?ratio'], de: ['^solvenz(ii)?[- ]?quote', '^solvency[- ]ii[- ]quote'], range: [0, 1000]}
+- {code: combined_ratio, label: Combined ratio, label_de: "Schaden-Kosten-Quote (Combined Ratio)", cat: financial, family: percent, en: ['^combined ratio'], de: ['^schaden[- ]kosten[- ]quote', '^combined ratio'], range: [0, 300]}
+- {code: gross_written_premiums, label: Gross written premiums, label_de: "Gebuchte Bruttobeiträge", cat: financial, family: money, en: ['^gross (written )?premiums( written)?$'], de: ['^gebuchte bruttobeiträge', '^bruttoprämien'], range: [0, 1.0e12]}
+- {code: insurance_revenue_reported, label: Insurance revenue, label_de: "Versicherungsumsatz", cat: financial, family: money, en: ['^insurance revenue$'], de: ['^versicherungsumsatz$'], range: [0, 1.0e12]}
+- {code: csm, label: Contractual service margin, label_de: "Vertragliche Servicemarge (CSM)", cat: financial, family: money, en: ['^contractual service margin', '^csm$'], de: ['^vertragliche servicemarge', '^csm$'], range: [0, 1.0e12]}
+- {code: aum, label: Assets under management, label_de: "Verwaltetes Vermögen (AuM)", cat: financial, family: money, en: ['^assets under management', '^aum$'], de: ['^verwaltetes vermögen', '^assets under management'], range: [0, 5.0e13]}
+- {code: loans_to_customers, label: Loans to customers, label_de: "Forderungen an Kunden", cat: financial, family: money, en: ['^loans (and advances )?to customers'], de: ['^forderungen an kunden', '^kundenkredite'], exclude: ['%'], range: [0, 1.0e13]}
+- {code: customer_deposits, label: Customer deposits, label_de: "Kundeneinlagen", cat: financial, family: money, en: ['^(customer|client) deposits', '^deposits from customers'], de: ['^kundeneinlagen', '^verbindlichkeiten gegenüber kunden'], range: [0, 1.0e13]}
+- {code: net_interest_income_reported, label: Net interest income, label_de: "Zinsüberschuss", cat: financial, family: money, en: ['^net interest income$'], de: ['^zinsüberschuss$'], range: [-1.0e11, 5.0e11]}
+- {code: net_interest_margin_reported, label: Net interest margin, label_de: "Nettozinsmarge", cat: financial, family: percent, en: ['^net interest margin'], de: ['^zinsmarge', '^nettozinsmarge'], range: [-10, 20]}
+- {code: ffo, label: Funds from operations (FFO), label_de: "Funds from Operations (FFO)", cat: financial, family: money, en: ['^ffo( i)?$', '^funds from operations'], de: ['^ffo( i)?$'], exclude: ['per share', 'je aktie', '%'], range: [-1.0e11, 1.0e11]}
+- {code: epra_ntA, label: EPRA NTA, label_de: "EPRA NTA", cat: financial, family: money, en: ['^epra nta$', '^epra net tangible assets$'], de: ['^epra nta$'], exclude: ['per share', 'je aktie'], range: [0, 1.0e12]}
+- {code: ltv, label: Loan-to-value, label_de: "Loan-to-Value (Beleihungsauslauf)", cat: financial, family: percent, en: ['^(epra )?ltv$', '^loan[- ]to[- ]value'], de: ['^ltv$', '^beleihungsquote'], range: [0, 200]}
+# ── segments (generic; label carries the segment name in heading/caption) ─────
+- {code: segment_revenue, label: Segment revenue, label_de: "Segmentumsatz", cat: segment, family: money, en: ['^(segment )?(external )?revenue[s]? ?(by segment)?$'], de: ['^segmentumsatz', '^außenumsatz$'], exclude: ['%', 'growth', 'total'], range: [0, 2.0e12], context: ['segment', 'division', 'business area', 'geschäftsbereich', 'sparte']}
+- {code: segment_ebit, label: Segment profit / EBIT, label_de: "Segmentergebnis / EBIT", cat: segment, family: money, en: ['^segment (profit|result|ebit(a)?)$', '^(adjusted )?ebit(a)? (of|by) segment'], de: ['^segmentergebnis$', '^ergebnis des segments'], exclude: ['%', 'margin'], range: [-5.0e11, 1.0e12], context: ['segment', 'division', 'geschäftsbereich']}
+# ── operating (generic) ───────────────────────────────────────────────────────
+- {code: deliveries_units, label: Unit deliveries, label_de: "Auslieferungen (Stück)", cat: operating, family: count, en: ['^(vehicle |car |aircraft )?deliveries( \(units\))?$', '^units (sold|delivered)$', '^unit sales$'], de: ['^auslieferungen$', '^(fahrzeug)?absatz( in einheiten)?$'], exclude: ['%', 'growth', 'revenue'], range: [1, 1.0e9]}
+- {code: production_units, label: Unit production, label_de: "Produktion (Stück)", cat: operating, family: count, en: ['^(vehicle )?production( \(units\))?$', '^units produced$'], de: ['^produktion$', '^produzierte einheiten', '^fahrzeugproduktion$'], exclude: ['%', 'cost', 'kosten', 'emission', 'energy', 'site'], range: [1, 1.0e9]}
+- {code: stores, label: Number of stores, label_de: "Anzahl der Filialen", cat: operating, family: count, en: ['^(number of )?stores$', '^store count$'], de: ['^(anzahl )?filialen$', '^anzahl (der )?geschäfte'], range: [1, 1.0e6]}
+- {code: customers, label: Number of customers, label_de: "Anzahl der Kunden", cat: operating, family: count, en: ['^(number of )?(active )?customers$', '^customer base$', '^(retail )?clients$'], de: ['^(anzahl )?kunden$', '^kundenzahl$'], exclude: ['%', 'satisfaction', 'zufriedenheit', 'deposits'], range: [1, 1.0e10]}
+- {code: subscribers, label: Subscribers / connections, label_de: "Abonnenten / Anschlüsse", cat: operating, family: count, en: ['^(mobile |broadband |total )?(subscribers|customers|connections|lines)( \(thousands?\))?$'], de: ['^(mobilfunk|breitband)?(kunden|anschlüsse)$'], range: [1, 1.0e10], context: ['mobile', 'broadband', 'fixed', 'tv', 'mobilfunk', 'breitband']}
+- {code: patents, label: Patents / patent applications, label_de: "Patente / Patentanmeldungen", cat: operating, family: count, en: ['^(number of )?patents( granted| filed| held)?$', '^patent (applications|families)$', '^inventions$'], de: ['^patente$', '^patentanmeldungen$', '^erfindungsmeldungen$'], range: [1, 1.0e7]}
+- {code: production_volume_t, label: Production volume (tonnes), label_de: "Produktionsmenge (Tonnen)", cat: operating, family: mass, en: ['^(total )?production( volume)?$', '^output$', '^(steel|cement|crude steel) production$'], de: ['^produktion(smenge)?$', '^(rohstahl|zement)produktion$'], exclude: ['emission', 'waste', 'abfall', 'co2'], range: [1, 1.0e10]}
+- {code: oil_gas_production, label: Hydrocarbon production, label_de: "Öl- und Gasförderung", cat: operating, family: count, en: ['^(hydrocarbon|oil and gas|total) production \(kboe/d\)', '^production \(kboe/?d\)', 'kboe/d'], de: ['^förderung'], range: [1, 1.0e7]}
+- {code: installed_capacity, label: Installed capacity (MW / GW), label_de: "Installierte Leistung (MW / GW)", cat: operating, family: count, en: ['^installed capacity', '^(renewable |gross )?capacity \((mw|gw)\)'], de: ['^installierte (leistung|kapazität)'], range: [0, 1.0e7]}
+- {code: passengers, label: Passengers, label_de: "Passagiere", cat: operating, family: count, en: ['^passengers( carried)?$', '^number of passengers'], de: ['^passagiere$', '^fluggäste$', '^fahrgäste$'], range: [1, 1.0e10]}
+- {code: load_factor, label: Load factor, label_de: "Auslastung (Sitzladefaktor)", cat: operating, family: percent, en: ['^(passenger |seat )?load factor'], de: ['^sitzladefaktor', '^auslastung$'], range: [0, 100]}
+- {code: occupancy_rate, label: Occupancy / vacancy rate, label_de: "Belegungs- / Leerstandsquote", cat: operating, family: percent, en: ['^(epra )?(occupancy|vacancy) rate'], de: ['^(leerstands|vermietungs)quote', '^epra[- ]leerstandsquote'], range: [0, 100]}
+- {code: parcels, label: Parcels / shipments, label_de: "Pakete / Sendungen", cat: operating, family: count, en: ['^parcels?( volume)?$', '^shipments$', '^volumes? \(parcels'], de: ['^pakete$', '^sendungen$', '^paketvolumen$'], range: [1, 1.0e12]}
+- {code: tons_shipped, label: Tonnes shipped / sold, label_de: "Versandte / verkaufte Tonnen", cat: operating, family: mass, en: ['^(tonnes|volumes?) (shipped|sold)$', '^sales volume$', '^shipments \(tonnes'], de: ['^absatz(menge)?$', '^verkaufsmenge'], exclude: ['emission', 'waste'], range: [1, 1.0e10]}
+- {code: transactions, label: Transactions processed, label_de: "Abgewickelte Transaktionen", cat: operating, family: count, en: ['^(number of )?transactions( processed)?$'], de: ['^(anzahl )?transaktionen$'], range: [1, 1.0e13]}
+# ── workforce ─────────────────────────────────────────────────────────────────
+- {code: employees_headcount, label: Employees (headcount), label_de: "Beschäftigte (Köpfe)", cat: workforce, family: headcount, en: ['^(total )?(number of )?employees( \(headcount\))?( at (year|period)[- ]end)?$', '^headcount$', '^workforce$', '^employees at (31 dec|year end)'], de: ['^(anzahl der )?mitarbeit(er|ende)(innen)?( zum stichtag| am jahresende)?$', '^beschäftigte$', '^belegschaft$'], exclude: ['%', 'per ', 'je ', 'cost', 'kosten', 'expense', 'average', 'durchschnitt', 'fte', 'vollzeit', 'women', 'frauen', 'female', 'male', 'under', 'over', 'aged', 'trainee', 'temporary', 'part-time'], range: [1, 5.0e6], esg: headcount}
+- {code: employees_fte, label: Employees (FTE), label_de: "Beschäftigte (Vollzeitäquivalente)", cat: workforce, family: headcount, en: ['^(number of )?(employees|staff) \(fte\)', '^full[- ]time equivalents?$', '^fte$'], de: ['^vollzeit(kräfte|äquivalente)', '^mitarbeiter \(fte\)'], exclude: ['%', 'average', 'durchschnitt'], range: [1, 5.0e6]}
+- {code: employees_average, label: Average number of employees, label_de: "Durchschnittliche Anzahl der Beschäftigten", cat: workforce, family: headcount, en: ['^average (number of )?(employees|headcount|staff)'], de: ['^durchschnittliche (anzahl der )?(mitarbeiter|beschäftigten)', '^mitarbeiter im (jahres)?durchschnitt'], range: [1, 5.0e6]}
+- {code: personnel_expenses, label: Personnel expenses, label_de: "Personalaufwand", cat: workforce, family: money, en: ['^(total )?(personnel|staff|employee benefit|employee) (expenses?|costs?)$'], de: ['^personalaufwand$', '^personalkosten$'], exclude: ['%', 'per '], range: [0, 5.0e11]}
+- {code: training_hours, label: Training hours per employee, label_de: "Weiterbildungsstunden je Beschäftigten", cat: workforce, family: count, en: ['^(average )?(training|learning) hours per (employee|fte)'], de: ['^(durchschnittliche )?(weiterbildungs|schulungs)stunden (je|pro) mitarbeit'], range: [0, 500]}
+- {code: training_spend, label: Training expenditure, label_de: "Weiterbildungsaufwand", cat: workforce, family: money, en: ['^(training|learning and development) (expenses?|spend|costs?|investment)'], de: ['^(aus- und )?weiterbildungs(kosten|aufwand|ausgaben)'], range: [0, 1.0e10]}
+- {code: apprentices, label: Apprentices / trainees, label_de: "Auszubildende", cat: workforce, family: headcount, en: ['^(number of )?(apprentices|trainees)$'], de: ['^auszubildende$', '^(anzahl )?auszubildende'], range: [1, 1.0e6]}
+- {code: employee_turnover, label: Employee turnover rate, label_de: "Fluktuationsrate", cat: workforce, family: percent, en: ['^(voluntary |total )?(employee )?(turnover|attrition)( rate)?$', '^fluctuation( rate)?$'], de: ['^fluktuation(squote|srate)?$', '^(freiwillige )?fluktuation'], range: [0, 100], esg: employee_turnover}
+- {code: absence_rate, label: Absence / sickness rate, label_de: "Abwesenheits- / Krankenquote", cat: workforce, family: percent, en: ['^(sickness |absence |absentee(ism)? )rate', '^absenteeism$'], de: ['^krankenquote', '^krankheitsquote', '^fehlzeitenquote'], range: [0, 50]}
+- {code: engagement_score, label: Employee engagement score, label_de: "Mitarbeiterengagement-Index", cat: workforce, family: percent, en: ['^(employee )?engagement (score|index)'], de: ['^(mitarbeiter)?engagement[- ](index|wert)'], range: [0, 100]}
+- {code: women_workforce, label: Women in workforce, label_de: "Frauenanteil an der Belegschaft", cat: workforce, family: percent, en: ['^(share of |proportion of )?women( in (the )?workforce| employees)?$', '^female employees( \(%\))?$'], de: ['^frauenanteil( an der belegschaft| gesamt)?$', '^anteil (der )?frauen$'], exclude: ['management', 'führung', 'board', 'vorstand', 'aufsichtsrat', 'senior'], range: [0, 100]}
+- {code: women_management, label: Women in management, label_de: "Frauenanteil im Management", cat: workforce, family: percent, en: ['^women in (senior |top |executive )?management', '^(share of |proportion of )?women in leadership', '^female (managers|leaders)'], de: ['^frauen(anteil)? in (führungs|management)positionen', '^frauenanteil (im management|in führung)'], range: [0, 100], esg: women_top_management}
+- {code: women_board, label: Women on supervisory / management board, label_de: "Frauenanteil in Aufsichtsrat / Vorstand", cat: esg_governance, family: percent, en: ['^women on the (supervisory |management )?board', '^board gender diversity', '^female board members'], de: ['^frauenanteil (im )?(aufsichtsrat|vorstand)'], range: [0, 100]}
+- {code: gender_pay_gap, label: Gender pay gap, label_de: "Geschlechtsspezifisches Verdienstgefälle", cat: esg_social, family: percent, en: ['^(unadjusted |adjusted )?gender pay gap'], de: ['^(unbereinigte |bereinigte )?(gender pay gap|geschlechtsspezifisches entgeltgefälle|entgeltlücke)'], range: [-100, 100], esg: gender_pay_gap}
+- {code: pay_ratio, label: Annual total remuneration ratio, label_de: "Verhältnis der jährlichen Gesamtvergütung", cat: esg_social, family: ratio, en: ['^(annual )?total remuneration ratio', '^ceo pay ratio', '^pay ratio'], de: ['^verhältnis der jährlichen gesamtvergütung', '^vergütungsverhältnis'], range: [0, 10000]}
+- {code: collective_bargaining, label: Collective bargaining coverage, label_de: "Tarifbindungsquote", cat: esg_social, family: percent, en: ['^(employees covered by )?collective (bargaining|agreements?)( coverage)?'], de: ['^tarifbindung', '^tarifvertraglich'], range: [0, 100]}
+- {code: employees_disabilities, label: Employees with disabilities, label_de: "Beschäftigte mit Behinderung", cat: esg_social, family: percent, en: ['^(share of )?(employees|persons) with disabilities'], de: ['^(schwer)?behindertenquote', '^anteil (schwer)?behinderter'], range: [0, 100]}
+# ── health & safety ───────────────────────────────────────────────────────────
+- {code: fatalities, label: Fatalities, label_de: "Todesfälle", cat: esg_social, family: count, en: ['^(number of )?(work[- ]related )?fatalities', '^fatal (accidents|incidents)'], de: ['^(arbeitsbedingte )?todesfälle', '^tödliche (unfälle|arbeitsunfälle)'], range: [0, 10000], esg: fatalities}
+- {code: ltifr, label: Lost time injury frequency rate, label_de: "Unfallhäufigkeit mit Ausfallzeit (LTIFR)", cat: esg_social, family: ratio, en: ['^ltif(r)?$', '^lost[- ]time (injury|incident|accident) (frequency )?rate'], de: ['^ltif(r)?$', '^unfallhäufigkeit', '^ausfallunfallquote'], range: [0, 200]}
+- {code: trir, label: Total recordable injury rate, label_de: "Rate meldepflichtiger Unfälle (TRIR)", cat: esg_social, family: ratio, en: ['^trir$', '^trif(r)?$', '^total recordable (injury|incident)( frequency)? rate', '^recordable (injury|incident) rate'], de: ['^trir$', '^meldepflichtige unfälle (je|pro)'], range: [0, 200], esg: recordable_injury_rate}
+- {code: recordable_injuries, label: Recordable work-related accidents, label_de: "Meldepflichtige Arbeitsunfälle", cat: esg_social, family: count, en: ['^(number of )?recordable (work[- ]related )?(accidents|injuries)$'], de: ['^(anzahl )?meldepflichtige(r)? arbeitsunfälle$'], range: [0, 1.0e6]}
+- {code: days_lost, label: Days lost to injuries, label_de: "Ausfalltage durch Unfälle", cat: esg_social, family: count, en: ['^(number of )?days lost'], de: ['^ausfalltage'], range: [0, 1.0e8]}
+# ── climate (ESRS E1) ─────────────────────────────────────────────────────────
+- {code: ghg_scope1, label: Scope 1 GHG emissions, label_de: "Scope-1-THG-Emissionen", cat: esg_climate, family: ghg, en: ['^(gross )?scope 1( ghg)?( emissions)?$', '^direct (ghg )?emissions \(scope 1\)'], de: ['^scope[- ]1([- ]emissionen)?$', '^(brutto-)?scope[- ]1[- ]thg[- ]emissionen', '^direkte (thg[- ])?emissionen'], exclude: ['%', 'percentage', 'anteil', 'target', 'ziel', 'base year', 'basisjahr', 'regulated', 'reduction', 'intensity'], range: [0, 1.0e10], esg: ghg_scope1}
+- {code: ghg_scope2_location, label: Scope 2 GHG emissions (location-based), label_de: "Scope-2-THG-Emissionen (standortbasiert)", cat: esg_climate, family: ghg, en: ['^(gross )?(location[- ]based )?scope 2( ghg)?( emissions)? ?\(?location[- ]based\)?', '^scope 2.*location'], de: ['^scope[- ]2.*standortbezogen', '^(brutto-)?standortbezogene scope[- ]2'], exclude: ['%', 'target', 'base year', 'intensity'], range: [0, 1.0e10], esg: ghg_scope2_location}
+- {code: ghg_scope2_market, label: Scope 2 GHG emissions (market-based), label_de: "Scope-2-THG-Emissionen (marktbasiert)", cat: esg_climate, family: ghg, en: ['^(gross )?(market[- ]based )?scope 2( ghg)?( emissions)? ?\(?market[- ]based\)?', '^scope 2.*market'], de: ['^scope[- ]2.*marktbezogen', '^(brutto-)?marktbezogene scope[- ]2'], exclude: ['%', 'target', 'base year', 'intensity'], range: [0, 1.0e10], esg: ghg_scope2_market}
+- {code: ghg_scope3, label: Scope 3 GHG emissions (total), label_de: "Scope-3-THG-Emissionen (gesamt)", cat: esg_climate, family: ghg, en: ['^(total |gross )?(significant )?scope 3( ghg)?( emissions)?( total)?$', '^indirect (ghg )?emissions \(scope 3\)'], de: ['^scope[- ]3([- ]emissionen)?( gesamt)?$', '^(brutto-)?scope[- ]3[- ]thg[- ]emissionen'], exclude: ['%', 'category', 'kategorie', 'target', 'base year', 'intensity', '^scope 3\.\d'], range: [0, 1.0e11], esg: ghg_scope3}
+- {code: ghg_scope3_cat1, label: Scope 3 cat. 1 purchased goods and services, label_de: "Scope 3 Kat. 1 eingekaufte Waren und Dienstleistungen", cat: esg_climate, family: ghg, en: ['(category |cat\. ?)?1[:. -]+purchased goods( and services)?', '^purchased goods and services$'], de: ['eingekaufte waren( und dienstleistungen)?'], exclude: ['%'], range: [0, 1.0e11]}
+- {code: ghg_scope3_cat11, label: Scope 3 cat. 11 use of sold products, label_de: "Scope 3 Kat. 11 Nutzung verkaufter Produkte", cat: esg_climate, family: ghg, en: ['(category |cat\. ?)?11[:. -]+use of sold products', '^use of sold products$'], de: ['nutzung verkaufter produkte'], exclude: ['%'], range: [0, 1.0e11]}
+- {code: ghg_total_location, label: Total GHG emissions (location-based), label_de: "THG-Emissionen gesamt (standortbasiert)", cat: esg_climate, family: ghg, en: ['^total ghg emissions.*location', '^total (gross )?emissions \(location'], de: ['^thg[- ]emissionen insgesamt.*standort'], exclude: ['%', 'intensity', 'target'], range: [0, 1.0e11], esg: ghg_total_location}
+- {code: ghg_total_market, label: Total GHG emissions (market-based), label_de: "THG-Emissionen gesamt (marktbasiert)", cat: esg_climate, family: ghg, en: ['^total ghg emissions.*market', '^total (gross )?emissions \(market', '^total ghg emissions$'], de: ['^thg[- ]emissionen insgesamt.*markt', '^gesamte thg[- ]emissionen$'], exclude: ['%', 'intensity', 'target', 'location', 'standort'], range: [0, 1.0e11], esg: ghg_total_market}
+- {code: ghg_intensity_revenue, label: GHG intensity per net revenue, label_de: "THG-Intensität je Nettoumsatz", cat: esg_climate, family: ratio, en: ['^ghg (emissions )?intensity( per (net )?revenue)?', '^(total )?ghg emissions per (net )?revenue'], de: ['^thg[- ]intensität( je nettoumsatz)?', '^thg[- ]emissionen je (netto)?umsatz'], range: [0, 1.0e6], esg: ghg_intensity_revenue}
+- {code: ghg_removals, label: GHG removals / carbon credits, label_de: "THG-Entnahmen / CO2-Zertifikate", cat: esg_climate, family: ghg, en: ['^ghg removals', '^carbon credits (retired|cancelled)', '^carbon removals'], de: ['^thg[- ]entnahmen', '^co2[- ]zertifikate'], range: [0, 1.0e9]}
+- {code: internal_carbon_price, label: Internal carbon price, label_de: "Interner CO2-Preis", cat: esg_climate, family: money, en: ['^internal carbon pric'], de: ['^interner co2[- ]preis'], range: [0, 10000]}
+- {code: biogenic_emissions, label: Biogenic CO2 emissions, label_de: "Biogene CO2-Emissionen", cat: esg_climate, family: ghg, en: ['^biogenic (co2 )?emissions'], de: ['^biogene (co2[- ])?emissionen'], range: [0, 1.0e10]}
+# ── energy (ESRS E1-5) ────────────────────────────────────────────────────────
+- {code: energy_total, label: Total energy consumption, label_de: "Gesamtenergieverbrauch", cat: esg_energy, family: energy, en: ['^total energy consumption', '^energy consumption( total)?$', '^total energy (use|consumed)'], de: ['^(gesamt)?energieverbrauch( insgesamt| gesamt)?$', '^gesamtenergieverbrauch'], exclude: ['%', 'share', 'anteil', 'nuclear', 'nuklear', 'fossil', 'renewable', 'erneuerbar', 'intensity', 'per '], range: [0, 1.0e10], esg: energy_total}
+- {code: energy_renewable, label: Energy consumption from renewable sources, label_de: "Energieverbrauch aus erneuerbaren Quellen", cat: esg_energy, family: energy, en: ['^(total )?(energy consumption from )?renewable (sources|energy)( consumption)?$', '^consumption of renewable energy'], de: ['^(energieverbrauch aus )?erneuerbaren (quellen|energien)$'], exclude: ['%', 'share', 'anteil'], range: [0, 1.0e10]}
+- {code: energy_renewable_share, label: Share of renewable energy, label_de: "Anteil erneuerbarer Energie", cat: esg_energy, family: percent, en: ['^(share|percentage|proportion) of renewable (energy|sources|electricity)', '^renewable (energy|electricity) share'], de: ['^anteil erneuerbare(r)? (energie|quellen|strom)', '^anteil an erneuerbaren'], range: [0, 100], esg: energy_renewable_share}
+- {code: energy_fossil, label: Energy consumption from fossil sources, label_de: "Energieverbrauch aus fossilen Quellen", cat: esg_energy, family: energy, en: ['^(total )?(energy consumption from )?fossil (sources|fuels)'], de: ['^(energieverbrauch aus )?fossilen quellen'], exclude: ['%', 'share'], range: [0, 1.0e10]}
+- {code: electricity_consumption, label: Electricity consumption, label_de: "Stromverbrauch", cat: esg_energy, family: energy, en: ['^(total )?electricity consumption', '^purchased electricity$'], de: ['^stromverbrauch', '^(zugekaufter )?strom$'], exclude: ['%', 'share', 'renewable', 'erneuerbar'], range: [0, 1.0e10]}
+- {code: energy_intensity, label: Energy intensity per net revenue, label_de: "Energieintensität je Nettoumsatz", cat: esg_energy, family: ratio, en: ['^energy intensity'], de: ['^energieintensität'], range: [0, 1.0e7]}
+# ── water (E3), waste & resources (E5), pollution (E2), biodiversity (E4) ────
+- {code: water_consumption, label: Water consumption, label_de: "Wasserverbrauch", cat: esg_water, family: water, en: ['^(total )?water consumption$', '^water consumed$'], de: ['^(gesamter )?wasserverbrauch$'], exclude: ['%', 'stress', 'intensity', 'recycled'], range: [0, 1.0e12], esg: water_consumption}
+- {code: water_withdrawal, label: Water withdrawal, label_de: "Wasserentnahme", cat: esg_water, family: water, en: ['^(total )?water withdrawal'], de: ['^(gesamte )?wasserentnahme'], exclude: ['%', 'stress'], range: [0, 1.0e12]}
+- {code: water_discharge, label: Water discharge, label_de: "Wassereinleitung", cat: esg_water, family: water, en: ['^(total )?water discharge'], de: ['^(gesamte )?wassereinleitung', '^abwasser(menge)?$'], exclude: ['%'], range: [0, 1.0e12]}
+- {code: water_stress_share, label: Water consumption in water-stress areas, label_de: "Wasserverbrauch in Gebieten mit Wasserstress", cat: esg_water, family: water, en: ['water (consumption|withdrawal).*(stress|risk) areas'], de: ['wasser.*(wasserstress|risiko)gebiet'], range: [0, 1.0e12]}
+- {code: waste_total, label: Total waste generated, label_de: "Abfallaufkommen gesamt", cat: esg_waste, family: mass, en: ['^total (amount of )?waste( generated)?$', '^waste generated$', '^total waste$'], de: ['^(gesamtes )?abfallaufkommen$', '^abfall(menge)? (gesamt|insgesamt)$', '^abfälle gesamt'], exclude: ['%', 'hazardous', 'gefährlich', 'recycl', 'radioactive'], range: [0, 1.0e11], esg: waste_total}
+- {code: waste_hazardous, label: Hazardous waste, label_de: "Gefährliche Abfälle", cat: esg_waste, family: mass, en: ['^(total )?hazardous waste( generated)?$'], de: ['^gefährliche abfälle$'], exclude: ['%', 'non-hazardous', 'nicht gefährlich'], range: [0, 1.0e10]}
+- {code: waste_recycled_share, label: Waste recycled / recovered share, label_de: "Anteil recycelter / verwerteter Abfälle", cat: esg_waste, family: percent, en: ['^(share|percentage) of (waste )?(recycled|recovered|diverted)', '^recycling rate', '^waste diverted from disposal'], de: ['^(recycling|verwertungs)quote', '^anteil (recycelter|verwerteter) abfälle'], range: [0, 100]}
+- {code: waste_landfill, label: Waste to landfill, label_de: "Deponierte Abfälle", cat: esg_waste, family: mass, en: ['^(waste (sent )?to )?landfill(ed)?$'], de: ['^deponie(rung)?$', '^abfälle zur deponierung'], exclude: ['%'], range: [0, 1.0e10]}
+- {code: recycled_material_share, label: Share of recycled / secondary material input, label_de: "Anteil recycelter / sekundärer Einsatzstoffe", cat: esg_waste, family: percent, en: ['^(share of )?(recycled|secondary) (materials?|content|input)'], de: ['^anteil (recycelter|sekundär)'], range: [0, 100]}
+- {code: nox_emissions, label: NOx emissions, label_de: "NOx-Emissionen", cat: esg_climate, family: mass, en: ['^nox( emissions)?$', '^nitrogen oxides?'], de: ['^stickoxide?', '^nox$'], range: [0, 1.0e9]}
+- {code: sox_emissions, label: SOx emissions, label_de: "SOx-Emissionen", cat: esg_climate, family: mass, en: ['^sox( emissions)?$', '^sulphur oxides?', '^sulfur oxides?'], de: ['^schwefeloxide?', '^sox$'], range: [0, 1.0e9]}
+- {code: voc_emissions, label: VOC emissions, label_de: "VOC-Emissionen", cat: esg_climate, family: mass, en: ['^voc( emissions)?$', '^volatile organic compounds'], de: ['^flüchtige organische verbindungen', '^voc$'], range: [0, 1.0e9]}
+- {code: sites_biodiversity, label: Sites in or near biodiversity-sensitive areas, label_de: "Standorte in oder nahe biodiversitätssensiblen Gebieten", cat: esg_climate, family: count, en: ['sites (in|near|adjacent to) (biodiversity|protected)', 'biodiversity[- ]sensitive areas'], de: ['standorte (in|nahe) (schutzgebieten|biodiversität)'], range: [0, 1.0e5]}
+# ── EU taxonomy (Art. 8 KPIs) ─────────────────────────────────────────────────
+- {code: taxonomy_turnover_aligned, label: Taxonomy-aligned turnover share, label_de: "Anteil taxonomiekonformer Umsatzerlöse", cat: taxonomy, family: percent, en: ['^(taxonomy[- ]aligned|aligned) (turnover|revenue)', '^turnover.*taxonomy[- ]aligned'], de: ['^taxonomiekonform(er)? umsatz', '^umsatz.*taxonomiekonform'], exclude: ['eligible', 'fähig', 'non-'], range: [0, 100], esg: taxonomy_turnover_aligned}
+- {code: taxonomy_capex_aligned, label: Taxonomy-aligned CapEx share, label_de: "Anteil taxonomiekonformer CapEx", cat: taxonomy, family: percent, en: ['^(taxonomy[- ]aligned|aligned) capex', '^capex.*taxonomy[- ]aligned'], de: ['^taxonomiekonforme capex', '^capex.*taxonomiekonform'], exclude: ['eligible', 'fähig', 'non-'], range: [0, 100], esg: taxonomy_capex_aligned}
+- {code: taxonomy_opex_aligned, label: Taxonomy-aligned OpEx share, label_de: "Anteil taxonomiekonformer OpEx", cat: taxonomy, family: percent, en: ['^(taxonomy[- ]aligned|aligned) opex', '^opex.*taxonomy[- ]aligned'], de: ['^taxonomiekonforme opex', '^opex.*taxonomiekonform'], exclude: ['eligible', 'fähig', 'non-'], range: [0, 100], esg: taxonomy_opex_aligned}
+- {code: taxonomy_turnover_eligible, label: Taxonomy-eligible turnover share, label_de: "Anteil taxonomiefähiger Umsatzerlöse", cat: taxonomy, family: percent, en: ['^(taxonomy[- ]eligible|eligible) (turnover|revenue)', '^turnover.*taxonomy[- ]eligible'], de: ['^taxonomiefähige(r)? umsatz', '^umsatz.*taxonomiefähig'], exclude: ['aligned', 'konform', 'non-'], range: [0, 100]}
+- {code: taxonomy_capex_eligible, label: Taxonomy-eligible CapEx share, label_de: "Anteil taxonomiefähiger CapEx", cat: taxonomy, family: percent, en: ['^(taxonomy[- ]eligible|eligible) capex'], de: ['^taxonomiefähige capex'], exclude: ['aligned', 'konform', 'non-'], range: [0, 100]}
+- {code: green_asset_ratio, label: Green asset ratio (banks), label_de: "Green Asset Ratio (Banken)", cat: taxonomy, family: percent, en: ['^green asset ratio', '^gar$'], de: ['^green asset ratio', '^gar$'], range: [0, 100]}
+# ── governance & conduct ──────────────────────────────────────────────────────
+- {code: board_independence, label: Independent board members share, label_de: "Anteil unabhängiger Aufsichtsratsmitglieder", cat: esg_governance, family: percent, en: ['^(share of )?independent (board|supervisory board|directors|members)'], de: ['^(anteil )?unabhängige(r)? (aufsichtsrats)?mitglieder'], range: [0, 100]}
+- {code: board_meetings, label: Board meetings held, label_de: "Anzahl der Aufsichtsratssitzungen", cat: esg_governance, family: count, en: ['^(number of )?(board|supervisory board) meetings'], de: ['^(anzahl der )?(aufsichtsrats)?sitzungen'], range: [0, 200]}
+- {code: board_attendance, label: Board meeting attendance, label_de: "Sitzungsteilnahme des Aufsichtsrats", cat: esg_governance, family: percent, en: ['^(meeting )?attendance( rate)?$'], de: ['^teilnahmequote', '^sitzungsteilnahme'], range: [0, 100]}
+- {code: ceo_total_remuneration, label: CEO total remuneration, label_de: "Gesamtvergütung des Vorstandsvorsitzenden", cat: esg_governance, family: money, en: ['^(ceo|chief executive officer).*(total )?(remuneration|compensation)', '^total remuneration of the ceo'], de: ['^(gesamt)?vergütung (des )?vorstandsvorsitzenden', '^vorstandsvorsitzende(r)?.*gesamtvergütung'], range: [0, 1.0e9], context: ['remuneration', 'vergütung', 'compensation']}
+- {code: board_total_remuneration, label: Total management board remuneration, label_de: "Gesamtvergütung des Vorstands", cat: esg_governance, family: money, en: ['^total (remuneration|compensation) (of the )?(management|executive) board', '^(management|executive) board (total )?remuneration'], de: ['^gesamtvergütung (des )?vorstands', '^vorstandsvergütung (gesamt|insgesamt)'], range: [0, 1.0e10]}
+- {code: corruption_incidents, label: Confirmed incidents of corruption, label_de: "Bestätigte Korruptionsfälle", cat: esg_governance, family: count, en: ['^(confirmed )?(incidents|cases) of (corruption|bribery)', '^corruption (incidents|cases)'], de: ['^(bestätigte )?(korruptions|bestechungs)fälle'], range: [0, 1.0e5]}
+- {code: whistleblowing_reports, label: Whistleblowing reports, label_de: "Hinweisgebermeldungen", cat: esg_governance, family: count, en: ['^(number of )?(whistleblow(ing|er)|speak[- ]up|compliance) (reports|cases|notifications)'], de: ['^(anzahl der )?(hinweisgeber|compliance)[- ]?(meldungen|fälle)'], range: [0, 1.0e6]}
+- {code: fines_penalties, label: Fines and penalties, label_de: "Bußgelder und Strafen", cat: esg_governance, family: money, en: ['^(monetary )?fines( and penalties)?', '^penalties paid'], de: ['^bußgelder', '^strafzahlungen'], range: [0, 1.0e11]}
+- {code: political_contributions, label: Political contributions, label_de: "Politische Spenden", cat: esg_governance, family: money, en: ['^political (contributions|donations)'], de: ['^(politische )?spenden an parteien', '^parteispenden'], range: [0, 1.0e9]}
+- {code: payment_days, label: Average payment period to suppliers, label_de: "Durchschnittliches Zahlungsziel gegenüber Lieferanten", cat: esg_governance, family: days, en: ['^average (time|number of days) (taken )?to pay (invoices|suppliers)', '^days payable outstanding'], de: ['^(durchschnittliche )?zahlungsdauer'], range: [0, 365]}
+- {code: suppliers_assessed, label: Suppliers assessed on ESG criteria, label_de: "Nach ESG-Kriterien bewertete Lieferanten", cat: esg_governance, family: percent, en: ['^(share of )?suppliers (assessed|audited|screened)'], de: ['^(anteil )?(bewertete|auditierte) lieferanten'], range: [0, 100]}
+- {code: data_breaches, label: Data breaches / privacy complaints, label_de: "Datenschutzverletzungen / -beschwerden", cat: esg_governance, family: count, en: ['^(number of )?(data breaches|substantiated complaints concerning (customer )?privacy)'], de: ['^(anzahl der )?datenschutz(verletzungen|beschwerden)'], range: [0, 1.0e7]}
+- {code: tax_paid, label: Income taxes paid, label_de: "Gezahlte Ertragsteuern", cat: esg_governance, family: money, en: ['^income taxes paid$', '^(total )?tax(es)? paid$', '^corporate income tax paid'], de: ['^gezahlte ertragsteuern$', '^gezahlte steuern$'], range: [0, 2.0e11]}
+- {code: community_investment, label: Community investment / donations, label_de: "Gesellschaftliches Engagement / Spenden", cat: esg_social, family: money, en: ['^(corporate )?(community investment|donations|charitable contributions|social investment)'], de: ['^(gesellschaftliches engagement|spenden|zuwendungen)$'], exclude: ['political', 'politisch'], range: [0, 1.0e10]}
+- {code: customer_satisfaction, label: Customer satisfaction / NPS, label_de: "Kundenzufriedenheit / NPS", cat: operating, family: ratio, en: ['^(net promoter score|nps|customer satisfaction( index| score)?)$'], de: ['^(kundenzufriedenheit(sindex)?|net promoter score|nps)$'], range: [-100, 100]}
+
+# ── method notes (app/methodology.py; API /v1/methods/{code}?kind=reported; web /methods/<code>?kind=reported) ──
+# For every KPI: formula (the usual definition; the value itself is taken as printed, never recomputed) and limits
+# (what to watch for with this KPI), English and German. method_categories add sources, point in time and limits per
+# category; method_defaults apply to all. Global limitations: app/methodology.yaml.
+method_defaults:
+  sources:
+    - en: "Tables of the company's annual report, half-year report, sustainability report or non-financial statement (PDF, HTML, ESEF), read by the table reader (app/tables) with page and row label"
+      de: "Tabellen aus Geschäftsbericht, Halbjahresbericht, Nachhaltigkeitsbericht oder nichtfinanzieller Erklärung des Unternehmens (PDF, HTML, ESEF), gelesen vom Tabellenleser (app/tables) mit Seite und Zeilenbezeichnung"
+  pit:
+    en: "Taken only from the report for that fiscal year (the column of the report's own year), not from prior-year columns of later reports. Where several tables of the report show the KPI, the value printed most often wins (ties: higher confidence); where a standardised XBRL value exists, a matching candidate wins. No history of earlier readings: a new run of the table reader replaces the values."
+    de: "Nur aus dem Bericht für dieses Geschäftsjahr übernommen (die Spalte des eigenen Berichtsjahres), nicht aus Vorjahresspalten späterer Berichte. Zeigen mehrere Tabellen des Berichts die Kennzahl, gewinnt der am häufigsten gedruckte Wert (bei Gleichstand die höhere Konfidenz); wo ein standardisierter XBRL-Wert existiert, gewinnt ein passender Kandidat. Keine Historie früherer Auslesungen: Ein neuer Lauf des Tabellenlesers ersetzt die Werte."
+  limits:
+    en: ["Exactly as printed: the company's definition, scope and rounding; Open Company Facts does not recalculate it."]
+    de: ["Genau wie gedruckt: Definition, Umfang und Rundung des Unternehmens; Open Company Facts rechnet sie nicht nach."]
+method_categories:
+  financial:
+    limits:
+      en: ["Group-level full-year tables only; segment, quarterly and parent-company tables are skipped."]
+      de: ["Nur Konzern-Gesamtjahrestabellen; Segment-, Quartals- und Einzelabschlusstabellen werden übersprungen."]
+  segment:
+    limits:
+      en: ["Catalogued but not matched yet: a segment value needs the segment name as a dimension."]
+      de: ["Katalogisiert, aber noch nicht zugeordnet: Ein Segmentwert braucht den Segmentnamen als Dimension."]
+  operating:
+    limits:
+      en: ["Operating counts are not audited in most reports and their scope (consolidated entities, franchise, joint ventures) varies."]
+      de: ["Operative Mengen sind in den meisten Berichten nicht geprüft, und ihr Umfang (konsolidierte Einheiten, Franchise, Gemeinschaftsunternehmen) variiert."]
+  workforce:
+    limits:
+      en: ["Headcount, FTE and averages are different measures; the boundary (group, Germany only, own employees without temporary staff) is the company's."]
+      de: ["Köpfe, Vollzeitäquivalente und Durchschnitte sind verschiedene Größen; die Abgrenzung (Konzern, nur Deutschland, eigene Beschäftigte ohne Leiharbeit) wählt das Unternehmen."]
+  esg_climate:
+    sources:
+      - en: "Climate tables of the sustainability report or sustainability statement (ESRS E1), and ESRS XBRL facts where tagged"
+        de: "Klimatabellen des Nachhaltigkeitsberichts oder der Nachhaltigkeitserklärung (ESRS E1) und ESRS-XBRL-Fakten, wo getaggt"
+    limits:
+      en: ["Follows the GHG Protocol as applied by the company: consolidation approach, emission factors and recalculated base years are its choices; limited assurance at most."]
+      de: ["Folgt dem GHG Protocol, wie vom Unternehmen angewandt: Konsolidierungsansatz, Emissionsfaktoren und neu berechnete Basisjahre wählt es selbst; höchstens begrenzte Prüfungssicherheit."]
+  esg_energy:
+    limits:
+      en: ["Units (MWh, GJ, TJ) are converted to MWh; whether fuels are counted at lower or higher heating value is the company's choice."]
+      de: ["Einheiten (MWh, GJ, TJ) werden in MWh umgerechnet; ob Brennstoffe mit Heiz- oder Brennwert gezählt werden, entscheidet das Unternehmen."]
+  esg_water:
+    limits:
+      en: ["Withdrawal, consumption and discharge are different quantities (consumption = withdrawal - discharge); units are converted to cubic metres."]
+      de: ["Entnahme, Verbrauch und Einleitung sind verschiedene Größen (Verbrauch = Entnahme - Einleitung); Einheiten werden in Kubikmeter umgerechnet."]
+  esg_waste:
+    limits:
+      en: ["Waste classifications (hazardous, recovered) follow national law, which differs between countries."]
+      de: ["Abfallklassen (gefährlich, verwertet) folgen nationalem Recht, das sich zwischen Ländern unterscheidet."]
+  esg_social:
+    limits:
+      en: ["Rates are per the company's base (per 200,000 or 1,000,000 hours worked; own employees or including contractors)."]
+      de: ["Raten beziehen sich auf die Basis des Unternehmens (je 200.000 oder 1.000.000 Arbeitsstunden; eigene Beschäftigte oder einschließlich Fremdfirmen)."]
+  esg_governance:
+    limits:
+      en: ["Board figures refer to the board structure of the company's country (one-tier board, or management and supervisory board)."]
+      de: ["Gremienzahlen beziehen sich auf die Organstruktur des Landes (monistisches Board oder Vorstand und Aufsichtsrat)."]
+  taxonomy:
+    sources:
+      - en: "EU taxonomy tables (Art. 8 Delegated Regulation 2021/2178 templates) of the sustainability report or statement"
+        de: "EU-Taxonomie-Tabellen (Meldebögen nach Delegierter Verordnung 2021/2178, Art. 8) des Nachhaltigkeitsberichts oder der -erklärung"
+    limits:
+      en: ["Shares of turnover, CapEx and OpEx under the taxonomy's own definitions, which differ from the income statement; eligibility rules and technical criteria changed between years."]
+      de: ["Anteile an Umsatz, CapEx und OpEx nach den eigenen Definitionen der Taxonomie, die von der Gewinn- und Verlustrechnung abweichen; Fähigkeitsregeln und technische Kriterien änderten sich zwischen den Jahren."]
+methods:
+  # ── financial ──
+  revenue_reported:
+    formula: {en: "Revenue as stated in the report's key figures or income statement.", de: "Umsatzerlöse, wie in Kennzahlen oder Gewinn- und Verlustrechnung des Berichts angegeben."}
+    limits: {en: ["May differ from the standardised revenue when the key-figure table shows a narrower or wider total (e.g. without excise duties)."], de: ["Kann vom standardisierten Umsatz abweichen, wenn die Kennzahlentabelle eine engere oder weitere Summe zeigt (z. B. ohne Verbrauchsteuern)."]}
+  revenue_growth_reported:
+    formula: {en: "Revenue of the year / revenue of the prior year - 1, as stated by the company (nominal, including portfolio and currency effects unless the label says otherwise).", de: "Umsatz des Jahres / Umsatz des Vorjahres - 1, wie vom Unternehmen angegeben (nominal, einschließlich Portfolio- und Währungseffekten, sofern die Bezeichnung nichts anderes sagt)."}
+    limits: {en: ["The pattern also accepts comparable growth when the label says so; read the row label shown with the value."], de: ["Das Muster akzeptiert auch vergleichbares Wachstum, wenn die Bezeichnung es sagt; die angezeigte Zeilenbezeichnung lesen."]}
+  organic_growth:
+    formula: {en: "Revenue growth excluding acquisitions, disposals and currency effects (organic, comparable or like-for-like), as defined by the company.", de: "Umsatzwachstum ohne Zukäufe, Verkäufe und Währungseffekte (organisch, vergleichbar oder like-for-like), wie vom Unternehmen definiert."}
+    limits: {en: ["Retailers' like-for-like growth counts only stores open in both years; other companies adjust only for currency or only for portfolio changes."], de: ["Like-for-like-Wachstum im Handel zählt nur Filialen, die in beiden Jahren geöffnet waren; andere Unternehmen bereinigen nur Währung oder nur Portfolioänderungen."]}
+  order_intake:
+    formula: {en: "Value of orders received in the year.", de: "Wert der im Jahr eingegangenen Aufträge."}
+    limits: {en: ["Whether framework agreements, options and price escalations count as orders is company practice; not audited."], de: ["Ob Rahmenverträge, Optionen und Preisgleitklauseln als Aufträge zählen, ist Unternehmenspraxis; nicht geprüft."]}
+  order_backlog:
+    formula: {en: "Value of orders received but not yet delivered or invoiced at year end.", de: "Wert der eingegangenen, aber zum Jahresende noch nicht gelieferten oder abgerechneten Aufträge."}
+    limits: {en: ["Not the same as IFRS 15 remaining performance obligations, which companies disclose separately; cancellations are treated differently."], de: ["Nicht dasselbe wie die verbleibenden Leistungsverpflichtungen nach IFRS 15, die gesondert angegeben werden; Stornierungen werden unterschiedlich behandelt."]}
+  book_to_bill:
+    formula: {en: "Order intake / revenue of the same period.", de: "Auftragseingang / Umsatz desselben Zeitraums."}
+    limits: {en: ["Above 1 means orders exceed revenue; meaningful only for businesses with long order cycles."], de: ["Über 1 heißt, die Aufträge übersteigen den Umsatz; nur aussagekräftig bei Geschäften mit langen Auftragszyklen."]}
+  gross_margin_reported:
+    formula: {en: "Gross profit / revenue, as stated by the company.", de: "Bruttoergebnis / Umsatz, wie vom Unternehmen angegeben."}
+    limits: {en: ["Some companies state an adjusted gross margin under the same label; which costs are in cost of sales differs."], de: ["Manche Unternehmen geben unter derselben Bezeichnung eine bereinigte Bruttomarge an; welche Kosten in den Umsatzkosten stehen, unterscheidet sich."]}
+  ebitda_reported:
+    formula: {en: "Earnings before interest, taxes, depreciation and amortisation as stated by the company (unadjusted).", de: "Ergebnis vor Zinsen, Steuern und Abschreibungen, wie vom Unternehmen angegeben (unbereinigt)."}
+    limits: {en: ["Whether impairments and results of associates are added back is the company's choice."], de: ["Ob Wertminderungen und Ergebnisse assoziierter Unternehmen hinzugerechnet werden, entscheidet das Unternehmen."]}
+  ebitda_adjusted:
+    formula: {en: "EBITDA before special items (restructuring, M&A costs, litigation, other items the company classes as non-recurring).", de: "EBITDA vor Sondereinflüssen (Restrukturierung, M&A-Kosten, Rechtsstreitigkeiten, andere vom Unternehmen als einmalig eingestufte Posten)."}
+    limits: {en: ["Adjustments are chosen by management and recur in practice; compare with the unadjusted figure."], de: ["Die Bereinigungen wählt das Management, und sie wiederholen sich in der Praxis; mit der unbereinigten Zahl vergleichen."]}
+  ebitda_margin:
+    formula: {en: "EBITDA / revenue, as stated by the company (unadjusted; adjusted margins are excluded by pattern).", de: "EBITDA / Umsatz, wie vom Unternehmen angegeben (unbereinigt; bereinigte Margen sind per Muster ausgeschlossen)."}
+    limits: {en: ["Also a computed ratio with the same code; this page is the reported one."], de: ["Auch eine berechnete Quote mit demselben Code; diese Seite ist die berichtete."]}
+  ebit_reported:
+    formula: {en: "Earnings before interest and taxes, or operating profit, as stated by the company (unadjusted).", de: "Ergebnis vor Zinsen und Steuern bzw. operatives Ergebnis, wie vom Unternehmen angegeben (unbereinigt)."}
+    limits: {en: ["German \"Betriebsergebnis\" and \"operatives Ergebnis\" are sometimes adjusted figures although the label does not say so."], de: ["„Betriebsergebnis“ und „operatives Ergebnis“ sind manchmal bereinigte Größen, ohne dass die Bezeichnung es sagt."]}
+  ebit_adjusted:
+    formula: {en: "EBIT before special items (also underlying or adjusted operating profit).", de: "EBIT vor Sondereinflüssen (auch bereinigtes oder zugrunde liegendes operatives Ergebnis)."}
+    limits: {en: ["Purchase price allocation amortisation is excluded by some companies and kept by others."], de: ["Abschreibungen aus Kaufpreisallokationen schließen manche Unternehmen aus, andere nicht."]}
+  ebit_margin:
+    formula: {en: "EBIT (or operating profit) / revenue, also called return on sales; unadjusted.", de: "EBIT (oder operatives Ergebnis) / Umsatz, auch Umsatzrendite; unbereinigt."}
+    limits: {en: ["German \"Umsatzrendite\" sometimes means net income / revenue; the row label tells."], de: ["„Umsatzrendite“ bedeutet manchmal Jahresergebnis / Umsatz; die Zeilenbezeichnung zeigt es."]}
+  net_income_reported:
+    formula: {en: "Net income for the year as stated in the key figures.", de: "Jahresergebnis, wie in den Kennzahlen angegeben."}
+    limits: {en: ["Can be the group total or the part attributable to shareholders, depending on the key-figure table."], de: ["Kann die Konzernsumme oder der den Aktionären zurechenbare Teil sein, je nach Kennzahlentabelle."]}
+  net_income_adjusted:
+    formula: {en: "Net income before special items and their tax effect (adjusted, underlying or core).", de: "Jahresergebnis vor Sondereinflüssen und deren Steuereffekt (bereinigt, zugrunde liegend oder Kern-)."}
+    limits: {en: ["Adjustments are chosen by management; often the base of the dividend policy, so it can be higher than the IFRS figure for years."], de: ["Die Bereinigungen wählt das Management; oft Grundlage der Dividendenpolitik, daher über Jahre höher als die IFRS-Zahl möglich."]}
+  eps_reported:
+    formula: {en: "Basic earnings per share as stated (IAS 33: profit attributable to ordinary shareholders / weighted average number of shares).", de: "Unverwässertes Ergebnis je Aktie, wie angegeben (IAS 33: den Stammaktionären zurechenbares Ergebnis / gewichtete durchschnittliche Aktienzahl)."}
+    limits: {en: ["Per share class: preference shares can have a different EPS; the currency is the reporting currency."], de: ["Je Aktiengattung: Vorzugsaktien können ein anderes Ergebnis je Aktie haben; Währung ist die Berichtswährung."]}
+  eps_adjusted:
+    formula: {en: "Earnings per share before special items, as defined by the company.", de: "Ergebnis je Aktie vor Sondereinflüssen, wie vom Unternehmen definiert."}
+    limits: {en: ["Not covered by IAS 33; each company decides what to exclude."], de: ["Nicht durch IAS 33 geregelt; jedes Unternehmen entscheidet, was es ausschließt."]}
+  eps_diluted:
+    formula: {en: "Earnings per share after dilution from options, convertibles and share plans (IAS 33), as stated.", de: "Ergebnis je Aktie nach Verwässerung durch Optionen, Wandelanleihen und Aktienpläne (IAS 33), wie angegeben."}
+    limits: {en: ["Also a standardised line item with the same code; this page is the reported one."], de: ["Auch ein standardisierter Posten mit demselben Code; diese Seite ist die berichtete."]}
+  dps:
+    formula: {en: "Dividend per share for the fiscal year (paid or proposed to the annual general meeting).", de: "Dividende je Aktie für das Geschäftsjahr (gezahlt oder der Hauptversammlung vorgeschlagen)."}
+    limits: {en: ["A proposed dividend can still change at the general meeting; special dividends may be included."], de: ["Eine vorgeschlagene Dividende kann sich in der Hauptversammlung noch ändern; Sonderdividenden können enthalten sein."]}
+  payout_ratio:
+    formula: {en: "Dividend for the year / net income (or adjusted net income) of the same year, as stated.", de: "Dividende für das Jahr / (bereinigtes) Jahresergebnis desselben Jahres, wie angegeben."}
+    limits: {en: ["The base (IFRS, adjusted, free cash flow) differs; the computed ratio of the same code uses dividends paid in the year instead."], de: ["Die Basis (IFRS, bereinigt, Free Cashflow) unterscheidet sich; die berechnete Quote desselben Codes nutzt stattdessen die im Jahr gezahlten Dividenden."]}
+  total_dividend:
+    formula: {en: "Total amount of dividends paid or proposed for the year.", de: "Gesamtbetrag der für das Jahr gezahlten oder vorgeschlagenen Dividenden."}
+    limits: {en: ["Paid (cash flow, prior year's dividend) and proposed (this year's) are both matched; the row label tells which."], de: ["Gezahlt (Cashflow, Dividende des Vorjahres) und vorgeschlagen (für dieses Jahr) werden beide erkannt; die Zeilenbezeichnung zeigt, welches."]}
+  share_buyback:
+    formula: {en: "Cash spent on repurchasing own shares in the year.", de: "Im Jahr für den Rückkauf eigener Aktien ausgegebener Betrag."}
+    limits: {en: ["Purchases for employee share plans can be included; programme volumes announced are not the amount spent."], de: ["Käufe für Mitarbeiteraktienprogramme können enthalten sein; angekündigte Programmvolumina sind nicht der ausgegebene Betrag."]}
+  fcf_reported:
+    formula: {en: "Free cash flow as defined by the company (usually operating cash flow minus capital expenditure, often also minus lease payments and interest).", de: "Free Cashflow nach Definition des Unternehmens (meist operativer Cashflow abzüglich Investitionen, oft auch abzüglich Leasingzahlungen und Zinsen)."}
+    limits: {en: ["Definitions differ widely (before or after M&A, leases, interest, pension contributions); \"industrial free cash flow\" excludes financial services."], de: ["Die Definitionen gehen weit auseinander (vor oder nach M&A, Leasing, Zinsen, Pensionsbeiträgen); „industrieller Free Cashflow“ schließt Finanzdienstleistungen aus."]}
+  fcf_adjusted:
+    formula: {en: "Free cash flow before special items or specific payments named by the company.", de: "Free Cashflow vor Sondereinflüssen oder bestimmten, vom Unternehmen genannten Zahlungen."}
+    limits: {en: ["The excluded payments (restructuring, litigation, M&A) are management's choice."], de: ["Die ausgeschlossenen Zahlungen (Restrukturierung, Rechtsstreitigkeiten, M&A) wählt das Management."]}
+  fcf_conversion:
+    formula: {en: "Free cash flow (or operating cash flow) / net income or EBITDA, as defined by the company.", de: "Free Cashflow (oder operativer Cashflow) / Jahresergebnis oder EBITDA, wie vom Unternehmen definiert."}
+    limits: {en: ["Numerator and denominator differ by company; the computed cash conversion ratio uses operating cash flow / net income."], de: ["Zähler und Nenner unterscheiden sich je Unternehmen; die berechnete Cash Conversion nutzt operativen Cashflow / Jahresergebnis."]}
+  operating_cash_flow_reported:
+    formula: {en: "Net cash from operating activities as stated in the key figures or cash flow statement.", de: "Mittelzufluss aus laufender Geschäftstätigkeit, wie in Kennzahlen oder Kapitalflussrechnung angegeben."}
+    limits: {en: ["Interest and taxes can be in or out depending on the company's IFRS presentation choices."], de: ["Zinsen und Steuern können je nach Ausweiswahlrecht des Unternehmens enthalten sein oder nicht."]}
+  capex_reported:
+    formula: {en: "Capital expenditure on property, plant and equipment (and intangible assets where the label says so), as stated.", de: "Investitionen in Sachanlagen (und immaterielle Vermögenswerte, wo die Bezeichnung es sagt), wie angegeben."}
+    limits: {en: ["Some key-figure tables give additions (accrual basis, including leases) instead of cash paid."], de: ["Manche Kennzahlentabellen nennen Zugänge (periodengerecht, einschließlich Leasing) statt der Auszahlungen."]}
+  capex_ratio:
+    formula: {en: "Capital expenditure / revenue, as stated.", de: "Investitionen / Umsatz, wie angegeben."}
+    limits: {en: ["Whether intangibles and leases are in the numerator differs."], de: ["Ob immaterielle Werte und Leasing im Zähler stehen, unterscheidet sich."]}
+  rd_expense_reported:
+    formula: {en: "Research and development costs as stated (expense, or total spending including capitalised development).", de: "Forschungs- und Entwicklungskosten, wie angegeben (Aufwand oder Gesamtausgaben einschließlich aktivierter Entwicklung)."}
+    limits: {en: ["\"R&D spending\" usually includes capitalised development, \"R&D expense\" does not; customer-funded development may be in or out."], de: ["„F&E-Ausgaben“ enthalten meist aktivierte Entwicklung, „F&E-Aufwand“ nicht; kundenfinanzierte Entwicklung kann enthalten sein oder nicht."]}
+  rd_ratio:
+    formula: {en: "R&D costs / revenue, as stated.", de: "F&E-Kosten / Umsatz, wie angegeben."}
+    limits: {en: ["Expense-based and spending-based ratios differ for companies that capitalise development."], de: ["Aufwands- und ausgabenbasierte Quoten unterscheiden sich bei Unternehmen, die Entwicklung aktivieren."]}
+  net_debt_reported:
+    formula: {en: "Financial liabilities minus cash and (often) short-term investments, as defined by the company.", de: "Finanzverbindlichkeiten abzüglich Zahlungsmitteln und (oft) kurzfristiger Anlagen, wie vom Unternehmen definiert."}
+    limits: {en: ["Leases, pensions and hybrid bonds are in or out by company; \"industrial net liquidity\" of carmakers excludes financial services."], de: ["Leasing, Pensionen und Hybridanleihen sind je nach Unternehmen enthalten oder nicht; die „industrielle Nettoliquidität“ von Autoherstellern schließt Finanzdienstleistungen aus."]}
+  net_cash_reported:
+    formula: {en: "Cash and short-term investments minus financial liabilities (the positive side of net debt), as defined by the company.", de: "Zahlungsmittel und kurzfristige Anlagen abzüglich Finanzverbindlichkeiten (die positive Seite der Nettoverschuldung), wie vom Unternehmen definiert."}
+    limits: {en: ["The sign convention differs: net cash positive here, while some tables print it as negative net debt."], de: ["Die Vorzeichenkonvention unterscheidet sich: Nettoliquidität hier positiv, manche Tabellen drucken sie als negative Nettoverschuldung."]}
+  leverage_ratio:
+    formula: {en: "Net debt / EBITDA (often adjusted EBITDA), as stated.", de: "Nettoverschuldung / EBITDA (oft bereinigtes EBITDA), wie angegeben."}
+    limits: {en: ["Both parts are company definitions (covenant leverage); not comparable with the computed net debt / EBITDA.", "A row labelled only \"Leverage ratio\" is taken for this KPI; at banks that is the CRR leverage ratio (tier 1 capital / exposure), a different measure."], de: ["Beide Teile sind Unternehmensdefinitionen (Covenant-Verschuldung); nicht vergleichbar mit der berechneten Nettoverschuldung / EBITDA.", "Eine nur mit „Leverage ratio“ bezeichnete Zeile wird für diese Kennzahl genommen; bei Banken ist das die Verschuldungsquote nach CRR (Kernkapital / Risikoposition), eine andere Größe."]}
+  equity_ratio_reported:
+    formula: {en: "Equity / total assets, as stated.", de: "Eigenkapital / Bilanzsumme, wie angegeben."}
+    limits: {en: ["Some companies count hybrid capital or exclude non-controlling interests."], de: ["Manche Unternehmen rechnen Hybridkapital ein oder schließen nicht beherrschende Anteile aus."]}
+  gearing:
+    formula: {en: "Net debt / equity, as stated.", de: "Nettoverschuldung / Eigenkapital, wie angegeben."}
+    limits: {en: ["German \"Verschuldungsgrad\" can also mean total liabilities / equity; the computed ratio of the same code uses the standardised net debt."], de: ["„Verschuldungsgrad“ kann auch Schulden / Eigenkapital bedeuten; die berechnete Quote desselben Codes nutzt die standardisierte Nettoverschuldung."]}
+  roce_reported:
+    formula: {en: "Return on capital employed: EBIT (often adjusted) / average capital employed, as defined by the company.", de: "Rendite auf das eingesetzte Kapital: EBIT (oft bereinigt) / durchschnittlich eingesetztes Kapital, wie vom Unternehmen definiert."}
+    limits: {en: ["Capital employed definitions (with or without goodwill, cash, leases) vary strongly; before or after tax differs."], de: ["Die Definitionen des eingesetzten Kapitals (mit oder ohne Geschäftswert, Zahlungsmittel, Leasing) variieren stark; vor oder nach Steuern unterscheidet sich."]}
+  roic_reported:
+    formula: {en: "Return on invested capital: operating profit after tax / invested capital, as defined by the company.", de: "Rendite auf das investierte Kapital: operatives Ergebnis nach Steuern / investiertes Kapital, wie vom Unternehmen definiert."}
+    limits: {en: ["Tax rate (notional or actual) and invested capital definition are the company's."], de: ["Steuersatz (pauschal oder tatsächlich) und Definition des investierten Kapitals wählt das Unternehmen."]}
+  roe_reported:
+    formula: {en: "Net income / (average) equity, as stated.", de: "Jahresergebnis / (durchschnittliches) Eigenkapital, wie angegeben."}
+    limits: {en: ["Banks often state it after tax on average tangible or allocated equity; return on tangible equity is excluded by pattern."], de: ["Banken geben sie oft nach Steuern auf durchschnittliches materielles oder zugeordnetes Eigenkapital an; die Rendite auf materielles Eigenkapital ist per Muster ausgeschlossen."]}
+  rote:
+    formula: {en: "Net income attributable to shareholders / average tangible equity (equity minus goodwill and intangible assets).", de: "Den Aktionären zurechenbares Ergebnis / durchschnittliches materielles Eigenkapital (Eigenkapital abzüglich Geschäftswert und immaterieller Vermögenswerte)."}
+    limits: {en: ["Mostly reported by banks; AT1 coupons are deducted by some, not by others."], de: ["Meist von Banken berichtet; AT1-Kupons ziehen manche ab, andere nicht."]}
+  eva:
+    formula: {en: "Economic value added: operating profit after tax minus a capital charge (cost of capital x capital employed), as defined by the company.", de: "Geschäftswertbeitrag: operatives Ergebnis nach Steuern abzüglich Kapitalkosten (Kapitalkostensatz x eingesetztes Kapital), wie vom Unternehmen definiert."}
+    limits: {en: ["Depends on the company's own cost of capital; a negative value is common in weak years."], de: ["Hängt vom eigenen Kapitalkostensatz des Unternehmens ab; ein negativer Wert ist in schwachen Jahren häufig."]}
+  working_capital_reported:
+    formula: {en: "(Trade / operating) working capital as defined by the company, usually inventories + trade receivables - trade payables.", de: "(Operatives) Working Capital nach Definition des Unternehmens, meist Vorräte + Forderungen aus Lieferungen und Leistungen - Verbindlichkeiten aus Lieferungen und Leistungen."}
+    limits: {en: ["German \"Umlaufvermögen\" (current assets) is matched by pattern but is not working capital; check the row label."], de: ["„Umlaufvermögen“ wird per Muster erkannt, ist aber kein Working Capital; die Zeilenbezeichnung prüfen."]}
+  tax_rate_reported:
+    formula: {en: "Income tax expense / profit before tax, as stated (effective or group tax rate).", de: "Ertragsteueraufwand / Ergebnis vor Steuern, wie angegeben (effektive oder Konzernsteuerquote)."}
+    limits: {en: ["Some companies state an adjusted tax rate on adjusted profit."], de: ["Manche Unternehmen nennen eine bereinigte Steuerquote auf das bereinigte Ergebnis."]}
+  special_items:
+    formula: {en: "Total of items the company classes as special, exceptional or non-recurring.", de: "Summe der Posten, die das Unternehmen als Sondereinflüsse, außergewöhnlich oder einmalig einstuft."}
+    limits: {en: ["Sign differs (charges as positive or negative amounts); the classification is management's."], de: ["Das Vorzeichen unterscheidet sich (Belastungen als positive oder negative Beträge); die Einstufung trifft das Management."]}
+  market_cap_reported:
+    formula: {en: "Share price x number of shares at year end, as stated in the report.", de: "Aktienkurs x Aktienzahl zum Jahresende, wie im Bericht angegeben."}
+    limits: {en: ["A year-end figure from the report, not today's market value; several share classes may be included."], de: ["Ein Jahresendwert aus dem Bericht, nicht der heutige Börsenwert; mehrere Aktiengattungen können enthalten sein."]}
+  shares_outstanding_reported:
+    formula: {en: "Number of shares outstanding (or issued) at year end, as stated.", de: "Anzahl ausstehender (oder ausgegebener) Aktien zum Jahresende, wie angegeben."}
+    limits: {en: ["Issued shares include treasury shares, outstanding shares do not; the row label tells."], de: ["Ausgegebene Aktien enthalten eigene Aktien, ausstehende nicht; die Zeilenbezeichnung zeigt es."]}
+  avg_shares:
+    formula: {en: "Weighted average number of shares in the year (the EPS denominator).", de: "Gewichtete durchschnittliche Aktienzahl im Jahr (Nenner des Ergebnisses je Aktie)."}
+    limits: {en: ["Basic and diluted averages differ; the pattern takes the first match."], de: ["Unverwässerter und verwässerter Durchschnitt unterscheiden sich; das Muster nimmt den ersten Treffer."]}
+  # ── banks / insurers / real estate ──
+  cet1_ratio:
+    formula: {en: "Common equity tier 1 capital / risk-weighted assets (CRR Art. 92).", de: "Hartes Kernkapital / risikogewichtete Aktiva (CRR Art. 92)."}
+    limits: {en: ["Fully loaded and transitional (phase-in) ratios differ; requirements and targets are excluded by pattern."], de: ["Voll umgesetzte und Übergangsquoten (phase-in) unterscheiden sich; Anforderungen und Ziele sind per Muster ausgeschlossen."]}
+  total_capital_ratio:
+    formula: {en: "Total own funds / risk-weighted assets (CRR Art. 92).", de: "Gesamte Eigenmittel / risikogewichtete Aktiva (CRR Art. 92)."}
+    limits: {en: ["Transitional and fully loaded figures can both appear in a report."], de: ["Übergangs- und voll umgesetzte Werte können beide im Bericht stehen."]}
+  leverage_ratio_bank:
+    formula: {en: "Tier 1 capital / total exposure measure (CRR Art. 429).", de: "Kernkapital / Gesamtrisikopositionsmessgröße (CRR Art. 429)."}
+    limits: {en: ["Rows labelled only \"Leverage ratio\" go to the net debt / EBITDA KPI first; bank values land here with \"CRR\" in the label or as \"Verschuldungsquote\"."], de: ["Nur mit „Leverage ratio“ bezeichnete Zeilen gehen zuerst an die Kennzahl Nettoverschuldung / EBITDA; Bankwerte landen hier mit „CRR“ in der Bezeichnung oder als „Verschuldungsquote“."]}
+  lcr:
+    formula: {en: "High-quality liquid assets / net cash outflows over a 30-day stress period.", de: "Erstklassige liquide Aktiva / Netto-Mittelabflüsse in einem 30-tägigen Stressszenario."}
+    limits: {en: ["Often reported as an average of the last twelve month-end values, not the year-end value."], de: ["Oft als Durchschnitt der letzten zwölf Monatsendwerte berichtet, nicht als Jahresendwert."]}
+  nsfr:
+    formula: {en: "Available stable funding / required stable funding.", de: "Verfügbare stabile Refinanzierung / erforderliche stabile Refinanzierung."}
+    limits: {en: ["Required in the EU only since June 2021; earlier years may be internal estimates."], de: ["In der EU erst seit Juni 2021 verbindlich; frühere Jahre können interne Schätzungen sein."]}
+  cost_income_ratio_reported:
+    formula: {en: "Operating expenses / operating income (revenues), as stated.", de: "Verwaltungsaufwand / Erträge, wie angegeben."}
+    limits: {en: ["Whether bank levies, deposit-guarantee contributions and loan-loss provisions are included differs."], de: ["Ob Bankenabgaben, Einlagensicherungsbeiträge und Risikovorsorge enthalten sind, unterscheidet sich."]}
+  npl_ratio_reported:
+    formula: {en: "Non-performing loans (or exposures) / total gross loans (or exposures).", de: "Notleidende Kredite (oder Risikopositionen) / gesamte Bruttokredite (oder Risikopositionen)."}
+    limits: {en: ["Loan-based and exposure-based (EBA) definitions differ, and so do denominators."], de: ["Kredit- und risikopositionsbasierte (EBA) Definitionen unterscheiden sich, ebenso die Nenner."]}
+  rwa_reported:
+    formula: {en: "Risk-weighted assets (exposures weighted by their credit, market and operational risk under the CRR).", de: "Risikogewichtete Aktiva (Positionen gewichtet nach Kredit-, Markt- und operationellem Risiko nach CRR)."}
+    limits: {en: ["Internal models make RWA of banks with similar balance sheets differ widely; output floors phase in from 2025."], de: ["Interne Modelle lassen die RWA von Banken mit ähnlichen Bilanzen stark abweichen; Output Floors gelten schrittweise ab 2025."]}
+  solvency_ratio:
+    formula: {en: "Eligible own funds / solvency capital requirement (Solvency II).", de: "Anrechnungsfähige Eigenmittel / Solvenzkapitalanforderung (Solvency II)."}
+    limits: {en: ["With or without transitional measures and volatility adjustment; internal and standard models differ."], de: ["Mit oder ohne Übergangsmaßnahmen und Volatilitätsanpassung; interne Modelle und Standardformel unterscheiden sich."]}
+  combined_ratio:
+    formula: {en: "(Claims incurred + expenses) / net earned premiums (non-life insurance).", de: "(Schadenaufwand + Kosten) / verdiente Nettobeiträge (Schaden-/Unfallversicherung)."}
+    limits: {en: ["Under IFRS 17 the denominator is insurance revenue; values before and after 2023 are not comparable. Discounting of claims differs."], de: ["Nach IFRS 17 ist der Nenner der Versicherungsumsatz; Werte vor und nach 2023 sind nicht vergleichbar. Die Abzinsung von Schäden unterscheidet sich."]}
+  gross_written_premiums:
+    formula: {en: "Premiums written in the year before reinsurance.", de: "Im Jahr gebuchte Beiträge vor Rückversicherung."}
+    limits: {en: ["Not an IFRS 17 line; companies show it as a management figure since 2023."], de: ["Kein IFRS-17-Posten; seit 2023 als Steuerungsgröße gezeigt."]}
+  insurance_revenue_reported:
+    formula: {en: "Insurance revenue under IFRS 17 (expected claims and expenses plus release of the contractual service margin and risk adjustment).", de: "Versicherungsumsatz nach IFRS 17 (erwartete Schäden und Kosten plus Auflösung der vertraglichen Servicemarge und Risikoanpassung)."}
+    limits: {en: ["Exists only from 2023 (IFRS 17); not comparable with earlier premium figures."], de: ["Existiert erst ab 2023 (IFRS 17); nicht vergleichbar mit früheren Beitragszahlen."]}
+  csm:
+    formula: {en: "Contractual service margin: unearned profit of insurance contracts in force (IFRS 17).", de: "Vertragliche Servicemarge: noch nicht verdienter Gewinn aus bestehenden Versicherungsverträgen (IFRS 17)."}
+    limits: {en: ["Gross or net of reinsurance; only from 2023."], de: ["Brutto oder netto nach Rückversicherung; erst ab 2023."]}
+  aum:
+    formula: {en: "Assets managed for clients at year end.", de: "Für Kunden verwaltetes Vermögen zum Jahresende."}
+    limits: {en: ["Whether advised assets, assets under administration and double counting between units are included is the company's choice."], de: ["Ob beratenes Vermögen, verwahrtes Vermögen und Doppelzählungen zwischen Einheiten enthalten sind, entscheidet das Unternehmen."]}
+  loans_to_customers:
+    formula: {en: "Loans and advances to customers at year end.", de: "Forderungen an Kunden zum Jahresende."}
+    limits: {en: ["Gross or net of loan-loss allowances; reverse repos may be included."], de: ["Brutto oder netto nach Risikovorsorge; Reverse Repos können enthalten sein."]}
+  customer_deposits:
+    formula: {en: "Deposits from customers at year end.", de: "Kundeneinlagen zum Jahresende."}
+    limits: {en: ["Repos and deposits from banks are separate lines but sometimes included."], de: ["Repos und Einlagen von Banken sind eigene Posten, aber manchmal enthalten."]}
+  net_interest_income_reported:
+    formula: {en: "Interest income minus interest expense.", de: "Zinserträge abzüglich Zinsaufwendungen."}
+    limits: {en: ["Trading-book interest can be in the trading result instead."], de: ["Zinsen des Handelsbuchs können stattdessen im Handelsergebnis stehen."]}
+  net_interest_margin_reported:
+    formula: {en: "Net interest income / average interest-bearing assets.", de: "Zinsüberschuss / durchschnittliche verzinsliche Aktiva."}
+    limits: {en: ["The asset base (total assets, loans, interest-bearing assets) differs between banks."], de: ["Die Bezugsbasis (Bilanzsumme, Kredite, verzinsliche Aktiva) unterscheidet sich zwischen Banken."]}
+  ffo:
+    formula: {en: "Funds from operations of real estate companies: net income excluding valuation results, disposal gains and deferred taxes, as defined by the company.", de: "Funds from Operations von Immobiliengesellschaften: Ergebnis ohne Bewertungsergebnisse, Veräußerungsgewinne und latente Steuern, wie vom Unternehmen definiert."}
+    limits: {en: ["FFO I / FFO II and EPRA earnings differ; no binding definition in Europe."], de: ["FFO I / FFO II und EPRA Earnings unterscheiden sich; in Europa keine verbindliche Definition."]}
+  epra_ntA:
+    formula: {en: "EPRA net tangible assets (EPRA Best Practices Recommendations): IFRS equity adjusted for deferred taxes, derivatives and intangibles.", de: "EPRA Net Tangible Assets (EPRA Best Practices Recommendations): IFRS-Eigenkapital bereinigt um latente Steuern, Derivate und immaterielle Werte."}
+    limits: {en: ["Reports print the total and the value per share; rows per share are skipped, only the total is taken."], de: ["Berichte drucken den Gesamtwert und den Wert je Aktie; Zeilen je Aktie werden übersprungen, nur der Gesamtwert wird übernommen."]}
+  ltv:
+    formula: {en: "Loan-to-value: net financial debt / market value of the property portfolio.", de: "Loan-to-Value: Nettofinanzverschuldung / Marktwert des Immobilienportfolios."}
+    limits: {en: ["Depends on appraised values that lag the market; the EPRA LTV definition differs from covenant LTVs."], de: ["Hängt von Gutachterwerten ab, die dem Markt nachlaufen; die EPRA-LTV-Definition weicht von Covenant-LTVs ab."]}
+  # ── segments ──
+  segment_revenue:
+    formula: {en: "Revenue of one operating segment (IFRS 8), including or excluding intersegment sales as the table states.", de: "Umsatz eines Geschäftssegments (IFRS 8), mit oder ohne Umsätze zwischen Segmenten, wie die Tabelle angibt."}
+    limits: {en: ["Not matched from tables yet (needs the segment name); segments are re-cut when companies reorganise."], de: ["Noch nicht aus Tabellen zugeordnet (braucht den Segmentnamen); Segmente werden bei Reorganisationen neu geschnitten."]}
+  segment_ebit:
+    formula: {en: "Profit measure of one operating segment as reported to the chief operating decision maker (IFRS 8), often adjusted EBIT.", de: "Ergebnisgröße eines Geschäftssegments, wie an die verantwortliche Unternehmensinstanz berichtet (IFRS 8), oft bereinigtes EBIT."}
+    limits: {en: ["Not matched from tables yet; the segment profit measure is whatever management uses and need not add up to group EBIT."], de: ["Noch nicht aus Tabellen zugeordnet; die Segmentergebnisgröße ist die des Managements und muss sich nicht zum Konzern-EBIT aufsummieren."]}
+  # ── operating ──
+  deliveries_units:
+    formula: {en: "Number of units (vehicles, aircraft, machines) delivered to customers in the year.", de: "Anzahl der im Jahr an Kunden ausgelieferten Einheiten (Fahrzeuge, Flugzeuge, Maschinen)."}
+    limits: {en: ["Deliveries, sales and registrations are different counts; joint ventures (e.g. in China) are included by some carmakers."], de: ["Auslieferungen, Absatz und Zulassungen sind verschiedene Zählungen; Gemeinschaftsunternehmen (z. B. in China) zählen manche Autohersteller mit."]}
+  production_units:
+    formula: {en: "Number of units produced in the year.", de: "Anzahl der im Jahr produzierten Einheiten."}
+    limits: {en: ["Includes or excludes production of joint ventures and contract manufacturers, by company."], de: ["Produktion von Gemeinschaftsunternehmen und Auftragsfertigern ist je nach Unternehmen enthalten oder nicht."]}
+  stores:
+    formula: {en: "Number of stores or branches at year end.", de: "Anzahl der Filialen oder Geschäftsstellen zum Jahresende."}
+    limits: {en: ["Franchise and partner stores are counted by some, not by others."], de: ["Franchise- und Partnerfilialen zählen manche mit, andere nicht."]}
+  customers:
+    formula: {en: "Number of customers (active accounts, contracts or clients) at year end.", de: "Anzahl der Kunden (aktive Konten, Verträge oder Mandanten) zum Jahresende."}
+    limits: {en: ["\"Active\" is defined by each company (e.g. a purchase in the last 12 months); the row can also be revenue by customer group, which the unit check excludes."], de: ["„Aktiv“ definiert jedes Unternehmen selbst (z. B. ein Kauf in den letzten 12 Monaten); die Zeile kann auch Umsatz nach Kundengruppe sein, was die Einheitenprüfung ausschließt."]}
+  subscribers:
+    formula: {en: "Number of subscribers, connections or lines (mobile, broadband, TV) at year end.", de: "Anzahl der Abonnenten, Anschlüsse oder Leitungen (Mobilfunk, Breitband, TV) zum Jahresende."}
+    limits: {en: ["Only in tables whose caption names a telecom context; machine-to-machine SIMs and wholesale lines are in or out by company."], de: ["Nur in Tabellen, deren Überschrift einen Telekommunikationsbezug nennt; Maschinen-SIMs und Wholesale-Anschlüsse sind je nach Unternehmen enthalten."]}
+  patents:
+    formula: {en: "Number of patents held or patent applications filed, as stated.", de: "Anzahl gehaltener Patente oder eingereichter Patentanmeldungen, wie angegeben."}
+    limits: {en: ["Patents held, families and new filings are different counts; the label tells which."], de: ["Gehaltene Patente, Patentfamilien und Neuanmeldungen sind verschiedene Zählungen; die Bezeichnung zeigt, welche."]}
+  production_volume_t:
+    formula: {en: "Production volume in tonnes (steel, chemicals, building materials).", de: "Produktionsmenge in Tonnen (Stahl, Chemie, Baustoffe)."}
+    limits: {en: ["Crude and finished output, own and tolling production differ."], de: ["Rohproduktion und Fertigware, Eigen- und Lohnfertigung unterscheiden sich."]}
+  oil_gas_production:
+    formula: {en: "Oil and gas production in thousand barrels of oil equivalent per day (kboe/d).", de: "Öl- und Gasförderung in tausend Barrel Öläquivalent pro Tag (kboe/d)."}
+    limits: {en: ["Working interest or net entitlement volumes; the gas-to-oil conversion factor is the company's."], de: ["Bruttoanteil (working interest) oder Nettoanspruch; der Umrechnungsfaktor Gas zu Öl ist der des Unternehmens."]}
+  installed_capacity:
+    formula: {en: "Installed generation capacity in MW (or GW), as stated.", de: "Installierte Erzeugungsleistung in MW (oder GW), wie angegeben."}
+    limits: {en: ["Gross (100 % of plants) or net (pro-rata share) capacity; the number is taken without converting MW and GW, so read the unit with the row label."], de: ["Brutto- (100 % der Anlagen) oder Nettoleistung (anteilig); die Zahl wird ohne Umrechnung von MW und GW übernommen, daher die Einheit mit der Zeilenbezeichnung lesen."]}
+  passengers:
+    formula: {en: "Number of passengers carried in the year.", de: "Anzahl der im Jahr beförderten Passagiere."}
+    limits: {en: ["Airports count arriving and departing passengers, airlines count passengers flown; transfer passengers can be counted twice."], de: ["Flughäfen zählen an- und abfliegende Passagiere, Fluggesellschaften beförderte; Umsteiger können doppelt zählen."]}
+  load_factor:
+    formula: {en: "Revenue passenger kilometres / available seat kilometres.", de: "Verkaufte Passagierkilometer / angebotene Sitzkilometer."}
+    limits: {en: ["German \"Auslastung\" alone can mean capacity utilisation of plants, which this KPI also takes."], de: ["„Auslastung“ allein kann die Kapazitätsauslastung von Werken meinen, die diese Kennzahl ebenfalls übernimmt."]}
+  occupancy_rate:
+    formula: {en: "Let (occupancy) or vacant (vacancy) share of the rentable portfolio; EPRA vacancy rate = estimated rental value of vacant space / estimated rental value of the whole portfolio.", de: "Vermieteter (Belegung) oder leerstehender (Leerstand) Anteil des vermietbaren Bestands; EPRA-Leerstandsquote = Mietwert der leeren Flächen / Mietwert des Gesamtbestands."}
+    limits: {en: ["Occupancy and vacancy are opposite measures under one KPI; the row label tells which. Area-based and rent-based rates differ."], de: ["Belegung und Leerstand sind gegensätzliche Größen unter einer Kennzahl; die Zeilenbezeichnung zeigt, welche. Flächen- und mietbasierte Quoten unterscheiden sich."]}
+  parcels:
+    formula: {en: "Number of parcels or shipments handled in the year.", de: "Anzahl der im Jahr beförderten Pakete oder Sendungen."}
+    limits: {en: ["Items, parcels and shipments are counted differently; partner networks may be included."], de: ["Stücke, Pakete und Sendungen werden unterschiedlich gezählt; Partnernetze können enthalten sein."]}
+  tons_shipped:
+    formula: {en: "Tonnes shipped or sold in the year.", de: "Im Jahr versandte oder verkaufte Tonnen."}
+    limits: {en: ["Shipments and sales volumes differ by intra-group deliveries and trading volumes."], de: ["Versand- und Absatzmengen unterscheiden sich durch konzerninterne Lieferungen und Handelsmengen."]}
+  transactions:
+    formula: {en: "Number of transactions processed in the year (payments, trades).", de: "Anzahl der im Jahr abgewickelten Transaktionen (Zahlungen, Handelsgeschäfte)."}
+    limits: {en: ["What one transaction is (authorisation, settlement, order) is the company's definition."], de: ["Was eine Transaktion ist (Autorisierung, Abwicklung, Auftrag), definiert das Unternehmen."]}
+  customer_satisfaction:
+    formula: {en: "Net promoter score (share of promoters minus share of detractors, -100 to 100) or a customer satisfaction index, as stated.", de: "Net Promoter Score (Anteil Promotoren minus Anteil Kritiker, -100 bis 100) oder ein Kundenzufriedenheitsindex, wie angegeben."}
+    limits: {en: ["Survey design, sample and scale are the company's; NPS and satisfaction indices are different scales under one KPI."], de: ["Befragungsdesign, Stichprobe und Skala wählt das Unternehmen; NPS und Zufriedenheitsindizes sind verschiedene Skalen unter einer Kennzahl."]}
+  # ── workforce ──
+  employees_headcount:
+    formula: {en: "Number of employees (persons) at year end.", de: "Anzahl der Beschäftigten (Köpfe) zum Jahresende."}
+    limits: {en: ["Apprentices, temporary staff and employees of joint ventures are in or out by company; ESRS S1-6 asks for headcount."], de: ["Auszubildende, Leiharbeitskräfte und Beschäftigte von Gemeinschaftsunternehmen sind je nach Unternehmen enthalten; ESRS S1-6 verlangt Köpfe."]}
+  employees_fte:
+    formula: {en: "Number of employees in full-time equivalents at year end (part-time staff counted pro rata).", de: "Beschäftigte in Vollzeitäquivalenten zum Jahresende (Teilzeitkräfte anteilig)."}
+    limits: {en: ["Lower than headcount wherever part-time work is common; not comparable with headcount figures."], de: ["Niedriger als die Kopfzahl, wo Teilzeit verbreitet ist; nicht mit Kopfzahlen vergleichbar."]}
+  employees_average:
+    formula: {en: "Average number of employees over the year (as required in the notes, e.g. HGB § 314).", de: "Durchschnittliche Zahl der Beschäftigten im Jahr (Pflichtangabe im Anhang, z. B. § 314 HGB)."}
+    limits: {en: ["Averages smooth acquisitions and seasonal staff; headcount or FTE basis differs."], de: ["Durchschnitte glätten Zukäufe und Saisonkräfte; Kopf- oder Vollzeitbasis unterscheidet sich."]}
+  personnel_expenses:
+    formula: {en: "Wages, salaries, social security and pension costs of the year.", de: "Löhne, Gehälter, Sozialabgaben und Altersversorgung des Jahres."}
+    limits: {en: ["Share-based payment and restructuring costs can be in or out; only companies using the nature-of-expense method show it in the income statement."], de: ["Aktienbasierte Vergütung und Restrukturierungskosten können enthalten sein oder nicht; nur beim Gesamtkostenverfahren steht er in der Gewinn- und Verlustrechnung."]}
+  training_hours:
+    formula: {en: "Training hours / number of employees (average per employee or FTE).", de: "Weiterbildungsstunden / Anzahl der Beschäftigten (Durchschnitt je Kopf oder Vollzeitäquivalent)."}
+    limits: {en: ["Whether e-learning and mandatory safety training count is the company's choice."], de: ["Ob E-Learning und Pflichtunterweisungen zählen, entscheidet das Unternehmen."]}
+  training_spend:
+    formula: {en: "Expenditure on training and further education in the year.", de: "Ausgaben für Aus- und Weiterbildung im Jahr."}
+    limits: {en: ["External costs only, or including trainers' time and apprentices' pay, by company."], de: ["Nur externe Kosten oder einschließlich Trainerzeit und Ausbildungsvergütung, je nach Unternehmen."]}
+  apprentices:
+    formula: {en: "Number of apprentices and trainees at year end.", de: "Anzahl der Auszubildenden zum Jahresende."}
+    limits: {en: ["Dual students and interns are counted by some companies."], de: ["Dual Studierende und Praktikanten zählen manche Unternehmen mit."]}
+  employee_turnover:
+    formula: {en: "Employees who left in the year / average (or year-end) number of employees.", de: "Im Jahr ausgeschiedene Beschäftigte / durchschnittliche (oder Jahresend-)Beschäftigtenzahl."}
+    limits: {en: ["Voluntary only or all leavers (retirements, layoffs, end of fixed-term contracts) differs; ESRS S1-6 asks for all leavers."], de: ["Nur freiwillige oder alle Abgänge (Ruhestand, Kündigungen, Befristungsende) unterscheiden sich; ESRS S1-6 verlangt alle Abgänge."]}
+  absence_rate:
+    formula: {en: "Days or hours of absence (sickness) / scheduled working time.", de: "Abwesenheitstage oder -stunden (Krankheit) / Sollarbeitszeit."}
+    limits: {en: ["Long-term illness and parental leave are in or out by company."], de: ["Langzeiterkrankungen und Elternzeit sind je nach Unternehmen enthalten oder nicht."]}
+  engagement_score:
+    formula: {en: "Result of the company's employee survey on an index of 0-100.", de: "Ergebnis der Mitarbeiterbefragung des Unternehmens als Index von 0-100."}
+    limits: {en: ["Each survey provider has its own scale and questions; only comparable within one company over time."], de: ["Jeder Befragungsanbieter hat eigene Skala und Fragen; nur innerhalb eines Unternehmens über die Zeit vergleichbar."]}
+  women_workforce:
+    formula: {en: "Women / all employees.", de: "Frauen / alle Beschäftigten."}
+    limits: {en: ["Headcount or FTE basis and the group boundary differ."], de: ["Kopf- oder Vollzeitbasis und Konzerngrenze unterscheiden sich."]}
+  women_management:
+    formula: {en: "Women in management positions / all management positions.", de: "Frauen in Führungspositionen / alle Führungspositionen."}
+    limits: {en: ["\"Management\" is the company's definition (top management only, or all leadership levels)."], de: ["„Management“ definiert das Unternehmen (nur oberste Ebene oder alle Führungsebenen)."]}
+  women_board:
+    formula: {en: "Women members / all members of the supervisory or management board (or one-tier board).", de: "Weibliche Mitglieder / alle Mitglieder von Aufsichtsrat oder Vorstand (oder monistischem Board)."}
+    limits: {en: ["The KPI does not say which board; the row label and caption tell. Employee representatives count in German supervisory boards."], de: ["Die Kennzahl sagt nicht, welches Gremium; Zeilenbezeichnung und Überschrift zeigen es. Arbeitnehmervertreter zählen in deutschen Aufsichtsräten mit."]}
+  gender_pay_gap:
+    formula: {en: "(Average gross hourly pay of men - of women) / average gross hourly pay of men (ESRS S1-16).", de: "(Durchschnittlicher Bruttostundenlohn der Männer - der Frauen) / durchschnittlicher Bruttostundenlohn der Männer (ESRS S1-16)."}
+    limits: {en: ["Unadjusted (all employees) and adjusted (same role) gaps are very different; before ESRS many reported only one country."], de: ["Unbereinigte (alle Beschäftigten) und bereinigte (gleiche Tätigkeit) Lücken unterscheiden sich stark; vor den ESRS berichteten viele nur für ein Land."]}
+  pay_ratio:
+    formula: {en: "Annual total remuneration of the highest-paid individual / median annual total remuneration of all other employees (ESRS S1-16).", de: "Jährliche Gesamtvergütung der bestbezahlten Person / Median der jährlichen Gesamtvergütung aller anderen Beschäftigten (ESRS S1-16)."}
+    limits: {en: ["Before ESRS, CEO pay ratios used different bases (US: median employee by SEC rules); purchasing power adjustments are optional."], de: ["Vor den ESRS nutzten CEO-Pay-Ratios andere Basen (USA: Medianbeschäftigter nach SEC-Regeln); Kaufkraftbereinigungen sind optional."]}
+  collective_bargaining:
+    formula: {en: "Employees covered by collective bargaining agreements / all employees.", de: "Von Tarifverträgen erfasste Beschäftigte / alle Beschäftigten."}
+    limits: {en: ["Coverage depends heavily on the countries a company operates in."], de: ["Die Abdeckung hängt stark von den Ländern ab, in denen ein Unternehmen tätig ist."]}
+  employees_disabilities:
+    formula: {en: "Employees with disabilities / all employees.", de: "Beschäftigte mit Behinderung / alle Beschäftigten."}
+    limits: {en: ["Legal definitions and the duty to disclose differ by country; often only the home country is covered."], de: ["Rechtliche Definitionen und Offenlegungspflichten unterscheiden sich je Land; oft ist nur das Heimatland erfasst."]}
+  fatalities:
+    formula: {en: "Number of work-related fatalities in the year.", de: "Anzahl der arbeitsbedingten Todesfälle im Jahr."}
+    limits: {en: ["Own employees only or including contractors; commuting accidents are counted by some."], de: ["Nur eigene Beschäftigte oder einschließlich Fremdfirmen; Wegeunfälle zählen manche mit."]}
+  ltifr:
+    formula: {en: "Lost-time injuries x 1,000,000 (or 200,000) / hours worked.", de: "Unfälle mit Ausfallzeit x 1.000.000 (oder 200.000) / geleistete Arbeitsstunden."}
+    limits: {en: ["The base (1,000,000 or 200,000 hours) changes the value by a factor of five; the minimum lost time (one day or one shift) differs."], de: ["Die Basis (1.000.000 oder 200.000 Stunden) ändert den Wert um den Faktor fünf; die Mindestausfallzeit (ein Tag oder eine Schicht) unterscheidet sich."]}
+  trir:
+    formula: {en: "Recordable work-related injuries x 1,000,000 (ESRS) or 200,000 (OSHA) / hours worked.", de: "Meldepflichtige Arbeitsunfälle x 1.000.000 (ESRS) oder 200.000 (OSHA) / geleistete Arbeitsstunden."}
+    limits: {en: ["What is recordable follows national rules; the hours base differs as for LTIFR."], de: ["Was meldepflichtig ist, folgt nationalen Regeln; die Stundenbasis unterscheidet sich wie bei der LTIFR."]}
+  recordable_injuries:
+    formula: {en: "Number of recordable work-related accidents in the year.", de: "Anzahl der meldepflichtigen Arbeitsunfälle im Jahr."}
+    limits: {en: ["Thresholds (more than three days of absence in Germany) differ by country."], de: ["Schwellen (in Deutschland mehr als drei Tage Ausfall) unterscheiden sich je Land."]}
+  days_lost:
+    formula: {en: "Days lost due to work-related injuries in the year.", de: "Durch Arbeitsunfälle verlorene Tage im Jahr."}
+    limits: {en: ["Calendar or working days; days of accidents from earlier years may be included."], de: ["Kalender- oder Arbeitstage; Ausfalltage aus Unfällen früherer Jahre können enthalten sein."]}
+  community_investment:
+    formula: {en: "Donations, sponsoring and community investment in the year.", de: "Spenden, Sponsoring und gesellschaftliches Engagement im Jahr."}
+    limits: {en: ["Sponsoring with marketing purpose and in-kind donations are counted by some."], de: ["Sponsoring mit Werbezweck und Sachspenden zählen manche mit."]}
+  # ── climate ──
+  ghg_scope1:
+    formula: {en: "Direct greenhouse gas emissions from sources the company owns or controls, in tonnes of CO2 equivalent (GHG Protocol, ESRS E1-6).", de: "Direkte Treibhausgasemissionen aus Quellen im Besitz oder unter Kontrolle des Unternehmens, in Tonnen CO2-Äquivalent (GHG Protocol, ESRS E1-6)."}
+    limits: {en: ["Operational or financial control, or equity share, changes which sites count; refrigerant leaks and company cars are often estimated."], de: ["Operative oder finanzielle Kontrolle oder Kapitalanteil ändern, welche Standorte zählen; Kältemittelverluste und Dienstwagen werden oft geschätzt."]}
+  ghg_scope2_location:
+    formula: {en: "Indirect emissions from purchased electricity, heat and steam, using average grid emission factors (location-based).", de: "Indirekte Emissionen aus eingekauftem Strom, Wärme und Dampf mit durchschnittlichen Netz-Emissionsfaktoren (standortbasiert)."}
+    limits: {en: ["Depends on the grid mix of the countries, not on the company's purchasing; factors are updated with a lag."], de: ["Hängt vom Netzmix der Länder ab, nicht vom Einkauf des Unternehmens; Faktoren werden verzögert aktualisiert."]}
+  ghg_scope2_market:
+    formula: {en: "Indirect emissions from purchased energy using the factors of the contracts the company bought (green power, certificates; market-based).", de: "Indirekte Emissionen aus eingekaufter Energie mit den Faktoren der gekauften Verträge (Ökostrom, Zertifikate; marktbasiert)."}
+    limits: {en: ["Unbundled certificates (guarantees of origin) can bring it close to zero without changing the electricity used."], de: ["Entkoppelte Zertifikate (Herkunftsnachweise) können ihn nahe null bringen, ohne den genutzten Strom zu ändern."]}
+  ghg_scope3:
+    formula: {en: "Other indirect emissions of the value chain, sum of the 15 GHG Protocol categories the company reports.", de: "Sonstige indirekte Emissionen der Wertschöpfungskette, Summe der berichteten 15 Kategorien des GHG Protocol."}
+    limits: {en: ["Which categories are included changes between years and companies; mostly modelled with spend-based factors, uncertainty is high."], de: ["Welche Kategorien enthalten sind, wechselt zwischen Jahren und Unternehmen; meist mit ausgabenbasierten Faktoren modelliert, die Unsicherheit ist hoch."]}
+  ghg_scope3_cat1:
+    formula: {en: "Scope 3 category 1: emissions from purchased goods and services (cradle to gate).", de: "Scope 3 Kategorie 1: Emissionen eingekaufter Waren und Dienstleistungen (cradle to gate)."}
+    limits: {en: ["Spend-based estimates move with prices and exchange rates, not only with emissions."], de: ["Ausgabenbasierte Schätzungen bewegen sich mit Preisen und Wechselkursen, nicht nur mit Emissionen."]}
+  ghg_scope3_cat11:
+    formula: {en: "Scope 3 category 11: lifetime emissions from the use of products sold in the year.", de: "Scope 3 Kategorie 11: Lebensdauer-Emissionen aus der Nutzung der im Jahr verkauften Produkte."}
+    limits: {en: ["Assumed lifetimes, usage and future grid factors drive the figure; direct and indirect use-phase emissions are mixed by some."], de: ["Angenommene Lebensdauer, Nutzung und künftige Netzfaktoren bestimmen die Zahl; direkte und indirekte Nutzungsemissionen mischen manche."]}
+  ghg_total_location:
+    formula: {en: "Scope 1 + scope 2 (location-based) + scope 3, as stated.", de: "Scope 1 + Scope 2 (standortbasiert) + Scope 3, wie angegeben."}
+    limits: {en: ["Some totals leave out scope 3 or parts of it; the row label shows the scopes."], de: ["Manche Summen lassen Scope 3 oder Teile davon weg; die Zeilenbezeichnung zeigt die Scopes."]}
+  ghg_total_market:
+    formula: {en: "Scope 1 + scope 2 (market-based) + scope 3, as stated.", de: "Scope 1 + Scope 2 (marktbasiert) + Scope 3, wie angegeben."}
+    limits: {en: ["As for the location-based total; certificates lower the scope 2 part."], de: ["Wie bei der standortbasierten Summe; Zertifikate senken den Scope-2-Anteil."]}
+  ghg_intensity_revenue:
+    formula: {en: "Total GHG emissions (tCO2e) / net revenue (ESRS E1-6: per EUR million).", de: "THG-Emissionen gesamt (t CO2e) / Nettoumsatz (ESRS E1-6: je Mio. EUR)."}
+    limits: {en: ["The revenue unit (million or thousand, currency) and the scopes in the numerator vary; taken without rescaling."], de: ["Die Umsatzeinheit (Millionen oder Tausend, Währung) und die Scopes im Zähler variieren; ohne Umskalierung übernommen."]}
+  ghg_removals:
+    formula: {en: "GHG removals in own operations or the value chain, or carbon credits retired, in tCO2e.", de: "THG-Entnahmen im eigenen Betrieb oder in der Wertschöpfungskette oder stillgelegte CO2-Zertifikate, in t CO2e."}
+    limits: {en: ["Removals and purchased credits are different things under one KPI; credit quality varies widely."], de: ["Entnahmen und gekaufte Zertifikate sind verschiedene Dinge unter einer Kennzahl; die Qualität der Zertifikate schwankt stark."]}
+  internal_carbon_price:
+    formula: {en: "Price per tonne of CO2e the company applies internally (shadow price or internal fee).", de: "Preis je Tonne CO2e, den das Unternehmen intern ansetzt (Schattenpreis oder interne Abgabe)."}
+    limits: {en: ["Shadow prices for investment decisions and real internal fees are both reported; several prices per company are common."], de: ["Schattenpreise für Investitionsentscheidungen und echte interne Abgaben werden beide berichtet; mehrere Preise je Unternehmen sind üblich."]}
+  biogenic_emissions:
+    formula: {en: "CO2 emissions from burning or decomposing biomass, reported outside scopes 1-3 (ESRS E1-6).", de: "CO2-Emissionen aus Verbrennung oder Zersetzung von Biomasse, außerhalb von Scope 1-3 berichtet (ESRS E1-6)."}
+    limits: {en: ["Rarely reported before the ESRS; boundary as for scope 1."], de: ["Vor den ESRS selten berichtet; Abgrenzung wie bei Scope 1."]}
+  nox_emissions:
+    formula: {en: "Emissions of nitrogen oxides to air, in tonnes.", de: "Emissionen von Stickoxiden in die Luft, in Tonnen."}
+    limits: {en: ["Measured at large plants, estimated elsewhere; reporting thresholds (E-PRTR) leave small sites out."], de: ["An Großanlagen gemessen, sonst geschätzt; Meldeschwellen (E-PRTR) lassen kleine Standorte weg."]}
+  sox_emissions:
+    formula: {en: "Emissions of sulphur oxides to air, in tonnes.", de: "Emissionen von Schwefeloxiden in die Luft, in Tonnen."}
+    limits: {en: ["As for NOx; shipping emissions are in or out by company."], de: ["Wie bei NOx; Emissionen der Schifffahrt sind je nach Unternehmen enthalten."]}
+  voc_emissions:
+    formula: {en: "Emissions of volatile organic compounds to air, in tonnes.", de: "Emissionen flüchtiger organischer Verbindungen in die Luft, in Tonnen."}
+    limits: {en: ["Methane is included (VOC) or excluded (NMVOC) by company."], de: ["Methan ist je nach Unternehmen enthalten (VOC) oder nicht (NMVOC)."]}
+  sites_biodiversity:
+    formula: {en: "Number of sites in or near biodiversity-sensitive areas (ESRS E4-5).", de: "Anzahl der Standorte in oder nahe biodiversitätssensiblen Gebieten (ESRS E4-5)."}
+    limits: {en: ["\"Near\" is defined by each company (distance thresholds); protected-area databases differ."], de: ["„Nahe“ definiert jedes Unternehmen (Abstandsschwellen); Schutzgebietsdatenbanken unterscheiden sich."]}
+  # ── energy ──
+  energy_total:
+    formula: {en: "Total energy consumption from fossil, nuclear and renewable sources, in MWh (ESRS E1-5).", de: "Gesamtenergieverbrauch aus fossilen, nuklearen und erneuerbaren Quellen, in MWh (ESRS E1-5)."}
+    limits: {en: ["Feedstock use and self-generated energy sold on are treated differently by companies."], de: ["Rohstoffeinsatz und selbst erzeugte, weiterverkaufte Energie behandeln Unternehmen unterschiedlich."]}
+  energy_renewable:
+    formula: {en: "Energy consumption from renewable sources (purchased and self-generated), in MWh.", de: "Energieverbrauch aus erneuerbaren Quellen (eingekauft und selbst erzeugt), in MWh."}
+    limits: {en: ["Purchased certificates are counted as renewable by many; the grid's renewable share by others."], de: ["Gekaufte Zertifikate zählen viele als erneuerbar; andere den erneuerbaren Anteil des Netzes."]}
+  energy_renewable_share:
+    formula: {en: "Energy from renewable sources / total energy consumption.", de: "Energie aus erneuerbaren Quellen / Gesamtenergieverbrauch."}
+    limits: {en: ["Some companies give the renewable share of electricity only, which is much higher than that of total energy."], de: ["Manche Unternehmen nennen nur den erneuerbaren Anteil am Strom, der deutlich höher ist als der am Gesamtenergieverbrauch."]}
+  energy_fossil:
+    formula: {en: "Energy consumption from fossil sources (coal, oil, gas, fossil share of purchased energy), in MWh.", de: "Energieverbrauch aus fossilen Quellen (Kohle, Öl, Gas, fossiler Anteil eingekaufter Energie), in MWh."}
+    limits: {en: ["Nuclear energy is a separate line in the ESRS; older reports split only into renewable and non-renewable."], de: ["Kernenergie ist in den ESRS eine eigene Zeile; ältere Berichte teilen nur in erneuerbar und nicht erneuerbar."]}
+  electricity_consumption:
+    formula: {en: "Electricity consumed in the year, in MWh.", de: "Im Jahr verbrauchter Strom, in MWh."}
+    limits: {en: ["Purchased only or including self-generated electricity, by company."], de: ["Nur eingekaufter oder einschließlich selbst erzeugten Stroms, je nach Unternehmen."]}
+  energy_intensity:
+    formula: {en: "Total energy consumption / net revenue (ESRS E1-5: MWh per EUR million, high climate impact sectors).", de: "Gesamtenergieverbrauch / Nettoumsatz (ESRS E1-5: MWh je Mio. EUR, klimaintensive Sektoren)."}
+    limits: {en: ["Also reported per unit produced or per employee; the denominator is taken from the label, without rescaling."], de: ["Auch je produzierter Einheit oder je Beschäftigten berichtet; der Nenner ergibt sich aus der Bezeichnung, ohne Umskalierung."]}
+  # ── water, waste, resources ──
+  water_consumption:
+    formula: {en: "Water consumed (withdrawn and not returned), in cubic metres (ESRS E3-4).", de: "Verbrauchtes Wasser (entnommen und nicht zurückgegeben), in Kubikmetern (ESRS E3-4)."}
+    limits: {en: ["Many reports before the ESRS call withdrawal \"consumption\"; cooling water passing through is included by some."], de: ["Viele Berichte vor den ESRS nennen die Entnahme „Verbrauch“; durchlaufendes Kühlwasser rechnen manche ein."]}
+  water_withdrawal:
+    formula: {en: "Water withdrawn from all sources (surface, ground, third party), in cubic metres.", de: "Aus allen Quellen entnommenes Wasser (Oberflächen-, Grundwasser, Dritte), in Kubikmetern."}
+    limits: {en: ["Once-through cooling water dominates the figure for power and chemical companies."], de: ["Durchlaufkühlwasser bestimmt die Zahl bei Energie- und Chemieunternehmen."]}
+  water_discharge:
+    formula: {en: "Water returned to the environment or third parties, in cubic metres.", de: "An Umwelt oder Dritte zurückgegebenes Wasser, in Kubikmetern."}
+    limits: {en: ["Quality of the discharged water is not part of the figure."], de: ["Die Qualität des eingeleiteten Wassers ist nicht Teil der Zahl."]}
+  water_stress_share:
+    formula: {en: "Water consumption (or withdrawal) in areas of high water stress, in cubic metres.", de: "Wasserverbrauch (oder -entnahme) in Gebieten mit hohem Wasserstress, in Kubikmetern."}
+    limits: {en: ["A volume despite the name of the code; the water-risk tool (e.g. WRI Aqueduct) and threshold are the company's."], de: ["Trotz des Codenamens eine Menge; Wasserrisiko-Werkzeug (z. B. WRI Aqueduct) und Schwelle wählt das Unternehmen."]}
+  waste_total:
+    formula: {en: "Total waste generated, in tonnes (ESRS E5-5).", de: "Gesamtes Abfallaufkommen, in Tonnen (ESRS E5-5)."}
+    limits: {en: ["Construction, mining and one-off demolition waste make the figure jump; some report only non-hazardous waste."], de: ["Bau-, Bergbau- und einmalige Abbruchabfälle lassen die Zahl springen; manche berichten nur nicht gefährliche Abfälle."]}
+  waste_hazardous:
+    formula: {en: "Hazardous waste generated, in tonnes.", de: "Erzeugte gefährliche Abfälle, in Tonnen."}
+    limits: {en: ["Hazard classes follow national law and differ between countries."], de: ["Gefahrenklassen folgen nationalem Recht und unterscheiden sich zwischen Ländern."]}
+  waste_recycled_share:
+    formula: {en: "Waste recycled or otherwise recovered / total waste.", de: "Recycelte oder anderweitig verwertete Abfälle / Gesamtabfall."}
+    limits: {en: ["Energy recovery (incineration) counts as recovery for some, not for others."], de: ["Energetische Verwertung (Verbrennung) zählt bei manchen als Verwertung, bei anderen nicht."]}
+  waste_landfill:
+    formula: {en: "Waste sent to landfill, in tonnes.", de: "Auf Deponien verbrachte Abfälle, in Tonnen."}
+    limits: {en: ["Waste handed to contractors is reported by the disposal route the contractor states."], de: ["An Entsorger übergebene Abfälle werden nach dem vom Entsorger angegebenen Weg berichtet."]}
+  recycled_material_share:
+    formula: {en: "Recycled or secondary materials / total material input.", de: "Recycelte oder sekundäre Einsatzstoffe / gesamter Materialeinsatz."}
+    limits: {en: ["Weight or value basis, and which materials are in the denominator, differ."], de: ["Gewichts- oder Wertbasis und welche Stoffe im Nenner stehen, unterscheiden sich."]}
+  # ── EU taxonomy ──
+  taxonomy_turnover_aligned:
+    formula: {en: "Taxonomy-aligned turnover / total turnover (Art. 8 Delegated Regulation 2021/2178).", de: "Taxonomiekonforme Umsatzerlöse / gesamte Umsatzerlöse (Art. 8 Delegierte Verordnung 2021/2178)."}
+    limits: {en: ["Alignment needs technical screening criteria, do-no-significant-harm and minimum safeguards; the environmental objectives covered grew from two (2022) to six (2024)."], de: ["Konformität braucht technische Bewertungskriterien, Vermeidung erheblicher Beeinträchtigungen und Mindestschutz; die abgedeckten Umweltziele wuchsen von zwei (2022) auf sechs (2024)."]}
+  taxonomy_capex_aligned:
+    formula: {en: "Taxonomy-aligned capital expenditure / total capital expenditure (additions to tangible and intangible assets, including leases).", de: "Taxonomiekonforme Investitionen / gesamte Investitionen (Zugänge zu Sach- und immateriellen Anlagen einschließlich Leasing)."}
+    limits: {en: ["The CapEx denominator includes right-of-use assets and acquisitions, unlike capital expenditure in the cash flow statement."], de: ["Der CapEx-Nenner enthält Nutzungsrechte und Zugänge aus Übernahmen, anders als die Investitionen der Kapitalflussrechnung."]}
+  taxonomy_opex_aligned:
+    formula: {en: "Taxonomy-aligned operating expenditure / taxonomy OpEx (research, renovation, maintenance, short-term leases).", de: "Taxonomiekonforme Betriebsausgaben / Taxonomie-OpEx (Forschung, Renovierung, Wartung, kurzfristiges Leasing)."}
+    limits: {en: ["Taxonomy OpEx is a narrow cost base far smaller than total operating costs; companies may declare it immaterial."], de: ["Taxonomie-OpEx ist eine enge Kostenbasis, weit kleiner als die gesamten Betriebskosten; Unternehmen können sie für unwesentlich erklären."]}
+  taxonomy_turnover_eligible:
+    formula: {en: "Taxonomy-eligible turnover (activities described in the delegated acts, aligned or not) / total turnover.", de: "Taxonomiefähige Umsatzerlöse (in den delegierten Rechtsakten beschriebene Tätigkeiten, konform oder nicht) / gesamte Umsatzerlöse."}
+    limits: {en: ["Eligible is not green: it only says the activity is covered by the taxonomy."], de: ["Fähig heißt nicht grün: Es sagt nur, dass die Tätigkeit von der Taxonomie erfasst ist."]}
+  taxonomy_capex_eligible:
+    formula: {en: "Taxonomy-eligible capital expenditure / total taxonomy CapEx.", de: "Taxonomiefähige Investitionen / gesamte Taxonomie-CapEx."}
+    limits: {en: ["As for eligible turnover; the CapEx denominator includes leases and acquisitions."], de: ["Wie beim fähigen Umsatz; der CapEx-Nenner enthält Leasing und Übernahmen."]}
+  green_asset_ratio:
+    formula: {en: "Taxonomy-aligned exposures / covered assets of a bank (Art. 8, Annex V of the Delegated Regulation).", de: "Taxonomiekonforme Risikopositionen / erfasste Vermögenswerte einer Bank (Art. 8, Anhang V der Delegierten Verordnung)."}
+    limits: {en: ["Stock and flow GAR, turnover- and CapEx-based variants are all published; exposures to companies outside the CSRD are excluded from the numerator."], de: ["Bestands- und Neugeschäfts-GAR sowie umsatz- und CapEx-basierte Varianten werden alle veröffentlicht; Positionen gegenüber Unternehmen außerhalb der CSRD fehlen im Zähler."]}
+  # ── governance and conduct ──
+  board_independence:
+    formula: {en: "Independent members / all members of the board (supervisory board).", de: "Unabhängige Mitglieder / alle Mitglieder des Aufsichtsgremiums."}
+    limits: {en: ["Independence criteria follow the national governance code; German employee representatives are counted differently by companies."], de: ["Unabhängigkeitskriterien folgen dem nationalen Governance-Kodex; deutsche Arbeitnehmervertreter werden unterschiedlich gezählt."]}
+  board_meetings:
+    formula: {en: "Number of board (supervisory board) meetings in the year.", de: "Anzahl der Sitzungen des Aufsichtsgremiums im Jahr."}
+    limits: {en: ["Extraordinary meetings, written resolutions and committee meetings are counted by some."], de: ["Außerordentliche Sitzungen, Umlaufbeschlüsse und Ausschusssitzungen zählen manche mit."]}
+  board_attendance:
+    formula: {en: "Meetings attended / meetings members could attend, for the whole board.", de: "Teilgenommene Sitzungen / mögliche Sitzungen, für das ganze Gremium."}
+    limits: {en: ["Usually close to 100 %; per-member tables are not matched."], de: ["Meist nahe 100 %; Tabellen je Mitglied werden nicht zugeordnet."]}
+  ceo_total_remuneration:
+    formula: {en: "Total remuneration of the chief executive for the year (fixed pay, bonus, long-term incentives, benefits), in tables with a remuneration context.", de: "Gesamtvergütung des Vorstandsvorsitzes für das Jahr (Fixum, Bonus, langfristige Vergütung, Nebenleistungen), in Tabellen mit Vergütungsbezug."}
+    limits: {en: ["Granted (target values) and awarded or paid amounts differ by a lot; German reports (§ 162 AktG) give both."], de: ["Gewährte (Zielwerte) und zugeflossene Beträge unterscheiden sich stark; deutsche Berichte (§ 162 AktG) nennen beide."]}
+  board_total_remuneration:
+    formula: {en: "Total remuneration of all management board members for the year.", de: "Gesamtvergütung aller Vorstandsmitglieder für das Jahr."}
+    limits: {en: ["Members joining or leaving during the year and severance payments make years hard to compare."], de: ["Ein- und Austritte im Jahr und Abfindungen erschweren den Vergleich der Jahre."]}
+  corruption_incidents:
+    formula: {en: "Number of confirmed incidents of corruption or bribery (ESRS G1-4).", de: "Anzahl bestätigter Korruptions- oder Bestechungsfälle (ESRS G1-4)."}
+    limits: {en: ["\"Confirmed\" is the company's judgement; a zero says little about the absence of corruption."], de: ["„Bestätigt“ ist die Einschätzung des Unternehmens; eine Null sagt wenig über das Fehlen von Korruption."]}
+  whistleblowing_reports:
+    formula: {en: "Number of reports received through the whistleblowing system in the year.", de: "Anzahl der im Jahr über das Hinweisgebersystem eingegangenen Meldungen."}
+    limits: {en: ["More reports can mean a better-known system, not more misconduct."], de: ["Mehr Meldungen können ein bekannteres System bedeuten, nicht mehr Fehlverhalten."]}
+  fines_penalties:
+    formula: {en: "Fines and penalties paid or imposed in the year (corruption, competition, environment), as stated.", de: "Im Jahr gezahlte oder verhängte Bußgelder und Strafen (Korruption, Wettbewerb, Umwelt), wie angegeben."}
+    limits: {en: ["Imposed and paid amounts fall in different years; the scope (which laws) is the company's."], de: ["Verhängte und gezahlte Beträge fallen in verschiedene Jahre; den Umfang (welche Gesetze) wählt das Unternehmen."]}
+  political_contributions:
+    formula: {en: "Financial and in-kind political contributions in the year (ESRS G1-5).", de: "Finanzielle und Sachzuwendungen an politische Akteure im Jahr (ESRS G1-5)."}
+    limits: {en: ["Lobbying spending and association fees are separate and often not included."], de: ["Lobbyausgaben und Verbandsbeiträge sind getrennt und oft nicht enthalten."]}
+  payment_days:
+    formula: {en: "Average time in days to pay suppliers' invoices (ESRS G1-6).", de: "Durchschnittliche Zeit in Tagen bis zur Bezahlung von Lieferantenrechnungen (ESRS G1-6)."}
+    limits: {en: ["From invoice date or receipt, and weighted by number or value of invoices, by company; not the same as the computed payable days."], de: ["Ab Rechnungsdatum oder Eingang und nach Anzahl oder Wert gewichtet, je nach Unternehmen; nicht dasselbe wie die berechnete Verbindlichkeitenlaufzeit."]}
+  suppliers_assessed:
+    formula: {en: "Suppliers (or purchasing volume) assessed, audited or screened on environmental and social criteria / all suppliers.", de: "Nach Umwelt- und Sozialkriterien bewertete, auditierte oder geprüfte Lieferanten (oder Einkaufsvolumen) / alle Lieferanten."}
+    limits: {en: ["Share of suppliers or of spend, and self-assessment questionnaires or on-site audits, are very different measures."], de: ["Anteil an Lieferanten oder am Einkaufsvolumen sowie Selbstauskünfte oder Vor-Ort-Audits sind sehr unterschiedliche Größen."]}
+  data_breaches:
+    formula: {en: "Number of data breaches or substantiated privacy complaints in the year.", de: "Anzahl der Datenschutzverletzungen oder begründeten Datenschutzbeschwerden im Jahr."}
+    limits: {en: ["Breaches reported to authorities and complaints received are different counts under one KPI."], de: ["An Behörden gemeldete Verletzungen und eingegangene Beschwerden sind verschiedene Zählungen unter einer Kennzahl."]}
+  tax_paid:
+    formula: {en: "Income taxes paid in cash in the year.", de: "Im Jahr bar gezahlte Ertragsteuern."}
+    limits: {en: ["\"Total tax contribution\" figures add other taxes (VAT, payroll, excise); the row label tells."], de: ["Angaben zum „Total Tax Contribution“ addieren andere Steuern (Umsatz-, Lohn-, Verbrauchsteuern); die Zeilenbezeichnung zeigt es."]}

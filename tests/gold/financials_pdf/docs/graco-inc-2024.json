@@ -1,0 +1,27 @@
+{
+ "id": "graco-inc-2024",
+ "company": "GRACO INC",
+ "slug": "graco-inc",
+ "country": "US",
+ "report_fy": 2024,
+ "layout": "sec-10k-markdown",
+ "source": {
+  "filing_url": "https://www.sec.gov/Archives/edgar/data/42888/000004288825000011/0000042888-25-000011-index.htm",
+  "text_storage_key": "markdown/sec/0000042888-25-000011.md",
+  "converter": "edgar-html-markdownify",
+  "text_sha256": "c6b577a0b309a013ba42e9fec51b95546d82563c4215728c8722eafec61c4329",
+  "pages": {
+   "IS": [
+    1
+   ],
+   "BS": [
+    2
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "1": "Table of ContentsGRACO INC. AND SUBSIDIARIESCONSOLIDATED STATEMENTS OF EARNINGS(In thousands, except per share amounts)\n\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  | | | Years Ended | | | | | | | | | | | | | | |\n|  | | | December 27,2024 | | |  | | | December 29,2023 | | |  | | | December 30,2022 | | |\n| Net Sales | | | $ | 2,113,316 |  |  | | | $ | 2,195,606 |  |  | | | $ | 2,143,521 |  |\n| Cost of products sold | | | 990,855 | |  |  | | | 1,034,585 | |  |  | | | 1,086,082 | |  |\n| Gross Profit | | | 1,122,461 | |  |  | | | 1,161,021 | |  |  | | | 1,057,439 | |  |\n| Product development | | | 87,230 | |  |  | | | 82,822 | |  |  | | | 80,008 | |  |\n| Selling, marketing and distribution | | | 273,741 | |  |  | | | 260,712 | |  |  | | | 250,948 | |  |\n| General and administrative | | | 191,392 | |  |  | | | 171,444 | |  |  | | | 153,783 | |  |\n| Contingent consideration | | | — | |  |  | | | (8,600) | |  |  | | | — | |  |\n| Impairment | | | — | |  |  | | | 7,800 | |  |  | | | — | |  |\n| Operating Earnings | | | 570,098 | |  |  | | | 646,843 | |  |  | | | 572,700 | |  |\n| Interest expense | | | 2,828 | |  |  | | | 5,191 | |  |  | | | 9,897 | |  |\n| Other (income) expense, net | | | (22,013) | |  |  | | | 32,850 | |  |  | | | (2,921) | |  |\n| Earnings Before Income Taxes | | | 589,283 | |  |  | | | 608,802 | |  |  | | | 565,724 | |  |\n| Income taxes | | | 103,199 | |  |  | | | 102,291 | |  |  | | | 105,079 | |  |\n| Net Earnings | | | $ | 486,084 |  |  | | | $ | 506,511 |  |  | | | $ | 460,645 |  |\n| Basic Net Earnings per Common Share | | | $ | 2.88 |  |  | | | $ | 3.01 |  |  | | | $ | 2.73 |  |\n| Diluted Net Earnings per Common Share | | | $ | 2.82 |  |  | | | $ | 2.94 |  |  | | | $ | 2.66 |  |",
+  "2": "Table of ContentsGRACO INC. AND SUBSIDIARIESCONSOLIDATED BALANCE SHEETS(In thousands, except share and per share amounts) \n\n|  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  | | | December 27,2024 | | |  | | | December 29,2023 | | |\n| ASSETS | | |  | | |  | | |  | | |\n| Current Assets | | |  | | |  | | |  | | |\n| Cash and cash equivalents | | | $ | 675,336 |  |  | | | $ | 537,951 |  |\n| Accounts receivable, less allowances of $6,000 and $5,300 | | | 362,533 | |  |  | | | 354,439 | |  |\n| Inventories | | | 404,676 | |  |  | | | 438,349 | |  |\n| Other current assets | | | 54,896 | |  |  | | | 35,070 | |  |\n| Total current assets | | | 1,497,441 | |  |  | | | 1,365,809 | |  |\n| Property, Plant and Equipment, net | | | 771,656 | |  |  | | | 741,713 | |  |\n| Goodwill | | | 487,468 | |  |  | | | 370,228 | |  |\n| Other Intangible Assets, net | | | 233,306 | |  |  | | | 126,258 | |  |\n| Operating Lease Assets | | | 19,678 | |  |  | | | 18,768 | |  |\n| Deferred Income Taxes | | | 46,910 | |  |  | | | 61,381 | |  |\n| Other Assets | | | 82,753 | |  |  | | | 37,850 | |  |\n| Total Assets | | | $ | 3,139,212 |  |  | | | $ | 2,722,007 |  |\n| LIABILITIES AND SHAREHOLDERS’ EQUITY | | |  | | |  | | |  | | |\n| Current Liabilities | | |  | | |  | | |  | | |\n| Notes payable to banks | | | $ | 28,537 |  |  | | | $ | 30,036 |  |\n|\n| Trade accounts payable | | | 60,816 | |  |  | | | 72,214 | |  |\n| Salaries and incentives | | | 58,169 | |  |  | | | 64,802 | |  |\n| Dividends payable | | | 46,558 | |  |  | | | 42,789 | |  |\n| Other current liabilities | | | 211,728 | |  |  | | | 185,359 | |  |\n| Total current liabilities | | | 405,808 | |  |  | | | 395,200 | |  |\n|\n| Retirement Benefits and Deferred Compensation | | | 80,381 | |  |  | | | 80,347 | |  |\n| Operating Lease Liabilities | | | 12,278 | |  |  | | | 11,785 | |  |\n| Deferred Income Taxes | | | 37,822 | |  |  | | | 8,215 | |  |\n| Other Non-current Liabilities | | | 18,788 | |  |  | | | 2,235 | |  |\n| Commitments and Contingencies (Note K) | | |  | | |  | | |  | | |\n| Shareholders’ Equity | | |  | | |  | | |  | | |\n| Common stock, $1 par value; 291,000,000 shares authorized; 169,393,735 and 167,946,063 shares outstanding in 2024 and 2023 | | | 169,394 | |  |  | | | 167,946 | |  |\n| Additional paid-in-capital | | | 955,051 | |  |  | | | 863,336 | |  |\n| Retained earnings | | | 1,509,264 | |  |  | | | 1,227,938 | |  |\n| Accumulated other comprehensive loss | | | (49,574) | |  |  | | | (34,995) | |  |\n| Total shareholders’ equity | | | 2,584,135 | |  |  | | | 2,224,225 | |  |\n| Total Liabilities and Shareholders’ Equity | | | $ | 3,139,212 |  |  | | | $ | 2,722,007 |  |"
+ }
+}

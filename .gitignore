@@ -1,0 +1,26 @@
+.env
+node_modules/
+.venv/
+__pycache__/
+app/static/app.css
+data/
+web/test-results/
+.env.*
+!.env.example
+
+data-*/
+web/.output/
+web/.tanstack/
+web/test-results*/
+web/playwright-report/
+.ruff_cache/
+.pytest_cache/
+backups/
+*.log
+.DS_Store
+sbom/
+
+# paper build output
+paper/build/
+paper/dist/
+!paper/data/

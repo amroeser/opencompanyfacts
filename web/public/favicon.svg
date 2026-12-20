@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Open Company Facts mark: a page whose lines lead to a source dot (every number has a source) -->
+  <rect x="3" y="3" width="21" height="26" rx="4" fill="#6b2d84"/>
+  <path d="M8 11h11M8 16h11M8 21h7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="25" cy="8" r="5" fill="#ffd84d" stroke="#ffffff" stroke-width="2"/>
+</svg>

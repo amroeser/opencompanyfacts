@@ -1,0 +1,112 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# actions are pinned to commit SHAs; the comment names the release
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: opencompanyfacts
+          POSTGRES_PASSWORD: opencompanyfacts-ci
+          POSTGRES_DB: opencompanyfacts
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U opencompanyfacts"
+          --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      DATABASE_URL: postgresql://opencompanyfacts:opencompanyfacts-ci@localhost:5432/opencompanyfacts
+      PGPASSWORD: opencompanyfacts-ci
+      OPENCOMPANYFACTS_API: http://localhost:8765
+      OPENCOMPANYFACTS_URL: http://localhost:8765
+      OPENCOMPANYFACTS_INDEX: DJI           # the fixture's index panel for the regression notebook
+      FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/fastembed
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install uv and dependencies
+        run: |
+          pip install uv==0.13.7
+          uv venv .venv
+          uv pip install --python .venv/bin/python -r requirements-dev.txt
+      - name: Lint (ruff)
+        run: .venv/bin/ruff check app tools tests
+      - name: Design token contrast (WCAG AA)
+        run: |
+          python tools/tokens.py
+          python tools/contrast.py design/tokens.json
+          python tools/contrast.py design/tokens.dark.json
+      - name: Schema, seed and migrations
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          psql -h localhost -U opencompanyfacts -d opencompanyfacts -v ON_ERROR_STOP=1 -q -f db/schema.sql
+          psql -h localhost -U opencompanyfacts -d opencompanyfacts -v ON_ERROR_STOP=1 -q -f app/seed.sql
+          .venv/bin/python -m app.worker migrate
+          # second run must be a no-op (idempotent migrations)
+          .venv/bin/python -m app.worker migrate
+      - name: Load the test fixture (regulator data only, tools/make_fixture.py)
+        run: gunzip -c tests/fixtures/opencompanyfacts-fixture.sql.gz | psql -h localhost -U opencompanyfacts -d opencompanyfacts -v ON_ERROR_STOP=1 -q
+      - name: Cache the embedding model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/fastembed
+          key: fastembed-paraphrase-multilingual-MiniLM-L12-v2-0.9.1
+      - name: Start the API
+        run: |
+          nohup .venv/bin/python -m uvicorn app.main:app --port 8765 > api.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf http://localhost:8765/healthz >/dev/null && exit 0; sleep 2; done
+          cat api.log; exit 1
+      - name: Tests (pytest, without tests marked live)
+        run: .venv/bin/python -m pytest -q -m "not live" tests/api
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: api-log
+          path: api.log
+          retention-days: 7
+
+  web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.9.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint (biome)
+        run: npx biome lint src
+      - name: Build
+        run: npm run build
+      - name: Install Google Chrome for Playwright (config uses channel "chrome")
+        run: npx playwright install --with-deps chrome
+      - name: Design-system tests (axe WCAG 2.2 AA, overflow, keyboard)
+        # data-driven specs (company, filings, search) need a running API and database; they run locally (`make test-web`)
+        run: npx playwright test tests/design.spec.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-results
+          path: web/test-results
+          retention-days: 7

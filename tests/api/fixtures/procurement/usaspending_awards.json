@@ -1,0 +1,191 @@
+{
+ "spending_level": "awards",
+ "limit": 4,
+ "results": [
+  {
+   "internal_id": 186376935,
+   "Award ID": "W15QKN21C0012",
+   "Recipient Name": "PFIZER INC",
+   "Recipient UEI": "MHBQULRMEEJ5",
+   "recipient_id": "515252d5-06e8-c533-c04f-cbeabd17d69f-C",
+   "Award Amount": 11110134065.68,
+   "Awarding Agency": "Department of Defense",
+   "Awarding Sub Agency": "Department of the Army",
+   "Start Date": "2020-12-22",
+   "End Date": "2023-06-30",
+   "Last Modified Date": "2026-11-02 14:06:57",
+   "Base Obligation Date": "2020-12-22",
+   "Contract Award Type": "DEFINITIVE CONTRACT",
+   "NAICS": {
+    "code": "325414",
+    "description": "BIOLOGICAL PRODUCT (EXCEPT DIAGNOSTIC) MANUFACTURING"
+   },
+   "PSC": {
+    "code": "6505",
+    "description": "DRUGS AND BIOLOGICALS"
+   },
+   "generated_internal_id": "CONT_AWD_W15QKN21C0012_9700_-NONE-_-NONE-",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "NY",
+    "state_name": "New York",
+    "city_name": "NEW YORK",
+    "county_code": "061",
+    "county_name": "NEW YORK",
+    "address_line1": "235 E 42ND ST",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "12",
+    "zip4": "5703",
+    "zip5": "10017",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Description": "COVID-19 VACCINE PRODUCTION",
+   "awarding_agency_id": 1173,
+   "agency_slug": "department-of-defense"
+  },
+  {
+   "internal_id": 186524940,
+   "Award ID": "W52P1J09C0013",
+   "Recipient Name": "BECHTEL PARSONS BLUE GRASS, A JOINT VENTURE",
+   "Recipient UEI": "DS75LBB3UZJ6",
+   "recipient_id": "1a013712-3dae-504d-6387-80cb82004002-C",
+   "Award Amount": 5006275910.56,
+   "Awarding Agency": "Department of Defense",
+   "Awarding Sub Agency": "Department of the Army",
+   "Start Date": "2009-03-19",
+   "End Date": "2027-10-25",
+   "Last Modified Date": "2026-11-02 14:06:57",
+   "Base Obligation Date": "2009-03-19",
+   "Contract Award Type": "DEFINITIVE CONTRACT",
+   "NAICS": {
+    "code": "562211",
+    "description": "HAZARDOUS WASTE TREATMENT AND DISPOSAL"
+   },
+   "PSC": {
+    "code": "F108",
+    "description": "ENVIRONMENTAL SYSTEMS PROTECTION- ENVIRONMENTAL REMEDIATION"
+   },
+   "generated_internal_id": "CONT_AWD_W52P1J09C0013_9700_-NONE-_-NONE-",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "KY",
+    "state_name": "Kentucky",
+    "city_name": "RICHMOND",
+    "county_code": "151",
+    "county_name": "MADISON",
+    "address_line1": "830 EASTERN BYP # 106",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "06",
+    "zip4": "2512",
+    "zip5": "40475",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Description": "THE PURPOSE OF MODIFICATION P00003 - CLIN 0002 CONSTRUCTION IS TO DO THE FOLLOWING: 1. FY 09 RDTE FUNDS ARE HEREBY OBLIGATED IN THE AMOUNT OF $1,518,599.00 TO SUPPORT CONTINUED EFFORTS FOR PHASE IV LONG LEAD EQUIPMENT UNDER ESTABLISHED CLIN 0002AA.      MIPR: W91CPT90770019 01      PRON: DE9R0019DE AMD 02 2. FY 08 MCD FUNDS ARE HEREBY OBLIGATED IN THE AMOUNT OF $43,020,072.00 TO SUPPORT CONTINUED EFFORTS FOR PHASE IV DESIGN EFFORTS UNDER NEWLY ESTABLISHED CLIN 0002AC.      MIPR: W31RY091057705      PRON: PD8R7705PD  AMD 01",
+   "awarding_agency_id": 1173,
+   "agency_slug": "department-of-defense"
+  },
+  {
+   "internal_id": 186525143,
+   "Award ID": "W52P1J10C0062",
+   "Recipient Name": "V2X SYSTEMS LLC",
+   "Recipient UEI": "RRFJZGASZJ41",
+   "recipient_id": "385c148c-559c-6218-53ff-80836c64dc4c-C",
+   "Award Amount": 4815704492.89,
+   "Awarding Agency": "Department of Defense",
+   "Awarding Sub Agency": "Department of the Army",
+   "Start Date": "2010-09-29",
+   "End Date": "2023-08-28",
+   "Last Modified Date": "2026-11-02 14:06:57",
+   "Base Obligation Date": "2010-09-29",
+   "Contract Award Type": "DEFINITIVE CONTRACT",
+   "NAICS": {
+    "code": "561210",
+    "description": "FACILITIES SUPPORT SERVICES"
+   },
+   "PSC": {
+    "code": "M159",
+    "description": "OPER OF GOVT OTHER INDUSTRIAL BLDG"
+   },
+   "generated_internal_id": "CONT_AWD_W52P1J10C0062_9700_-NONE-_-NONE-",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "CO",
+    "state_name": "Colorado",
+    "city_name": "COLORADO SPRINGS",
+    "county_code": "041",
+    "county_name": "EL PASO",
+    "address_line1": "2424 GARDEN OF THE GODS RD STE 300",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "05",
+    "zip4": "3143",
+    "zip5": "80919",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Description": "KUWAIT BASE OPERATIONS AND SECURITY SUPPORT SERVICES",
+   "awarding_agency_id": 1173,
+   "agency_slug": "department-of-defense"
+  },
+  {
+   "internal_id": 186524939,
+   "Award ID": "W52P1J09C0012",
+   "Recipient Name": "BECHTEL NATIONAL, INC.",
+   "Recipient UEI": "WA9LNGN2DPF4",
+   "recipient_id": "7cfe19f0-3996-b85d-3d93-9ebc1c887d0a-C",
+   "Award Amount": 4560852914.48,
+   "Awarding Agency": "Department of Defense",
+   "Awarding Sub Agency": "Department of the Army",
+   "Start Date": "2009-03-18",
+   "End Date": "2028-01-27",
+   "Last Modified Date": "2026-11-02 14:06:57",
+   "Base Obligation Date": "2009-03-19",
+   "Contract Award Type": "DEFINITIVE CONTRACT",
+   "NAICS": {
+    "code": "562211",
+    "description": "HAZARDOUS WASTE TREATMENT AND DISPOSAL"
+   },
+   "PSC": {
+    "code": "F108",
+    "description": "ENVIRONMENTAL SYSTEMS PROTECTION- ENVIRONMENTAL REMEDIATION"
+   },
+   "generated_internal_id": "CONT_AWD_W52P1J09C0012_9700_-NONE-_-NONE-",
+   "Recipient Location": {
+    "location_country_code": "USA",
+    "country_name": "UNITED STATES",
+    "state_code": "VA",
+    "state_name": "Virginia",
+    "city_name": "RESTON",
+    "county_code": "059",
+    "county_name": "FAIRFAX",
+    "address_line1": "12011 SUNSET HILLS RD STE 110",
+    "address_line2": null,
+    "address_line3": null,
+    "congressional_code": "11",
+    "zip4": "5919",
+    "zip5": "20190",
+    "foreign_postal_code": null,
+    "foreign_province": null
+   },
+   "Description": "RESTRUCTURED CONTRACT TO FACILITATE A CONTRACTUAL VEHICLE FOR THE LIFE OF THE DAAA09-02-D-0025 CONTRACT FROM SYSTEMIZATION THROUGH CLOSURE.  THIS IS SEEN AS AN ADMINISTRATIVE CHANGE TO DAAA09-02-D-0025",
+   "awarding_agency_id": 1173,
+   "agency_slug": "department-of-defense"
+  }
+ ],
+ "page_metadata": {
+  "page": 1,
+  "hasNext": true,
+  "last_record_unique_id": 186524939,
+  "last_record_sort_value": "456085291448"
+ },
+ "messages": [
+  "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+ ]
+}

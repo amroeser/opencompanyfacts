@@ -1,0 +1,29 @@
+{
+ "id": "grand-city-properties-s-a-2025",
+ "company": "Grand City Properties S.A.",
+ "slug": "grand-city-properties-s-a",
+ "country": "LU",
+ "report_fy": 2025,
+ "layout": "pdf-text-en",
+ "source": {
+  "filing_url": "http://grandcityproperties.com/grandcityproperties.com/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/GCP_FY_2025.pdf",
+  "text_storage_key": "markdown/pdf/07bbd0609d50df706d909ae4ab6d53c03f00f48e9afa24d5a86d9c70f8c8f416-v0.2.md",
+  "converter": "pdfium-text",
+  "text_sha256": "274c22e7b18abc6c4d4767b576619d9f0ea1a424177dfaecfbafb9b97d8f1871",
+  "pages": {
+   "IS": [
+    188
+   ],
+   "BS": [
+    190,
+    191
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "188": "GRAND CITY PROPERTIES S.A. I The notes on pages 194 to 246 form an integral part of these consolidated financial statements 186\nYear ended 31 December\n2025 2024\nAudited Audited\nNote €’000\nRevenue 6 601,457 597,018\nProperty revaluations and capital losses 7 272,518 44,028\nProperty operating expenses 8 (254,005) (253,707)\nAdministrative and other expenses 9 (10,613) (10,632)\nDepreciation and amortisation 14 (6,638) (6,311)\nOperating profit 602,719 370,396\nFinance expenses 10.1 (65,570) (58,845)\nOther financial results 10.2 (45,889) (11,245)\nProfit before tax 491,260 300,306\nCurrent tax expenses 11.2 (39,660) (41,275)\nDeferred tax income (expenses) 11.3 136,012 (16,900)\nProfit for the year 587,612 242,131\nProfit attributable to:\nOwners of the Company 470,430 196,626\nPerpetual notes investors 41,454 42,362\nNon-controlling interests 75,728 3,143\n587,612 242,131\nNet earnings per share attributable to the owners of the Company (in euro):\nBasic earnings per share 12.1 2.67 1.14\nDiluted earnings per share 12.2 2.67 1.14\nІ CONSOLIDATED STATEMENT OF PROFIT OR LOSS",
+  "190": "GRAND CITY PROPERTIES S.A. I The notes on pages 194 to 246 form an integral part of these consolidated financial statements 188\nAs at 31 December\n2025 2024\nAudited Audited\nNote €’000\nASSETS\nInvestment property 15 8,940,913 8,628,962\nOwner-occupied property 14 47,638 47,488\nEquipment 14 10,903 11,772\nIntangible assets and goodwill 14 3,356 4,785\nDeposits and advance payments 32,757 21,081\nDerivative financial assets 26 25,502 33,592\nOther non-current assets 13 319,150 184,855\nDeferred tax assets 11.3 70,409 84,424\nNon-current assets 9,450,628 9,016,959\nCash and cash equivalents 1,531,767 1,372,859\nFinancial assets at fair value through profit or loss 90,739 141,439\nTrade and other receivables 16 337,330 449,374\nDerivative financial assets 26 5,241 5,486\nAssets held-for-sale 24.2 87,718 232,694\nCurrent assets 2,052,795 2,201,852\nTotal assets 11,503,423 11,218,811\nEQUITY\nShare capital 17.1 17,619 17,619\nTreasury shares 17.3 (1,323) (1,920)\nShare premium and other reserves 17.4/17.5 147,674 240,439\nRetained earnings 3,913,314 3,444,063\nTotal equity attributable to the owners of the Company 4,077,284 3,700,201\nEquity attributable to perpetual notes investors 1,225,132 1,212,444\nTotal equity attributable to the owners of the Company and perpetual notes investors 5,302,416 4,912,645\nNon-controlling interests 635,171 501,560\nTotal equity 5,937,587 5,414,205\nІ CONSOLIDATED STATEMENT OF FINANCIAL POSITION",
+  "191": "GRAND CITY PROPERTIES S.A. I The notes on pages 194 to 246 form an integral part of these consolidated financial statements 189\nMr. Christian Windfuhr\nChairman and member of the Board of Directors\nMs. Simone Runge-Brandner\nMember of the Board of Directors\nMr. Markus Leininger\nMember of the Board of Directors\nThe Board of Directors of Grand City Properties S.A. authorised these consolidated financial statements to be issued on 4 March 2026.\nAs at 31 December\n2025 2024\nAudited Audited\nNote €’000\nLIABILITIES\nLoans and borrowings 19.1 936,719 917,223\nStraight bonds 19.2 2,922,306 3,247,615\nDerivative financial liabilities 26 51,673 49,953\nOther non-current liabilities 21 189,617 192,899\nDeferred tax liabilities 11.3 519,816 691,637\nNon-current liabilities 4,620,131 5,099,327\nCurrent portion of long-term loans 19.1 9,577 12,216\nCurrent portion of straight bonds 19.2 540,303 258,245\nTrade and other payables 20 267,818 279,230\nDerivative financial liabilities 26 47,774 71,178\nTax payable 22,287 18,270\nProvisions for other liabilities and charges 22 56,369 46,360\nLiabilities held-for-sale 24.2 1,577 19,780\nCurrent liabilities 945,705 705,279\nTotal liabilities 5,565,836 5,804,606\nTotal equity and liabilities 11,503,423 11,218,811\nІ CONSOLIDATED STATEMENT OF FINANCIAL POSITION"
+ }
+}

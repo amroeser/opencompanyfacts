@@ -1,0 +1,79 @@
+{
+ "events": [
+  {
+   "category": "Economics",
+   "collateral_return_type": "DIRECNET",
+   "event_ticker": "KXFED-27JAN",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-11-30T23:33:30.975847Z",
+   "markets": [
+    {
+     "ticker": "KXFED-27JAN-T0.00",
+     "title": "Will the upper bound of the federal funds rate be above 0.00% following the Fed's Jan 27, 2027 meeting?",
+     "yes_sub_title": "Above 0.00%",
+     "market_type": "binary",
+     "last_price_dollars": "0.9900",
+     "yes_bid_dollars": "0.9900",
+     "yes_ask_dollars": "1.0000",
+     "volume_fp": "1089.48",
+     "volume_24h_fp": "10.18",
+     "open_interest_fp": "800.81",
+     "close_time": "2027-01-27T18:55:00Z",
+     "status": "active"
+    },
+    {
+     "ticker": "KXFED-27JAN-T0.25",
+     "title": "Will the upper bound of the federal funds rate be above 0.25% following the Fed's Jan 27, 2027 meeting?",
+     "yes_sub_title": "Above 0.25%",
+     "market_type": "binary",
+     "last_price_dollars": "0.9900",
+     "yes_bid_dollars": "0.9800",
+     "yes_ask_dollars": "1.0000",
+     "volume_fp": "3942.50",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "3312.42",
+     "close_time": "2027-01-27T18:55:00Z",
+     "status": "active"
+    },
+    {
+     "ticker": "KXFED-27JAN-T0.50",
+     "title": "Will the upper bound of the federal funds rate be above 0.50% following the Fed's Jan 27, 2027 meeting?",
+     "yes_sub_title": "Above 0.50%",
+     "market_type": "binary",
+     "last_price_dollars": "0.9800",
+     "yes_bid_dollars": "0.9800",
+     "yes_ask_dollars": "1.0000",
+     "volume_fp": "2545.45",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "1538.84",
+     "close_time": "2027-01-27T18:55:00Z",
+     "status": "active"
+    },
+    {
+     "ticker": "KXFED-27JAN-T0.75",
+     "title": "Will the upper bound of the federal funds rate be above 0.75% following the Fed's Jan 27, 2027 meeting?",
+     "yes_sub_title": "Above 0.75%",
+     "market_type": "binary",
+     "last_price_dollars": "0.9400",
+     "yes_bid_dollars": "0.9800",
+     "yes_ask_dollars": "1.0000",
+     "volume_fp": "2147.50",
+     "volume_24h_fp": "0.00",
+     "open_interest_fp": "530.75",
+     "close_time": "2027-01-27T18:55:00Z",
+     "status": "active"
+    }
+   ],
+   "mutually_exclusive": false,
+   "product_metadata": {
+    "competition": "US FED",
+    "competition_scope": "Fed Rate After Meeting"
+   },
+   "series_ticker": "KXFED",
+   "strike_date": "2027-01-27T19:00:00Z",
+   "sub_title": "On Jan 27, 2027",
+   "title": "Fed funds rate after Jan 2027 meeting?"
+  }
+ ],
+ "cursor": ""
+}

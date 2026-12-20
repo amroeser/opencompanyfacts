@@ -1,0 +1,85 @@
+{
+ "note": "Dated capital market recommendations of the IDW FAUB. The entry with the latest 'from' on or before the valuation date applies. Decimals.",
+ "faub_mrp": [
+  {
+   "from": "2019-10-25",
+   "decided": null,
+   "before_personal_tax": [
+    0.06,
+    0.08
+   ],
+   "after_personal_tax": [
+    0.05,
+    0.065
+   ],
+   "url": "https://www.idw.de/idw/idw-aktuell/neue-kapitalkostenempfehlungen-des-faub-stand-22-09-2025.html",
+   "checked": "2026-12-03",
+   "verified": [
+    "before_personal_tax"
+   ],
+   "note": "The 2025 IDW page names this range and its date. The range after personal taxes is taken from secondary sources, not from an IDW page."
+  },
+  {
+   "from": "2025-09-22",
+   "decided": "2025-09-16",
+   "before_personal_tax": [
+    0.0525,
+    0.0675
+   ],
+   "after_personal_tax": [
+    0.045,
+    0.0575
+   ],
+   "url": "https://www.idw.de/idw/idw-aktuell/neue-kapitalkostenempfehlungen-des-faub-stand-22-09-2025.html",
+   "checked": "2026-12-03",
+   "verified": [
+    "before_personal_tax",
+    "after_personal_tax"
+   ],
+   "note": null
+  },
+  {
+   "from": "2026-10-19",
+   "decided": "2026-10-12",
+   "before_personal_tax": [
+    0.045,
+    0.06
+   ],
+   "after_personal_tax": [
+    0.04,
+    0.0525
+   ],
+   "url": "https://www.idw.de/news/faub-verabschiedet-neue-kapitalkostenempfehlungen.html",
+   "checked": "2026-12-03",
+   "verified": [
+    "before_personal_tax",
+    "after_personal_tax"
+   ],
+   "note": null
+  }
+ ],
+ "idw_s1": [
+  {
+   "from": "2008-04-02",
+   "label": "IDW S 1 i. d. F. 2008",
+   "url": null,
+   "verified": []
+  },
+  {
+   "from": "2026-04-08",
+   "label": "IDW S 1 i. d. F. 2026",
+   "adopted": "2026-02-11",
+   "url": "https://www.idw.de/news/neufassung-des-idw-standards-grundsaetze-zur-durchfuehrung-von-unternehmensbewertungen-idw-s-1-i-d-f-2026.html",
+   "verified": [
+    "adopted"
+   ],
+   "note": "Adoption date from the IDW page; first valuation date (8 April 2026) from secondary sources (Roedl, Wildermuth)."
+  }
+ ],
+ "minimum_tax": {
+  "rate": 0.15,
+  "from": "2024-01-01",
+  "group_revenue_eur": 750000000,
+  "label": "Mindestbesteuerungsrichtlinie (EU) 2022/2523 / § 1 MinStG: 15 % for groups with at least EUR 750m revenue"
+ }
+}

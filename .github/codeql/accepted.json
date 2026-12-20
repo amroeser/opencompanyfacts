@@ -1,0 +1,40 @@
+{
+  "_about": "CodeQL findings reviewed and accepted, with the reason. tools/sarif_gate.py reports them but does not fail on them. Keep each entry narrow (rule + file) and remove it when the code changes.",
+  "accepted": [
+    {
+      "rule": "py/sql-injection",
+      "path": "app/routers/indices.py",
+      "reason": "the only interpolated SQL is SORTS[sort]; sort is restricted by the Query pattern to the SORTS keys, every other value is a bound parameter"
+    },
+    {
+      "rule": "py/sql-injection",
+      "path": "app/routers/screener.py",
+      "reason": "interpolated parts are OPS[...] operators from FILTER_RX, the fixed METRICS_SRC subquery and asc/desc; codes and values are bound parameters"
+    },
+    {
+      "rule": "py/weak-sensitive-data-hashing",
+      "path": "app/core/auth.py",
+      "reason": "API keys are 192-bit random tokens, not passwords; HMAC-SHA256 with a server pepper is the standard for high-entropy secrets (a slow password hash adds nothing)"
+    },
+    {
+      "rule": "py/partial-ssrf",
+      "path": "app/ai/models.py",
+      "reason": "the admin route uses the operator's own configured base URL; visitor-supplied URLs pass ai.byok_url_check (https, public address only in production) before this call"
+    },
+    {
+      "rule": "py/full-ssrf",
+      "path": "app/ai/models.py",
+      "reason": "as py/partial-ssrf above"
+    },
+    {
+      "rule": "py/path-injection",
+      "path": "app/routers/report_pdf.py",
+      "reason": "the file name comes from the job row, not the request, and must fully match [0-9a-f]{32}.pdf or [0-9a-f]{32}-(de|en).pptx before it is joined to the report folder; no separator or dot-dot can pass"
+    },
+    {
+      "rule": "py/polynomial-redos",
+      "path": "app/ai/fake.py",
+      "reason": "the fake AI provider for tests only; it reads prompts the application itself built and is never active in production (AI_PROVIDER=fake)"
+    }
+  ]
+}

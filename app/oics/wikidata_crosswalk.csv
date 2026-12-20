@@ -1,0 +1,254 @@
+wikidata_label,oics_code,confidence,note
+Economics of banking,FI.BK.BNK,0.75,banking (industry level; universal vs regional unknown)
+Banking,FI.BK.BNK,0.75,banking
+Bank,FI.BK.BNK,0.75,bank
+Savings bank,FI.BK.BNK.REG,0.85,savings bank = regional/community bank
+Other monetary intermediations,FI.BK.BNK,0.7,NACE 64.19 other monetary intermediation
+Other monetary intermediation,FI.BK.BNK,0.7,NACE 64.19
+Online banking,FI.BK.BNK,0.7,online bank
+Insurance,FI.IS.INS,0.75,insurance (industry level)
+Insurance industry,FI.IS.INS,0.75,insurance
+Insurance company,FI.IS.INS,0.75,insurance
+General insurance,FI.IS.INS.NLF,0.85,general (non-life) insurance
+Pension provider,FI.IS.INS.LIF,0.8,pension/life
+Investment management,FI.MK.AMG.AMG,0.85,asset management
+Fund management,FI.MK.AMG.AMG,0.85,asset management
+Hedge fund,FI.MK.AMG.AMG,0.8,asset manager
+Private equity,FI.MK.AMG.AMG,0.75,PE manager (entity type may be HOLDING)
+Private equity firm,FI.MK.AMG.AMG,0.75,PE manager
+Fintech,FI.PD.PAY,0.6,"fintech, payments as nearest industry"
+Collection agency,IN.BS.OPS.BPO,0.8,receivables management
+Petroleum industry,EN.OG,0.7,oil & gas (group level)
+Petroleum,EN.OG,0.7,oil & gas
+Oil refining,EN.OG.PAR.REF,0.9,refining
+Petrochemical industry,MA.CH.BLK.BLK,0.85,petrochemicals = bulk chemicals
+Gas industry,EN.OG,0.65,gas
+Chemical industry,MA.CH,0.75,chemicals (group level)
+Specialty chemicals,MA.CH.SAC.PFC,0.9,specialty chemicals
+Paint industry,MA.CH.SAC.PFC,0.85,paints & coatings
+Electrochemistry,MA.CH.SAC.PFC,0.6,electrochemicals
+Automotive industry,CL.GD.AUT,0.75,automotive (industry level)
+Automotive supplier,CL.GD.AUT.APT,0.9,auto parts
+Car dealership,CL.RT.STR.DLR,0.9,vehicle dealer
+Car rental company,CL.SV.HSP.LTS,0.7,car rental
+Telecommunications industry,CM.TL.TEL,0.75,telecom
+Telecommunications,CM.TL.TEL,0.75,telecom
+Internet service provider,CM.TL.TEL.FXB,0.8,ISP
+Satellite telecommunications,CM.TL.TEL.SAT,0.9,satellite
+Telecommunications infrastructure,RE.PO.SPC.TWR,0.7,towers & network sites
+Telecommunications equipment industry,TC.HW.DVC.NTE,0.9,network equipment
+Real estate industry,RE,0.65,real estate (sector level)
+Real property,RE,0.65,real estate
+Real estate company,RE,0.65,real estate
+Real estate development,RE.DS.DEV,0.8,development
+Real estate developer,RE.DS.DEV,0.8,development
+Property management,RE.DS.SVC.SVC,0.85,property services
+Facility management,IN.BS.OPS.SUP,0.85,facility management
+Rental of land and other real estate,RE.PO,0.7,property owner
+Renting and operating of own or leased real estate,RE.PO,0.7,property owner
+Commercial property,RE.PO.COM,0.8,commercial property
+House-building,RE.DS.DEV.RSD,0.9,homebuilding
+Construction,IN.EQ.BLD.ENG,0.8,construction contractor
+Construction industry,IN.EQ.BLD.ENG,0.8,construction
+Construction company,IN.EQ.BLD.ENG,0.85,construction
+General contractor,IN.EQ.BLD.ENG,0.85,contractor
+Civil engineering,IN.EQ.BLD.ENG,0.8,civil engineering
+Public works,IN.EQ.BLD.ENG,0.75,public works
+Construction of water projects,IN.EQ.BLD.ENG,0.8,water projects
+Construction materials industry,MA.CN.CEM.CEM,0.8,building materials
+Building material,MA.CN.CEM.CEM,0.75,building materials
+Cement industry,MA.CN.CEM.CEM,0.9,cement
+Industrial manufacturing,IN.EQ.MCH,0.6,industrial manufacturing (broad)
+Mechanical engineering,IN.EQ.MCH.IMC,0.75,machinery
+Manufacture of machinery and equipment,IN.EQ.MCH.IMC,0.8,machinery
+Manufacture of lifting and handling equipment,IN.EQ.MCH.HVY,0.85,lifting & handling
+Electrical engineering,IN.EQ.ELE.ELP,0.75,electrical products
+Electrical industry,IN.EQ.ELE.ELP,0.75,electrical products
+Lighting,IN.EQ.ELE.ELP,0.8,lighting
+Energy technology,IN.EQ.ELE.PWR,0.7,power equipment
+Wind power industry,IN.EQ.ELE.CLN,0.75,wind equipment or generation; equipment default
+Battery industry,IN.EQ.ELE.ESS,0.85,batteries
+Food industry,CE.EG.FOD.PKG,0.75,processed foods
+Food processing,CE.EG.FOD.PKG,0.85,processed foods
+Confectionery industry,CE.EG.FOD.PKG,0.9,confectionery
+Confectionery,CE.EG.FOD.PKG,0.85,confectionery
+Seafood,CE.EG.FOD.PKG,0.8,seafood
+Food and tobacco industry,CE.EG,0.6,staples
+Agriculture,CE.EG.FOD.AGR,0.85,agriculture
+Aquaculture,CE.EG.FOD.AGR,0.85,aquaculture
+Fish farming,CE.EG.FOD.AGR,0.85,fish farming
+Forestry,MA.PK.FOR.WOD,0.8,forestry
+Beverage industry,CE.EG.BEV,0.75,beverages
+Brewing industry,CE.EG.BEV.ALC,0.9,beer
+"Distilling, rectifying and blending of spirits",CE.EG.BEV.ALC,0.9,spirits
+Tobacco industry,CE.EG.TOB.TBN,0.9,tobacco
+Pharmaceutical industry,HC.PH.PHA,0.75,pharma (industry level)
+Pharmacy,CL.RT.STR.SPS,0.7,pharmacy retail
+Biotechnology,HC.PH.BIO,0.75,biotech (clinical vs commercial unknown)
+Biotechnology industry,HC.PH.BIO,0.75,biotech
+Research and development in biotechnology,HC.PH.BIO,0.75,biotech R&D
+Health care,HC,0.6,health care (sector)
+Health care industry,HC,0.6,health care
+Medical technology industry,HC.MT.MDV,0.8,medtech
+Hospital,HC.CR.HSV.FAC,0.9,hospitals
+Accommodation facility for dependent elderly people,HC.CR.HSV.FAC,0.9,care homes
+Software industry,TC.SW,0.7,software (group)
+Software development,TC.SW,0.7,software
+Software engineering,TC.SW,0.7,software
+Publishing of application software,TC.SW.APP,0.8,application software
+Information security,TC.SW.PLT.SEC,0.9,cybersecurity
+IT service management,TC.IT.ITS.ITC,0.85,IT services
+IT systems and software consulting,TC.IT.ITS.ITC,0.9,IT consulting
+Information technology,TC.IT.ITS,0.6,IT (broad)
+Computer programming activities,TC.IT.ITS.ITC,0.8,IT services
+"Data processing, hosting and related activities",TC.IT.ITS.CLD,0.85,hosting
+Artificial intelligence,TC.SW.PLT.MDL,0.6,AI
+"Wholesale (business-to-business) of computers, computer peripheral equipment and software",TC.HW.ELC.TDS,0.85,IT distribution
+Semiconductor industry,TC.SC.SEM,0.75,semiconductors
+Semiconductor,TC.SC.SEM,0.75,semiconductors
+Integrated device manufacturer,TC.SC.SEM.CHP,0.95,IDM
+Microelectronics,TC.SC.SEM,0.7,microelectronics
+Electronics industry,TC.HW.ELC,0.7,electronics
+Electronics,TC.HW.ELC,0.65,electronics
+Manufacture of electronic components,TC.HW.ELC.ECP,0.9,components
+Consumer electronics industry,TC.HW.DVC.CDV,0.85,consumer devices
+Video game industry,CM.MC.ENT.VGM,0.9,video games
+Video game publishing,CM.MC.ENT.VGM,0.9,video games
+Mass media,CM.MC.MED,0.7,media
+Media industry,CM.MC.MED,0.7,media
+Publishing,CM.MC.MED.PBL,0.85,publishing
+Publishing industry,CM.MC.MED.PBL,0.85,publishing
+Scientific publication,CM.MC.MED.PBL,0.85,scientific publishing
+Television station,CM.MC.MED.BCT,0.9,broadcasting
+Film industry,CM.MC.ENT.FLM,0.9,film
+Entertainment,CM.MC.ENT,0.65,entertainment
+Advertising agency activities,CM.MC.MED.ADV,0.9,marketing services
+Online advertising,CM.MC.MED.ADV,0.75,online advertising
+Classified advertising,CM.OL.OLP.OLP,0.75,online classifieds platform
+Market research,CM.MC.MED.ADV,0.7,market research
+Sports industry,CM.MC.ENT.SPT,0.7,sports
+Retail,CL.RT,0.6,retail (group)
+E-commerce,CL.RT.MKP.MKP,0.8,e-commerce
+Online shopping,CL.RT.MKP.MKP,0.8,e-commerce
+Mail order,CL.RT.MKP.MKP,0.7,mail order
+Wholesale,IN.EQ.DST,0.6,wholesale (industry)
+Clothing industry,CL.GD.APR.AFW,0.9,apparel
+Fashion,CL.GD.APR,0.75,fashion
+Textile industry,CL.GD.APR.TEX,0.85,textiles
+Weaving,CL.GD.APR.TEX,0.85,textiles
+Sporting goods industry,CL.GD.HOM.LEI,0.8,leisure goods
+Home appliance industry,CL.GD.HOM.AHF,0.9,home appliances
+Home appliance,CL.GD.HOM.AHF,0.85,home appliances
+Manufacture of non-electric domestic appliances,CL.GD.HOM.AHF,0.85,home goods
+Glasses manufacturing,HC.MT.MDV.MSD,0.6,eyewear
+Manufacture of perfumes and toiletries,CE.EG.HPP.PCR,0.9,personal care
+Hospitality industry,CL.SV.HSP,0.7,hospitality
+Hotel industry,CL.SV.HSP.HOT,0.9,hotels
+Tourism industry,CL.SV.HSP.LTS,0.8,travel
+Tourism,CL.SV.HSP.LTS,0.8,travel
+Ski resort,CL.SV.HSP.LTS,0.85,leisure
+Restaurant,CL.SV.HSP.RST,0.9,restaurants
+Food service,CL.SV.HSP.RST,0.8,food service
+Gambling industry,CL.SV.HSP.BET,0.9,gambling
+Online casino,CL.SV.HSP.BET,0.9,gambling
+Online gambling,CL.SV.HSP.BET,0.9,gambling
+Bookmaker,CL.SV.HSP.BET,0.9,gambling
+Fitness industry,CL.SV.PSV.PSC,0.8,fitness
+Event management,CL.SV.HSP.LTS,0.7,events
+Educational technology,CL.SV.PSV.EDU,0.8,education
+Laundry,CL.SV.PSV.PSC,0.8,personal services
+Logistics,IN.TP.LOG.FWD,0.85,logistics
+Freight transport,IN.TP.LOG,0.7,freight
+Mail,IN.TP.LOG.FWD,0.8,postal & parcel
+Shipping line,IN.TP.SHP,0.75,shipping
+Water transport,IN.TP.SHP,0.7,shipping
+Ship-owner,IN.TP.SHP,0.7,shipping
+Rail transport,IN.TP.LOG,0.6,rail (freight or passenger)
+Public transport,IN.TP.LOG.PAX,0.85,passenger mobility
+Transport,IN.TP,0.6,transport
+Aviation,IN.TP.AIR.AIR,0.6,airline (could be aerospace)
+Air transport,IN.TP.AIR.AIR,0.85,airlines
+Air travel,IN.TP.AIR.AIR,0.8,airlines
+Airport Operations,IN.TP.TIS.TIS,0.9,airports
+Fixed-base operator,IN.TP.TIS.TIS,0.8,airport services
+Aerospace industry,IN.EQ.AER,0.75,aerospace
+Aircraft industry,IN.EQ.AER.ACS,0.9,aircraft
+Spaceflight,IN.EQ.AER.SPA,0.85,space
+Space technology,IN.EQ.AER.SPA,0.85,space
+Arms industry,IN.EQ.AER.DEF,0.9,defense
+Shipbuilding,IN.EQ.MCH.HVY,0.85,shipbuilding
+Railway car manufacturing,IN.EQ.MCH.HVY,0.9,rolling stock
+Subsea technology,EN.OS.OFS.WSE,0.7,subsea oilfield equipment
+Engineering,IN.BS.APS.CNS,0.6,engineering services
+Architectural engineering,IN.BS.APS.CNS,0.8,engineering services
+Consulting company,IN.BS.APS.CNS,0.85,consulting
+Business and other management consultancy activities,IN.BS.APS.CNS,0.9,consulting
+Human resource management,IN.BS.APS.HRS,0.8,HR services
+Employment services industry,IN.BS.APS.HRS,0.9,staffing
+Private security company,IN.BS.OPS.SUP,0.85,security services
+Security industry,IN.BS.OPS.SUP,0.7,security
+Cash-in-transit,IN.BS.OPS.SUP,0.85,cash handling
+Waste management,IN.BS.OPS.ENV,0.9,environmental services
+Plastic recycling,IN.BS.OPS.ENV,0.85,recycling
+Water purification,UT.UT.WAT.WAT,0.8,water
+Mining,MA.MM,0.65,mining (group)
+Mining industry,MA.MM,0.65,mining
+Metal industry,MA.MM,0.6,metals
+Metallurgy,MA.MM,0.6,metals
+Iron and steel industry,MA.MM.STL.STL,0.9,steel
+Aluminium industry,MA.MM.IMT.ALU,0.9,aluminium
+Zinc industry,MA.MM.IMT.ALU,0.9,zinc
+Copper extraction,MA.MM.IMT.COP,0.9,copper
+Gold mining,MA.MM.PRE.GLD,0.95,gold
+Diamond,MA.MM.PRE.SPG,0.85,gems
+Mineral exploration,MA.MM,0.6,exploration
+List of decorative stones,MA.MM.IMT.NMM,0.7,stone
+Metalworking,IN.EQ.MCH.IMC,0.6,metal products
+Pulp and paper industry,MA.PK.FOR.PAP,0.9,pulp & paper
+Papermaking,MA.PK.FOR.PAP,0.9,paper
+Manufacture of paper and paperboard,MA.PK.FOR.PAP,0.9,paper
+Product packaging industry,MA.PK.PCK.PCK,0.9,packaging
+Manufacture of veneer sheets and wood-based panels,MA.PK.FOR.WOD,0.9,wood products
+Plastic,MA.CH.SAC.PFC,0.6,plastics
+"Manufacture of plates, sheets, tubes and profiles in plastic materials",MA.CH.SAC.PFC,0.7,plastic products
+Electric power industry,UT.UT.ELY,0.75,electric utility
+Electricity generation,UT.UT.ELY,0.7,power generation
+Electric power production,UT.UT.ELY,0.7,power generation
+"Electric power generation, transmission and distribution",UT.UT.ELY,0.75,electric utility
+Electric power transmission,UT.UT.ELY.PGS,0.9,grid
+Energy supply,UT.UT,0.65,utility
+Renewable energy,UT.UT.ELY.REN,0.75,renewable generation
+Wind power,UT.UT.ELY.REN,0.75,wind generation
+Trade of electricity,UT.UT.ELY.FNP,0.75,energy trading
+Manufacture of gas; distribution of gaseous fuels through mains,UT.UT.GAS.GHN,0.9,gas networks
+Steam and air conditioning supply,UT.UT.GAS.GHN,0.85,heat networks
+"Water collection, treatment and supply",UT.UT.WAT.WAT,0.95,water
+Carbon capture and storage,EN.OG.FUE.BFH,0.6,low-carbon
+Product distribution,IN.EQ.DST.IDS,0.6,distribution
+Trade,IN.EQ.DST.GTH,0.6,trading
+Wholesale trade (business-to-business) of other household goods,CE.EV.EVR.WHS,0.8,consumer goods wholesale
+Cloud computing,TC.IT.ITS.CLD,0.85,cloud infrastructure and hosting
+Medical technology,HC.MT.MDV.MEQ,0.75,medical devices and equipment
+Prosthesis,HC.MT.MDV.MEQ,0.7,prosthetics and orthotics are medical devices
+Precision engineering and optical industry,TC.HW.ELC.EIN,0.65,optical and precision instruments
+Airport,IN.TP.TIS.TIS,0.9,airport operators are transport infrastructure
+Home automation,TC.HW.DVC.CDV,0.7,smart-home devices
+Intelligent transportation system,TC.SW.APP.ISS,0.65,software and systems for transport operators
+Internet marketing,CM.MC.MED.ADV,0.8,online advertising and marketing
+Public relations,CM.MC.MED.ADV,0.8,communication and advertising agencies
+Machine tool,IN.EQ.MCH.IMC,0.8,machine tools are industrial machinery
+Machinery industry and plant construction,IN.EQ.MCH.IMC,0.8,machinery and plant engineering
+Pharmaceutical company,HC.PH.PHA.RXB,0.7,pharmaceutical manufacturer (branded vs generics unknown)
+Embedded system,TC.HW.ELC.ECP,0.7,embedded computing boards and modules
+Mobile payment industry,FI.PD.PAY.PAY,0.85,payment services
+Investment company,FI.MK.AMG.AMG,0.6,investment companies manage portfolios of holdings
+Public utility,UT.UT.GAS.MSU,0.7,utility of several services
+Plumbing,IN.EQ.BLD.BCP,0.75,sanitary and plumbing products are building components
+"Technical analyses, tests and inspections",IN.BS.APS.TIC,0.9,testing and inspection (NACE 71.2)
+Pest control,IN.BS.OPS.SUP,0.75,hygiene and pest-control services
+Music industry,CM.MC.ENT.FLM,0.85,recorded music and publishing
+Oil and gas extraction,EN.OG.OGP.EXP,0.85,exploration and production
+Professional services industry,IN.BS.APS.CNS,0.7,professional and consulting services
+Computer network,TC.HW.DVC.NTE,0.75,network equipment
+Printing industry,IN.BS.OPS.SUP,0.7,"printing services; OICS puts printing under outsourced support services"
+Meal kit,CE.EV.EVR.GRO,0.7,"meal kits are groceries sold online to consumers (OICS grocery retail: in stores or online)"

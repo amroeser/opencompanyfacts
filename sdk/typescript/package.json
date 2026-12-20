@@ -1,0 +1,11 @@
+{
+  "name": "@opencompanyfacts/sdk",
+  "version": "1.4.0",
+  "description": "TypeScript client for the Open Company Facts API (generated with @hey-api/openapi-ts from sdk/openapi.json).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "generate": "openapi-ts -i ../openapi.json -o src -c @hey-api/client-fetch"
+  }
+}

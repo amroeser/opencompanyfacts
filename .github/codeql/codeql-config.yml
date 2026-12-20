@@ -1,0 +1,10 @@
+# CodeQL scope: shipped code only, i.e. what the Docker images contain (docker/api.Dockerfile copies app/,
+# docker/web.Dockerfile builds web/). Tests, generated clients, notebooks, operator and media tools and the
+# paper's experiment scripts run locally and are not deployed.
+name: opencompanyfacts
+paths:
+  - app
+  - web/src
+paths-ignore:
+  - tests
+  - web/tests

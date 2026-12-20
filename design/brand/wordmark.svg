@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 40" fill="none">
+  <g transform="translate(2 4)" color="#6b2d84">
+    <rect x="4" y="4" width="20" height="24" rx="3.5" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M9 12h10M9 16.5h10M9 21h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="24.5" cy="8" r="4.2" fill="currentColor"/>
+  </g>
+  <text x="40" y="27" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="22" font-weight="600" fill="#12161a" letter-spacing="-0.2">Open Company Facts</text>
+</svg>

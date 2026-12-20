@@ -1,0 +1,72 @@
+% Layered architecture: sources -> ingest and quality checks -> point-in-time store -> interfaces -> readers.
+% Accent = provenance and trust boundaries; dashed = optional components.
+\begin{tikzpicture}[
+    font=\footnotesize,
+    every node/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    box/.style={draw=black!55, rounded corners=2pt, align=center, inner sep=3pt, minimum height=8mm, fill=white, line width=0.5pt},
+    src/.style={box, fill=black!5, text width=27mm},
+    proc/.style={box, text width=33mm},
+    iface/.style={box, text width=29mm},
+    opt/.style={box, dashed, text width=27mm, text=black!70},
+    trust/.style={box, draw=ofaccent, line width=0.9pt, text width=29mm},
+    db/.style={cylinder, shape border rotate=90, aspect=0.16, draw=ofaccent, line width=0.9pt, fill=ofaccent!7,
+               minimum width=38mm, minimum height=36mm, align=center, inner sep=2pt},
+    layer/.style={font=\scriptsize\scshape, text=black!55},
+    arr/.style={-{Stealth[length=1.7mm]}, draw=black!55, line width=0.5pt},
+    soft/.style={arr, draw=black!30},
+  ]
+  % layer titles
+  \node[layer] at (0, 3.3) {primary sources};
+  \node[layer] at (3.95, 3.3) {ingest and quality checks};
+  \node[layer] at (8.15, 3.3) {point-in-time store};
+  \node[layer] at (12.35, 3.3) {interfaces};
+
+  % sources
+  \node[src] (esef) at (0, 2.35) {ESEF reports\\[-1pt]{\scriptsize filings.xbrl.org}};
+  \node[src] (sec)  at (0, 0.95) {SEC EDGAR\\[-1pt]{\scriptsize 10-K, 20-F, XBRL facts}};
+  \node[src] (ir)   at (0,-0.45) {issuer websites\\[-1pt]{\scriptsize annual-report PDFs}};
+  \node[src] (ref)  at (0,-1.85) {reference data\\[-1pt]{\scriptsize GLEIF, central banks}};
+
+  % ingest
+  \node[proc] (x1) at (3.95, 1.95) {XBRL extraction,\\[-1pt]{\scriptsize versioned concept mapping}};
+  \node[proc] (x2) at (3.95, 0.25) {PDF statements\\[-1pt]{\scriptsize locator, column parser,}\\[-2pt]{\scriptsize \textbf{acceptance gate}}};
+  \node[proc] (x3) at (3.95,-1.5) {filing text\\[-1pt]{\scriptsize page markers, passages,}\\[-2pt]{\scriptsize embeddings}};
+
+  % store
+  \node[db] (db) at (8.15, 0.15) {\textbf{PostgreSQL + pgvector}\\[3pt]
+     filings and documents\\XBRL facts as filed\\values with \textcolor{ofaccent}{source,}\\\textcolor{ofaccent}{page or concept,}\\\textcolor{ofaccent}{known from / to,}\\quality flags\\passages + vectors};
+
+  % interfaces
+  \node[iface] (api) at (12.35, 2.35) {REST API\\[-1pt]{\scriptsize keys, rate limits}};
+  \node[iface] (mcp) at (12.35, 0.95) {MCP server\\[-1pt]{\scriptsize 32 tools with citations}};
+  \node[iface] (web) at (12.35,-0.45) {web app\\[-1pt]{\scriptsize explain this number, glossary}};
+  \node[trust] (sbx) at (12.35,-1.85) {sandbox origin\\[-1pt]{\scriptsize original filings, strict CSP}};
+  \node[box, text width=27mm, fill=black!5] (exp) at (8.15,-3.0) {open bulk exports\\[-1pt]{\scriptsize Parquet, DuckDB; licence filter}};
+  \node[opt, text width=24mm] (llm) at (15.85, 1.5) {AI provider\\[-1pt]{\scriptsize API or local model;}\\[-2pt]{\scriptsize text only, no numbers}};
+
+  % readers
+  \node[align=center, font=\scriptsize\itshape, text=black!60] (rd) at (15.85,-1.05) {students,\\lecturers,\\notebooks,\\AI agents};
+
+  % flows
+  \foreach \s in {esef, sec} \draw[arr] (\s.east) -- (x1.west);
+  \draw[arr] (ir.east) -- (x2.west);
+  \foreach \s in {esef, sec, ir} \draw[soft] (\s.east) -- (x3.west);
+  \draw[arr] (ref.east) -- ++(0.3,0) |- ([yshift=-14mm]db.west);
+  \foreach \p in {x1, x2, x3} \draw[arr] (\p.east) -- (db.west |- \p.east);
+  \foreach \o in {api, mcp, web} \draw[arr] (db.east |- \o.west) -- (\o.west);
+  \draw[arr, draw=ofaccent] (db.east |- sbx.west) -- (sbx.west);
+  \draw[arr] (db.south) -- (exp.north);
+  \draw[soft, dashed] (api.east) -- (llm.west);
+  \draw[soft, dashed] (mcp.east) -- (llm.west);
+  \foreach \o in {mcp, web, sbx} \draw[soft] (\o.east) -- (rd.west);
+
+  % legend
+  \begin{scope}[shift={(-0.9,-4.05)}]
+    \node[box, minimum height=3.5mm, minimum width=6mm, inner sep=0pt] (l1) at (0.0,0) {};
+    \node[anchor=west, font=\scriptsize] at (l1.east) {core component};
+    \node[box, dashed, minimum height=3.5mm, minimum width=6mm, inner sep=0pt] (l2) at (3.3,0) {};
+    \node[anchor=west, font=\scriptsize] at (l2.east) {optional};
+    \node[box, draw=ofaccent, line width=0.9pt, minimum height=3.5mm, minimum width=6mm, inner sep=0pt] (l3) at (5.6,0) {};
+    \node[anchor=west, font=\scriptsize, align=left] at (l3.east) {provenance or trust boundary};
+  \end{scope}
+\end{tikzpicture}

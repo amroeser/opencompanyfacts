@@ -1,0 +1,268 @@
+[
+ {
+  "id": "btc-bitcoin",
+  "name": "Bitcoin",
+  "symbol": "BTC",
+  "rank": 1,
+  "total_supply": 20124391,
+  "max_supply": 21000000,
+  "beta_value": 1.11277,
+  "first_data_at": "2010-07-17T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 47645.59906253188,
+    "market_cap": 958838664963,
+    "percent_change_30d": -29.110000610351562,
+    "volume_24h": 9499412557.454233
+   }
+  }
+ },
+ {
+  "id": "eth-ethereum",
+  "name": "Ethereum",
+  "symbol": "ETH",
+  "rank": 2,
+  "total_supply": 122299600,
+  "max_supply": 0,
+  "beta_value": 1.3187,
+  "first_data_at": "2015-08-07T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 1473.923497472584,
+    "market_cap": 180260254171,
+    "percent_change_30d": -22.770000457763672,
+    "volume_24h": 3809139507.2727127
+   }
+  }
+ },
+ {
+  "id": "usdt-tether",
+  "name": "Tether",
+  "symbol": "USDT",
+  "rank": 3,
+  "total_supply": 177360264772,
+  "max_supply": 0,
+  "beta_value": 0.00133306,
+  "first_data_at": "2015-02-25T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 0.9999237465693191,
+    "market_cap": 171880208536,
+    "percent_change_30d": 0.009999999776482582,
+    "volume_24h": 15766968304.30111
+   }
+  }
+ },
+ {
+  "id": "usdc-usd-coin",
+  "name": "USDC",
+  "symbol": "USDC",
+  "rank": 4,
+  "total_supply": 69732464849,
+  "max_supply": 0,
+  "beta_value": -0.00188812,
+  "first_data_at": "2018-10-09T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 1.0002608231793133,
+    "market_cap": 69749126264,
+    "percent_change_30d": -0.019999999552965164,
+    "volume_24h": 5146582400.159897
+   }
+  }
+ },
+ {
+  "id": "bnb-binance-coin",
+  "name": "BNB",
+  "symbol": "BNB",
+  "rank": 5,
+  "total_supply": 131508633,
+  "max_supply": 200000000,
+  "beta_value": 0.991611,
+  "first_data_at": "2017-07-25T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 450.54641303208155,
+    "market_cap": 59250744683,
+    "percent_change_30d": -26.90999984741211,
+    "volume_24h": 200783463.03215623
+   }
+  }
+ },
+ {
+  "id": "xrp-xrp",
+  "name": "XRP",
+  "symbol": "XRP",
+  "rank": 6,
+  "total_supply": 99985531706,
+  "max_supply": 100000000000,
+  "beta_value": 1.31443,
+  "first_data_at": "2013-08-04T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 0.7822590405904489,
+    "market_cap": 49866365692,
+    "percent_change_30d": -21.329999923706055,
+    "volume_24h": 507571819.6050986
+   }
+  }
+ },
+ {
+  "id": "sol-solana",
+  "name": "Solana",
+  "symbol": "SOL",
+  "rank": 7,
+  "total_supply": 639194680,
+  "max_supply": 0,
+  "beta_value": 1.36858,
+  "first_data_at": "2020-08-26T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 57.46000354620519,
+    "market_cap": 34150029229,
+    "percent_change_30d": -24.270000457763672,
+    "volume_24h": 1010386720.1994147
+   }
+  }
+ },
+ {
+  "id": "trx-tron",
+  "name": "TRON",
+  "symbol": "TRX",
+  "rank": 8,
+  "total_supply": 95086137953,
+  "max_supply": 0,
+  "beta_value": 0.267612,
+  "first_data_at": "2017-09-13T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 0.27519572259010877,
+    "market_cap": 26167302397,
+    "percent_change_30d": -12.140000343322754,
+    "volume_24h": 188782620.0049194
+   }
+  }
+ },
+ {
+  "id": "steth-lido-staked-ether",
+  "name": "Lido Staked Ether",
+  "symbol": "STETH",
+  "rank": 9,
+  "total_supply": 9785853,
+  "max_supply": 0,
+  "beta_value": 1.32288,
+  "first_data_at": "2021-08-12T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 1470.3941728587452,
+    "market_cap": 14401627216,
+    "percent_change_30d": -22.959999084472656,
+    "volume_24h": 5132718.445780879
+   }
+  }
+ },
+ {
+  "id": "hype-hyperliquid",
+  "name": "Hyperliquid",
+  "symbol": "HYPE",
+  "rank": 10,
+  "total_supply": 949680639,
+  "max_supply": 1000000000,
+  "beta_value": 1.20556,
+  "first_data_at": "2024-12-09T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 60.700441150062126,
+    "market_cap": 14419340081,
+    "percent_change_30d": -11.779999732971191,
+    "volume_24h": 147574310.91387153
+   }
+  }
+ },
+ {
+  "id": "zec-zcash",
+  "name": "Zcash",
+  "symbol": "ZEC",
+  "rank": 11,
+  "total_supply": 16328269,
+  "max_supply": 21000000,
+  "beta_value": 1.72761,
+  "first_data_at": "2016-10-29T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 718.2981562685587,
+    "market_cap": 11728565517,
+    "percent_change_30d": -20.299999237060547,
+    "volume_24h": 345024724.03413683
+   }
+  }
+ },
+ {
+  "id": "leo-leo-token",
+  "name": "LEO Token",
+  "symbol": "LEO",
+  "rank": 12,
+  "total_supply": 985239504,
+  "max_supply": 0,
+  "beta_value": 0.330206,
+  "first_data_at": "2019-05-20T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 9.66710142497511,
+    "market_cap": 8892359151,
+    "percent_change_30d": 3.809999942779541,
+    "volume_24h": 413496.5215159627
+   }
+  }
+ },
+ {
+  "id": "doge-dogecoin",
+  "name": "Dogecoin",
+  "symbol": "DOGE",
+  "rank": 13,
+  "total_supply": 157139842859,
+  "max_supply": 0,
+  "beta_value": 1.32058,
+  "first_data_at": "2013-12-15T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 0.04807705816268081,
+    "market_cap": 7554827134,
+    "percent_change_30d": -23.709999084472656,
+    "volume_24h": 212637147.4952758
+   }
+  }
+ },
+ {
+  "id": "usds-usds",
+  "name": "Usds",
+  "symbol": "USDS",
+  "rank": 14,
+  "total_supply": 7142201005,
+  "max_supply": 0,
+  "beta_value": -0.00154565,
+  "first_data_at": "2024-09-21T00:00:00Z",
+  "last_updated": "2026-12-13T12:02:05Z",
+  "quotes": {
+   "USD": {
+    "price": 1.0006050385699743,
+    "market_cap": 7144812542,
+    "percent_change_30d": -0.009999999776482582,
+    "volume_24h": 90572809.08479244
+   }
+  }
+ }
+]

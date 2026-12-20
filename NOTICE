@@ -1,0 +1,33 @@
+Open Company Facts
+Copyright 2026 Alexander Maximilian Röser and the Open Company Facts contributors
+
+This product is licensed under the GNU Affero General Public License, version 3 (see LICENSE).
+The client libraries in sdk/ are licensed under the Apache License, Version 2.0 (see sdk/python/LICENSE
+and sdk/typescript/LICENSE). Commercial licences without the AGPL obligations: see COMMERCIAL.md.
+
+Code license only. Data obtained from third-party sources keeps its own terms,
+listed per source in docs/data-dictionary.md and in every export (sources.csv):
+  - SEC EDGAR: US public domain
+  - filings.xbrl.org: "no restrictions on the ways that the data can be used" (checked 2026-11-07)
+  - GLEIF LEI and ISIN-to-LEI files: CC0 1.0 / free use
+  - EBA EU-wide transparency exercise: reproduction authorised provided the source is acknowledged
+    ("Source: EBA EU-wide transparency exercise", stored with every value in bank_metrics.source_url)
+  - FDIC BankFind Suite (call reports): US public domain
+  - Wikidata: CC0 1.0; logos from Wikimedia Commons under their individual free licences
+  - OICS taxonomy (FinancialFilings): CC BY 4.0
+  - Issuer documents from investor-relations websites: copyright of the issuer, used for research
+    under text-and-data-mining exceptions (DE: § 60d UrhG); not redistributed
+  - Test fixture (tests/fixtures): report text from SEC EDGAR filings only; ESEF reports contribute
+    their XBRL facts and figures, not their wording
+  - Prices (yfinance / Yahoo Finance, opt-in): personal/educational use only; never exported
+
+Open Design (https://github.com/nexu-io/open-design), Apache License 2.0
+Commit de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf. Presentation theme B (app/report_pptx/open_design) adapts, changed and rewritten for
+PowerPoint:
+  - design-systems/publication/tokens.css: the colour values --bg, --fg, --fg-2, --surface, --accent, the font choices and radius 0
+    (border and muted greys were changed for contrast)
+  - design-templates/ib-pitch-book/references/conventions.md: rules only (base case marked, own company marked, section label and page
+    number on every slide)
+  - craft/typography-hierarchy-editorial.md, craft/color.md, craft/anti-ai-slop.md: rules only (one accent, large steps between sizes,
+    no gradients, no invented figures); the project names refero_skill (MIT) as the origin of the last two
+No code, HTML, picture, logo, brand name or font file of the project is included.

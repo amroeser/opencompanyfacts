@@ -1,0 +1,25 @@
+"use client"
+
+import type * as React from "react"
+import { cn } from "#/lib/utils"
+import { Label as LabelPrimitive } from "radix-ui"
+
+function Label({
+  className,
+  ...props
+}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+  return (
+    <LabelPrimitive.Root
+      data-slot="label"
+      className={cn(
+        // one field-label style for every form and filter: 12px medium, secondary text; a label that holds a checkbox is
+        // a tap target too, so it is at least 24px tall
+        "flex items-center gap-2 has-[[role=checkbox]]:min-h-6 has-[input[type=checkbox]]:min-h-6 text-xs leading-4 font-medium text-muted-foreground select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Label }

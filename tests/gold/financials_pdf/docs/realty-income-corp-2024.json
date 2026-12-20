@@ -1,0 +1,23 @@
+{
+ "id": "realty-income-corp-2024",
+ "company": "REALTY INCOME CORP",
+ "slug": "realty-income-corp",
+ "country": "US",
+ "report_fy": 2024,
+ "layout": "sec-10k-markdown",
+ "source": {
+  "filing_url": "https://www.sec.gov/Archives/edgar/data/726728/000072672825000055/0000726728-25-000055-index.htm",
+  "text_storage_key": "markdown/sec/0000726728-25-000055.md",
+  "converter": "edgar-html-markdownify",
+  "text_sha256": "c03a4e09b817eb1008ad64bfd649b302a1883bbc111a6d8f8418cc99c7c4aca3",
+  "pages": {
+   "BS": [
+    2
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "2": "Item 1: Financial StatementsREALTY INCOME CORPORATION AND SUBSIDIARIESCONSOLIDATED BALANCE SHEETS (in thousands, except per share amounts)\n\n|  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  | | | December 31, 2024 | | |  | | | December 31, 2023 | | |\n| ASSETS | | |  | | |  | | |  | | |\n| Real estate held for investment, at cost: | | |  | | |  | | |  | | |\n| Land | | | $ | 17,320,520 |  |  | | | $ | 14,929,310 |  |\n| Buildings and improvements | | | 40,974,535 | |  |  | | | 34,657,094 | |  |\n| Total real estate held for investment, at cost | | | 58,295,055 | |  |  | | | 49,586,404 | |  |\n| Less accumulated depreciation and amortization | | | (7,381,083) | |  |  | | | (6,072,118) | |  |\n| Real estate held for investment, net | | | 50,913,972 | |  |  | | | 43,514,286 | |  |\n| Real estate and lease intangibles held for sale, net | | | 94,979 | |  |  | | | 31,466 | |  |\n| Cash and cash equivalents | | | 444,962 | |  |  | | | 232,923 | |  |\n| Accounts receivable, net | | | 877,668 | |  |  | | | 710,536 | |  |\n| Lease intangible assets, net | | | 6,322,992 | |  |  | | | 5,017,907 | |  |\n| Goodwill | | | 4,932,199 | |  |  | | | 3,731,478 | |  |\n| Investment in unconsolidated entities | | | 1,229,699 | |  |  | | | 1,172,118 | |  |\n| Other assets, net | | | 4,018,568 | |  |  | | | 3,368,643 | |  |\n| Total assets | | | $ | 68,835,039 |  |  | | | $ | 57,779,357 |  |\n| LIABILITIES AND EQUITY | | |  | | |  | | |  | | |\n| Distributions payable | | | $ | 238,045 |  |  | | | $ | 195,222 |  |\n| Accounts payable and accrued expenses | | | 759,416 | |  |  | | | 738,526 | |  |\n| Lease intangible liabilities, net | | | 1,635,770 | |  |  | | | 1,406,853 | |  |\n| Other liabilities | | | 923,128 | |  |  | | | 811,650 | |  |\n| Line of credit payable and commercial paper | | | 1,130,201 | |  |  | | | 764,390 | |  |\n| Term loans, net | | | 2,358,417 | |  |  | | | 1,331,841 | |  |\n| Mortgages payable, net | | | 80,784 | |  |  | | | 821,587 | |  |\n| Notes payable, net | | | 22,657,592 | |  |  | | | 18,602,319 | |  |\n| Total liabilities | | | $ | 29,783,353 |  |  | | | $ | 24,672,388 |  |\n| Commitments and contingencies (Note 21) | | |  | | |  | | |  | | |\n|\n| Stockholders’ equity: | | |  | | |  | | |  | | |\n| Common stock and paid in capital, par value $0.01 per share, 1,300,000 shares authorized, 891,511 and 752,460 shares issued and outstanding as of December 31, 2024 and 2023, respectively | | | $ | 47,451,068 |  |  | | | $ | 39,629,709 |  |\n| Distributions in excess of net income | | | (8,648,559) | |  |  | | | (6,762,136) | |  |\n| Accumulated other comprehensive income | | | 38,229 | |  |  | | | 73,894 | |  |\n| Total stockholders’ equity | | | $ | 38,840,738 |  |  | | | $ | 32,941,467 |  |\n| Noncontrolling interests | | | 210,948 | |  |  | | | 165,502 | |  |\n| Total equity | | | $ | 39,051,686 |  |  | | | $ | 33,106,969 |  |\n| Total liabilities and equity | | | $ | 68,835,039 |  |  | | | $ | 57,779,357 |  |"
+ }
+}

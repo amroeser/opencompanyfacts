@@ -1,0 +1,338 @@
+[
+ {
+  "id": "51456",
+  "slug": "how-many-fed-rate-cuts-in-2026",
+  "title": "How many Fed rate cuts in 2026?",
+  "endDate": "2027-01-01T04:59:00Z",
+  "tags": [
+   {
+    "slug": "rewards-200-4pt5-50",
+    "label": "Rewards 200, 4.5, 50 Deprec"
+   },
+   {
+    "slug": "fed-rates",
+    "label": "Fed Rates"
+   },
+   {
+    "slug": "economic-policy",
+    "label": "Economic Policy"
+   },
+   {
+    "slug": "fed",
+    "label": "Fed"
+   },
+   {
+    "slug": "business",
+    "label": "Business"
+   },
+   {
+    "slug": "economy",
+    "label": "Economy"
+   },
+   {
+    "slug": "finance",
+    "label": "Finance"
+   },
+   {
+    "slug": "kevin-warsh",
+    "label": "Kevin Warsh"
+   }
+  ],
+  "markets": [
+   {
+    "id": "616902",
+    "question": "Will no Fed rate cuts happen in 2026?",
+    "slug": "will-no-fed-rate-cuts-happen-in-2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.995\", \"0.005\"]",
+    "volumeNum": 10265972.116124002,
+    "volume24hr": 23829.410034,
+    "liquidityNum": 149043.67268,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "0 (0 bps)"
+   },
+   {
+    "id": "616903",
+    "question": "Will 1 Fed rate cut happen in 2026?",
+    "slug": "will-1-fed-rate-cut-happen-in-2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0015\", \"0.9985\"]",
+    "volumeNum": 4337593.951583999,
+    "volume24hr": 12170.765024,
+    "liquidityNum": 97273.34804,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "1 (25 bps)"
+   },
+   {
+    "id": "616904",
+    "question": "Will 2 Fed rate cuts happen in 2026?",
+    "slug": "will-2-fed-rate-cuts-happen-in-2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0015\", \"0.9985\"]",
+    "volumeNum": 3851170.2228340004,
+    "volume24hr": 12942.318167,
+    "liquidityNum": 77674.48702,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "2 (50 bps)"
+   },
+   {
+    "id": "616905",
+    "question": "Will 3 Fed rate cuts happen in 2026?",
+    "slug": "will-3-fed-rate-cuts-happen-in-2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0015\", \"0.9985\"]",
+    "volumeNum": 3181336.961717,
+    "volume24hr": 2894.818,
+    "liquidityNum": 211467.04728,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "3 (75 bps)"
+   },
+   {
+    "id": "616906",
+    "question": "Will 4 Fed rate cuts happen in 2026?",
+    "slug": "will-4-fed-rate-cuts-happen-in-2026",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0005\", \"0.9995\"]",
+    "volumeNum": 2869912.7329900004,
+    "volume24hr": 90.09,
+    "liquidityNum": 207691.63207,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "4 (100 bps)"
+   }
+  ]
+ },
+ {
+  "id": "86832",
+  "slug": "which-companies-will-be-acquired-before-2027",
+  "title": "Which companies will be acquired before 2027?",
+  "endDate": "2027-01-01T04:59:00Z",
+  "tags": [
+   {
+    "slug": "business",
+    "label": "Business"
+   },
+   {
+    "slug": "big-tech",
+    "label": "Big Tech"
+   },
+   {
+    "slug": "prediction-markets",
+    "label": "Prediction Markets"
+   },
+   {
+    "slug": "finance",
+    "label": "Finance"
+   },
+   {
+    "slug": "tech",
+    "label": "Tech"
+   },
+   {
+    "slug": "ai",
+    "label": "AI"
+   },
+   {
+    "slug": "acquisitions",
+    "label": "Acquisitions"
+   },
+   {
+    "slug": "buy",
+    "label": "buy"
+   }
+  ],
+  "markets": [
+   {
+    "id": "2244932",
+    "question": "Will Brown-Forman be acquired before 2027?",
+    "slug": "will-brown-forman-be-acquired-before-2027",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0285\", \"0.9715\"]",
+    "volumeNum": 10409.696732999999,
+    "volume24hr": null,
+    "liquidityNum": 1698.971,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "Brown-Forman"
+   },
+   {
+    "id": "2414701",
+    "question": "Will MGM Resorts be acquired before 2027?",
+    "slug": "will-mgm-resorts-be-acquired-before-2027",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0305\", \"0.9695\"]",
+    "volumeNum": 69271.340178,
+    "volume24hr": null,
+    "liquidityNum": 1664.28362,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "MGM Resorts"
+   },
+   {
+    "id": "694932",
+    "question": "Will Snapchat be acquired before 2027?",
+    "slug": "will-snapchat-be-acquired-before-2027-286-465",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0245\", \"0.9755\"]",
+    "volumeNum": 154055.80394299995,
+    "volume24hr": null,
+    "liquidityNum": 1772.16766,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "Snapchat"
+   },
+   {
+    "id": "694933",
+    "question": "Will Warner Bros. Discovery be acquired before 2027?",
+    "slug": "will-warner-bros-discovery-be-acquired-before-2027-737-838",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"1\", \"0\"]",
+    "volumeNum": 6103.094976,
+    "volume24hr": null,
+    "liquidityNum": null,
+    "endDate": "2026-12-31T00:00:00Z",
+    "closed": true,
+    "active": true,
+    "groupItemTitle": "Warner Bros. Discovery"
+   },
+   {
+    "id": "694934",
+    "question": "Will iRobot be acquired before 2027?",
+    "slug": "will-irobot-be-acquired-before-2027-115-666",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"1\", \"0\"]",
+    "volumeNum": 3320.381492,
+    "volume24hr": null,
+    "liquidityNum": 0,
+    "endDate": "2026-12-31T00:00:00Z",
+    "closed": true,
+    "active": true,
+    "groupItemTitle": "iRobot"
+   }
+  ]
+ },
+ {
+  "id": "79041",
+  "slug": "largest-company-end-of-december-2026",
+  "title": "Largest Company end of December 2026?",
+  "endDate": "2027-01-01T04:59:00Z",
+  "tags": [
+   {
+    "slug": "economy",
+    "label": "Economy"
+   },
+   {
+    "slug": "business",
+    "label": "Business"
+   },
+   {
+    "slug": "finance",
+    "label": "Finance"
+   },
+   {
+    "slug": "tech",
+    "label": "Tech"
+   },
+   {
+    "slug": "big-tech",
+    "label": "Big Tech"
+   },
+   {
+    "slug": "recurring",
+    "label": "Recurring"
+   },
+   {
+    "slug": "ai-bubble",
+    "label": "AI Bubble"
+   },
+   {
+    "slug": "jensen-huang",
+    "label": "Jensen Huang"
+   }
+  ],
+  "markets": [
+   {
+    "id": "676739",
+    "question": "Will NVIDIA be the largest company in the world by market cap on December 31?",
+    "slug": "will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.006\", \"0.994\"]",
+    "volumeNum": 2705259.7122670007,
+    "volume24hr": 6933.095247,
+    "liquidityNum": 153114.96564,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "NVIDIA"
+   },
+   {
+    "id": "676740",
+    "question": "Will Microsoft be the largest company in the world by market cap on December 31?",
+    "slug": "will-microsoft-be-the-largest-company-in-the-world-by-market-cap-on-december-31-481",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0015\", \"0.9985\"]",
+    "volumeNum": 1659549.415035,
+    "volume24hr": 5819.394,
+    "liquidityNum": 209976.47571,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "Microsoft"
+   },
+   {
+    "id": "676741",
+    "question": "Will Apple be the largest company in the world by market cap on December 31?",
+    "slug": "will-apple-be-the-largest-company-in-the-world-by-market-cap-on-december-31-291",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.9885\", \"0.0115\"]",
+    "volumeNum": 2067067.940553,
+    "volume24hr": 1431.918634,
+    "liquidityNum": 54281.75125,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "Apple"
+   },
+   {
+    "id": "676742",
+    "question": "Will Alphabet be the largest company in the world by market cap on December 31?",
+    "slug": "will-alphabet-be-the-largest-company-in-the-world-by-market-cap-on-december-31-872",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0015\", \"0.9985\"]",
+    "volumeNum": 1667677.2311729998,
+    "volume24hr": 4156.99,
+    "liquidityNum": 214554.5457,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "Alphabet"
+   },
+   {
+    "id": "676743",
+    "question": "Will Tesla be the largest company in the world by market cap on December 31?",
+    "slug": "will-tesla-be-the-largest-company-in-the-world-by-market-cap-on-december-31-139",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0005\", \"0.9995\"]",
+    "volumeNum": 1266259.7451390002,
+    "volume24hr": null,
+    "liquidityNum": 163980.01718,
+    "endDate": "2027-01-01T04:59:00Z",
+    "closed": false,
+    "active": true,
+    "groupItemTitle": "Tesla"
+   }
+  ]
+ }
+]

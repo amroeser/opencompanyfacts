@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use Open Company Facts or its datasets in research, please cite it as below. Also cite the original data sources (SEC EDGAR, filings.xbrl.org, GLEIF, issuers) as listed in sources.csv of the dataset you used."
+title: "opencompanyfacts: open-source filings and financial data platform for teaching and research"
+type: software
+version: 0.1.0
+date-released: 2026-11-08
+license: AGPL-3.0-only
+authors:
+  - family-names: "Röser"
+    given-names: "Alexander Maximilian"
+repository-code: "https://github.com/amroeser/opencompanyfacts"
+keywords:
+  - financial reporting
+  - ESEF
+  - XBRL
+  - SEC EDGAR
+  - annual reports
+  - retrieval-augmented generation
+  - research data
+abstract: >-
+  Open Company Facts collects regulatory filings (annual and interim reports, sustainability and
+  remuneration reports, SEC forms) from public sources, converts them to searchable text with
+  page-level citations, extracts XBRL facts and standardised point-in-time financials with
+  quality checks, and exposes everything through a web app, a REST API and an MCP server.
+references:
+  - type: thesis
+    title: "AI-based Decision Support for Optimizing Single-Stock Investment Decisions"
+    authors:
+      - family-names: "Röser"
+        given-names: "Alexander Maximilian"
+    institution:
+      name: "University of Sopron (Soproni Egyetem)"
+    year: 2026
+    doi: "10.13147/SOE.2026.17"
+    thesis-type: "Doctoral dissertation"
+  - type: data
+    title: "SEC EDGAR"
+    url: "https://www.sec.gov/edgar"
+  - type: data
+    title: "filings.xbrl.org (ESEF filings)"
+    url: "https://filings.xbrl.org"
+  - type: data
+    title: "GLEIF LEI data"
+    url: "https://www.gleif.org"

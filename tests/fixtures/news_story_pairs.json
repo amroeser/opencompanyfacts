@@ -1,0 +1,402 @@
+{
+ "_about": "Hand-written English and German headline pairs for the story identity in app/news_cluster.py (written for Open Company Facts, invented headlines in the style of agency and press reporting). same = the two headlines report one event. common = names that a real batch would hold in many items (the company's own name) and that therefore do not count as shared distinctive names. Run python -m app.news_cluster --calibrate to see the cosine of every pair; tests/api/test_news_cluster.py requires every pair to be decided right.",
+ "pairs": [
+  {
+   "same": true,
+   "a": "Siemens raises full-year outlook after strong third quarter - Reuters",
+   "b": "Siemens raises full-year outlook after strong third quarter | MarketScreener"
+  },
+  {
+   "same": true,
+   "a": "Siemens raises full-year outlook after strong third quarter",
+   "b": "Siemens raises outlook after strong Q3",
+   "common": [
+    "Siemens"
+   ]
+  },
+  {
+   "same": true,
+   "a": "BASF cuts 2026 profit forecast as chemicals demand weakens",
+   "b": "BASF cuts profit forecast as demand for chemicals weakens"
+  },
+  {
+   "same": true,
+   "a": "UPDATE 2-Bayer to cut 1,500 more jobs in restructuring",
+   "b": "Bayer to cut 1,500 more jobs in restructuring drive"
+  },
+  {
+   "same": true,
+   "a": "Volkswagen recalls 120,000 ID.4 cars over battery fire risk",
+   "b": "VW recalls 120,000 ID.4 vehicles over battery fire risk"
+  },
+  {
+   "same": true,
+   "a": "Adidas shares jump 8% after Q3 sales beat expectations",
+   "b": "Adidas shares surge 8% as third-quarter sales beat expectations"
+  },
+  {
+   "same": true,
+   "a": "Deutsche Bank names new CFO as von Moltke steps down",
+   "b": "Deutsche Bank names new chief financial officer as von Moltke steps down"
+  },
+  {
+   "same": true,
+   "a": "SAP to buy WalkMe for $1.5 billion",
+   "b": "SAP agrees to buy WalkMe for $1.5 billion in software deal"
+  },
+  {
+   "same": true,
+   "a": "Allianz to launch share buyback of up to 1 billion euros",
+   "b": "Allianz launches share buyback of up to EUR 1 billion"
+  },
+  {
+   "same": true,
+   "a": "Infineon lowers revenue guidance for fiscal 2026 amid weak auto demand",
+   "b": "Infineon lowers fiscal 2026 revenue guidance on weak auto demand"
+  },
+  {
+   "same": true,
+   "a": "Zalando third-quarter revenue rises 4%, confirms outlook",
+   "b": "Zalando Q3 revenue rises 4%, outlook confirmed",
+   "common": [
+    "Zalando"
+   ]
+  },
+  {
+   "same": true,
+   "a": "Nokia wins 5G contract from Deutsche Telekom",
+   "b": "Nokia wins 5G network contract from Deutsche Telekom"
+  },
+  {
+   "same": true,
+   "a": "Airbus delivers 67 jets in November, keeps annual target",
+   "b": "Airbus delivered 67 jets in November and keeps its annual target"
+  },
+  {
+   "same": true,
+   "a": "Rheinmetall secures record order for artillery ammunition worth 8.5 billion euros",
+   "b": "Rheinmetall secures record 8.5 billion euro order for artillery ammunition"
+  },
+  {
+   "same": true,
+   "a": "Continental to spin off automotive unit in 2025",
+   "b": "Continental to spin off its automotive unit in 2025 - boerse.de"
+  },
+  {
+   "same": true,
+   "a": "Fresenius Medical Care beats earnings estimates on cost cuts",
+   "b": "Fresenius Medical Care beats estimates as cost cuts pay off"
+  },
+  {
+   "same": true,
+   "a": "Siemens hebt Prognose nach starkem dritten Quartal an",
+   "b": "Siemens hebt nach starkem dritten Quartal die Prognose an",
+   "common": [
+    "Siemens"
+   ]
+  },
+  {
+   "same": true,
+   "a": "ROUNDUP: BASF senkt Gewinnprognose für 2026",
+   "b": "BASF senkt Gewinnprognose für 2026 - Handelsblatt"
+  },
+  {
+   "same": true,
+   "a": "Bayer streicht weitere 1500 Stellen",
+   "b": "Bayer streicht 1500 weitere Stellen | tagesschau.de"
+  },
+  {
+   "same": true,
+   "a": "Übernahme: Vonovia bietet 3,5 Milliarden Euro für Deutsche Wohnen",
+   "b": "Uebernahme: Vonovia bietet 3,5 Milliarden Euro fuer Deutsche Wohnen"
+  },
+  {
+   "same": true,
+   "a": "Deutsche Bank ernennt neuen Finanzvorstand",
+   "b": "Deutsche Bank ernennt einen neuen Finanzvorstand - FAZ"
+  },
+  {
+   "same": true,
+   "a": "Lufthansa-Aktie bricht nach Gewinnwarnung ein",
+   "b": "Gewinnwarnung: Lufthansa-Aktie bricht ein"
+  },
+  {
+   "same": true,
+   "a": "Commerzbank erhöht Dividende und kündigt Aktienrückkauf an",
+   "b": "Commerzbank erhöht die Dividende und kündigt neuen Aktienrückkauf an"
+  },
+  {
+   "same": true,
+   "a": "Porsche SE senkt Ausblick wegen VW-Abschreibung",
+   "b": "Porsche SE senkt wegen Abschreibung auf VW-Beteiligung den Ausblick"
+  },
+  {
+   "same": true,
+   "a": "WDH/ROUNDUP 2: Zalando steigert Umsatz im dritten Quartal um 4 Prozent",
+   "b": "Zalando steigert Umsatz im dritten Quartal um 4 Prozent",
+   "common": [
+    "Zalando"
+   ]
+  },
+  {
+   "same": true,
+   "a": "Henkel bestätigt Jahresziele nach solidem Quartal",
+   "b": "Henkel bestätigt nach solidem Quartal seine Jahresziele"
+  },
+  {
+   "same": true,
+   "a": "Merck KGaA übernimmt US-Biotechfirma SpringWorks für 3,9 Milliarden Dollar",
+   "b": "Merck KGaA kauft SpringWorks für 3,9 Milliarden Dollar",
+   "common": [
+    "Merck",
+    "KGaA"
+   ]
+  },
+  {
+   "same": true,
+   "a": "Kapitalerhöhung: Evotec platziert 10 Millionen neue Aktien",
+   "b": "Evotec platziert 10 Millionen neue Aktien im Rahmen einer Kapitalerhöhung"
+  },
+  {
+   "same": true,
+   "a": "Hensoldt lands 1.2 billion euro radar deal with Bundeswehr",
+   "b": "Bundeswehr orders radars worth 1.2 billion euros from Hensoldt",
+   "common": []
+  },
+  {
+   "same": true,
+   "a": "Aurubis Hamburg-Werk: Diebstahl von Metallen im Wert von 169 Millionen",
+   "b": "Metalldiebstahl bei Aurubis: Schaden von 169 Millionen Euro in Hamburg",
+   "common": []
+  },
+  {
+   "same": false,
+   "a": "Siemens raises full-year outlook after strong third quarter",
+   "b": "Siemens to buy Altair Engineering for $10 billion",
+   "common": [
+    "Siemens"
+   ]
+  },
+  {
+   "same": false,
+   "a": "BASF cuts 2026 profit forecast as chemicals demand weakens",
+   "b": "BASF to sell coatings business to Carlyle",
+   "common": [
+    "BASF"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Bayer to cut 1,500 more jobs in restructuring",
+   "b": "Bayer wins appeal in Roundup glyphosate case",
+   "common": [
+    "Bayer"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Volkswagen recalls 120,000 ID.4 cars over battery fire risk",
+   "b": "Volkswagen and unions agree on wage deal",
+   "common": [
+    "Volkswagen"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Adidas shares jump 8% after Q3 sales beat expectations",
+   "b": "Adidas shares fall 5% after Q2 sales miss expectations",
+   "common": [
+    "Adidas"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Deutsche Bank names new CFO as von Moltke steps down",
+   "b": "Deutsche Bank fined by BaFin over money laundering controls",
+   "common": [
+    "Deutsche",
+    "Bank"
+   ]
+  },
+  {
+   "same": false,
+   "a": "SAP to buy WalkMe for $1.5 billion",
+   "b": "SAP to cut 8,000 jobs in AI restructuring",
+   "common": [
+    "SAP"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Allianz to launch share buyback of up to 1 billion euros",
+   "b": "Allianz to launch share buyback of up to 2 billion euros",
+   "common": [
+    "Allianz"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Nokia wins 5G contract from Deutsche Telekom",
+   "b": "Nokia wins 5G contract from Vodafone",
+   "common": [
+    "Nokia"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Airbus delivers 67 jets in November, keeps annual target",
+   "b": "Airbus delivers 61 jets in October",
+   "common": [
+    "Airbus"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Rheinmetall secures record order for artillery ammunition",
+   "b": "Rheinmetall shares hit record high",
+   "common": [
+    "Rheinmetall"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Infineon lowers revenue guidance for fiscal 2026",
+   "b": "Infineon opens new chip plant in Dresden",
+   "common": [
+    "Infineon"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Zalando third-quarter revenue rises 4%",
+   "b": "Zalando second-quarter revenue rises 2%",
+   "common": [
+    "Zalando"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Fresenius Medical Care beats earnings estimates on cost cuts",
+   "b": "Fresenius Kabi beats earnings estimates on biosimilars",
+   "common": [
+    "Fresenius"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Siemens hebt Prognose nach starkem dritten Quartal an",
+   "b": "Siemens kauft Softwarefirma Altair für zehn Milliarden Dollar",
+   "common": [
+    "Siemens"
+   ]
+  },
+  {
+   "same": false,
+   "a": "BASF senkt Gewinnprognose für 2026",
+   "b": "BASF verkauft Lackgeschäft an Carlyle",
+   "common": [
+    "BASF"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Bayer streicht weitere 1500 Stellen",
+   "b": "Bayer gewinnt Berufungsverfahren im Glyphosat-Streit",
+   "common": [
+    "Bayer"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Lufthansa-Aktie bricht nach Gewinnwarnung ein",
+   "b": "Lufthansa bestellt 20 neue Langstreckenjets bei Airbus",
+   "common": [
+    "Lufthansa"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Commerzbank erhöht Dividende und kündigt Aktienrückkauf an",
+   "b": "Commerzbank: Unicredit stockt Beteiligung auf 28 Prozent auf",
+   "common": [
+    "Commerzbank"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Zalando steigert Umsatz im dritten Quartal um 4 Prozent",
+   "b": "Zalando steigert Umsatz im zweiten Quartal um 2 Prozent",
+   "common": [
+    "Zalando"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Henkel bestätigt Jahresziele nach solidem Quartal",
+   "b": "Henkel bestätigt Prognose trotz schwacher Nachfrage in China",
+   "common": [
+    "Henkel"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Deutsche Bank ernennt neuen Finanzvorstand",
+   "b": "Deutsche Bank erhöht Dividende um 50 Prozent",
+   "common": [
+    "Deutsche",
+    "Bank"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Evotec platziert 10 Millionen neue Aktien",
+   "b": "Evotec meldet Rückschlag in Diabetes-Studie",
+   "common": [
+    "Evotec"
+   ]
+  },
+  {
+   "same": false,
+   "a": "Siemens hebt Prognose nach starkem Quartal an",
+   "b": "Bayer hebt Prognose nach starkem Quartal an",
+   "common": []
+  },
+  {
+   "same": false,
+   "a": "BASF cuts profit forecast as demand weakens",
+   "b": "Covestro cuts profit forecast as demand weakens",
+   "common": []
+  },
+  {
+   "same": false,
+   "a": "Allianz to launch share buyback of up to 1 billion euros",
+   "b": "Munich Re to launch share buyback of up to 1 billion euros",
+   "common": []
+  },
+  {
+   "same": false,
+   "a": "Rheinmetall Aktie: Kursziel auf 2000 Euro angehoben",
+   "b": "Hensoldt Aktie: Kursziel auf 50 Euro angehoben",
+   "common": []
+  },
+  {
+   "same": false,
+   "a": "Siemens AG: Release according to Article 40, Section 1 of the WpHG",
+   "b": "Siemens AG: Release of a capital market information",
+   "common": [
+    "Siemens"
+   ],
+   "family_a": "issuer",
+   "family_b": "issuer"
+  },
+  {
+   "same": false,
+   "a": "Daimler Truck übernimmt Mehrheit an Lkw-Startup",
+   "b": "Daimler Truck Aktie: Analyst senkt Kursziel",
+   "common": [
+    "Daimler",
+    "Truck"
+   ]
+  }
+ ]
+}

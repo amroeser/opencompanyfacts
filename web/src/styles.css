@@ -1,0 +1,315 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import 'tw-animate-css';
+@import '@fontsource-variable/ibm-plex-sans/wdth.css'; /* weight + width axes: condensed headlines */
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import './styles/tokens.css';
+
+/* Metric-matched fallbacks: until the Plex files arrive, text is set in a local font scaled to Plex's widths and
+   line box, so lines do not re-wrap on the swap. Measured with fontTools from the woff2 files we ship
+   (@fontsource ibm-plex-mono latin-400, @fontsource-variable ibm-plex-sans latin wdth) against Liberation Mono /
+   Liberation Sans, which share Courier New's and Arial's advance widths: size-adjust is the ratio of the average
+   advance over the app's own UI strings, the overrides are Plex's hhea ascent/descent divided by size-adjust. */
+@font-face {
+  font-family: 'Plex Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('Cousine');
+  size-adjust: 99.98%;
+  ascent-override: 102.52%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Plex Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 101.49%;
+  ascent-override: 101%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+
+/* .dark on <html> (explicit) or system dark without .light: the same rule as tokens.css */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+
+/* shadcn semantic variables, mapped onto our role tokens (tokens.css is generated) */
+:root {
+  --background: var(--of-bg);
+  --foreground: var(--of-text);
+  --card: var(--of-surface-raised);
+  --card-foreground: var(--of-text);
+  --popover: var(--of-surface-raised);
+  --popover-foreground: var(--of-text);
+  --primary: var(--of-accent);
+  --primary-foreground: var(--of-on-accent);
+  --secondary: var(--of-surface);
+  --secondary-foreground: var(--of-text);
+  --muted: var(--of-surface);
+  --muted-foreground: var(--of-text-muted);
+  --accent: var(--of-surface);
+  --accent-foreground: var(--of-text);
+  --destructive: var(--of-danger);
+  --border: var(--of-border);
+  --input: var(--of-border-input);
+  --ring: var(--of-focus);
+  --radius: var(--of-radius-md);
+}
+
+@theme inline {
+  --font-sans: var(--of-font-sans);
+  --font-mono: var(--of-font-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Open Company Facts roles beyond shadcn */
+  --color-subtle: var(--of-text-subtle);
+  --color-border-strong: var(--of-border-strong);
+  --color-surface-inverse: var(--of-surface-inverse);
+  --color-paper: var(--of-document-paper);
+  --color-inverse-foreground: var(--of-text-inverse);
+  --color-inverse-muted: var(--of-text-inverse-muted);
+  --color-brand: var(--of-accent);
+  --color-brand-hover: var(--of-accent-hover);
+  --color-brand-soft: var(--of-accent-soft);
+  --color-link: var(--of-link);
+  --color-success: var(--of-success);
+  --color-success-soft: var(--of-success-soft);
+  --color-warning: var(--of-warning);
+  --color-warning-soft: var(--of-warning-soft);
+  --color-danger: var(--of-danger);
+  --color-danger-soft: var(--of-danger-soft);
+  --color-info: var(--of-info);
+  --color-info-soft: var(--of-info-soft);
+  --color-cite-mark: var(--of-cite-mark);
+  --color-chart-1: var(--of-chart-1);
+  --color-chart-2: var(--of-chart-2);
+  --color-chart-neg: var(--of-chart-neg);
+  /* code blocks stay dark in both themes (surface-inverse turns white in dark mode) */
+  --color-code: var(--of-code-bg);
+  --color-code-foreground: var(--of-code-text);
+  --color-code-muted: var(--of-code-text-muted);
+
+  --radius-sm: var(--of-radius-sm);
+  --radius-md: var(--of-radius-md);
+  --radius-lg: var(--of-radius-lg);
+  /* no radius above the token scale: rounded-xl is the card radius (12px), not a softer 16px */
+  --radius-xl: var(--of-radius-lg);
+  --shadow-card: var(--of-shadow-card);
+  --shadow-pop: var(--of-shadow-pop);
+  --container-page: var(--of-layout-container);
+  --width-sidebar: var(--of-layout-sidebar);
+  --ease-brand: var(--of-ease);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  /* where sticky side panels stop: below the header, and below the company tab bar where a page has one */
+  :root {
+    --of-sticky-top: calc(var(--of-layout-header) + 1rem);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* anchors and tabbed-to elements land below the sticky header (60px) and the company tab bar (44px) */
+    scroll-padding-top: calc(var(--of-layout-header) + 1rem);
+  }
+  html:has([data-sticky-subnav]) {
+    --of-sticky-top: calc(var(--of-layout-header) + 3.75rem);
+    scroll-padding-top: calc(var(--of-layout-header) + 3.75rem);
+  }
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior-y: none;
+    }
+  }
+  /* no 300ms double-tap delay, no grey flash on tap: press feedback comes from :active styles */
+  a,
+  button,
+  [role='button'],
+  input,
+  select,
+  textarea,
+  label,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* a long press on a control does not select its label; body text stays selectable */
+  button,
+  [role='button'],
+  [role='tab'] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* native controls in the house style, app-wide (filters, workbench, settings) */
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--of-accent);
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  input[type='range'] {
+    accent-color: var(--of-accent);
+  }
+  input:where([type='checkbox'], [type='radio'], [type='range']):disabled {
+    cursor: not-allowed;
+  }
+  select {
+    color: var(--of-text);
+  }
+  /* Windows dark mode paints the open list with system colours unless told otherwise */
+  option,
+  optgroup {
+    background-color: var(--of-surface-raised);
+    color: var(--of-text);
+  }
+  input[type='date'],
+  input[type='month'],
+  input[type='datetime-local'] {
+    min-width: 9.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  ::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+  ::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* links inside running text are underlined, not only coloured (WCAG 1.4.1, axe link-in-text-block) */
+  :where(p, li, dd) a:where(.text-link) {
+    text-decoration-line: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+  }
+  .num,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* headlines: the registry voice, condensed via the variable width axis */
+@utility font-display {
+  font-family: var(--of-font-sans);
+  font-stretch: 85%;
+  letter-spacing: -0.015em;
+}
+
+/* hero texture: a faint ruled-paper grid, only behind the hero */
+@utility bg-ruled {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--of-border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--of-border) 55%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+/* native single selects: our chevron instead of the browser arrow. Unlayered on purpose so it wins over
+   the px-* utilities every select carries (the chevron needs the end padding). */
+select:not([multiple], [size]) {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237a8794' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem;
+  padding-inline-end: 2rem;
+  cursor: pointer;
+}
+select:disabled {
+  cursor: not-allowed;
+}
+/* touch screens: form text at 16px, below that iOS zooms the page on focus. Unlayered so it wins over text-sm. */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+@utility caps {
+  @apply text-xs uppercase text-muted-foreground;
+  letter-spacing: 0.06em;
+}
+
+/* reduced motion: no movement, but fades, colour changes and spinners stay (a frozen spinner reads as stuck) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity,
+      box-shadow !important;
+    /* tw-animate-css enter/exit: keep the opacity, drop slide/zoom/spin */
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-enter-scale: 1 !important;
+    --tw-enter-rotate: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-exit-rotate: 0 !important;
+  }
+}
+
+/* Charts drawn at their measured width (useChartWidth): until the first measurement the drawing has a guessed width,
+   which must not widen a grid or flex cell (that would make the measurement confirm the guess). */
+[data-chart-width] { min-width: 0; }
+[data-chart-width] svg { max-width: 100%; }
+
+/* trend radar: one beam sweep when a view appears, dots popping in ring by ring, a soft pulse on the active dot.
+   Reduced motion keeps the fades only (the rule above drops transforms). */
+@keyframes radar-sweep { from { transform: rotate(-90deg); opacity: 1 } to { transform: rotate(270deg); opacity: 0 } }
+@keyframes radar-pop { from { opacity: 0; transform: scale(0.4) } to { opacity: 1; transform: scale(1) } }
+@keyframes radar-pulse { 0% { opacity: 0.5; transform: scale(0.8) } 100% { opacity: 0; transform: scale(1.6) } }
+.radar-sweep { transform-origin: 0 0; animation: radar-sweep 1.1s cubic-bezier(0.3, 0.6, 0.3, 1) both }
+.radar-pop { transform-box: fill-box; transform-origin: center; animation: radar-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both }
+.radar-pulse { transform-box: fill-box; transform-origin: center; animation: radar-pulse 1.4s ease-out infinite }
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep { animation: none; opacity: 0 }
+  .radar-pop { animation-name: fade-in-radar }
+  .radar-pulse { animation: none; opacity: 0.25 }
+}
+@keyframes fade-in-radar { from { opacity: 0 } to { opacity: 1 } }

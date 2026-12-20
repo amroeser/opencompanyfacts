@@ -1,0 +1,550 @@
+{
+ "notices": [
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831829-2026",
+   "contract-conclusion-date": [
+    "2026-11-30+01:00"
+   ],
+   "winner-country": [
+    "DEU"
+   ],
+   "total-value-cur": [
+    "EUR"
+   ],
+   "buyer-country": [
+    "DEU"
+   ],
+   "winner-identifier": [
+    "DE 2573 10697"
+   ],
+   "classification-cpv": [
+    "71000000",
+    "71320000",
+    "71326000",
+    "71000000",
+    "71320000",
+    "71326000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "deu": [
+     "Gemeinde Steinmauern"
+    ]
+   },
+   "winner-name": {
+    "deu": [
+     "LIEPELT Ingenieurbüro für technische Gebäudeausrüstung"
+    ]
+   },
+   "result-value-cur-notice": "EUR",
+   "notice-title": {
+    "fra": "Allemagne – Services d'architecture, services de construction, services d'ingénierie et services d'inspection – Planungsleistungen Heizung - Lüftung - Sanitär (HLS)",
+    "deu": "Deutschland – Dienstleistungen von Architektur-, Konstruktions- und Ingenieurbüros und Prüfstellen – Planungsleistungen Heizung - Lüftung - Sanitär (HLS)",
+    "eng": "Germany – Architectural, construction, engineering and inspection services – Planungsleistungen Heizung - Lüftung - Sanitär (HLS)"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831831-2026",
+   "contract-conclusion-date": [
+    "2026-11-26+01:00"
+   ],
+   "winner-country": [
+    "DEU"
+   ],
+   "total-value-cur": [
+    "EUR"
+   ],
+   "buyer-country": [
+    "DEU"
+   ],
+   "winner-identifier": [
+    "DE134182629"
+   ],
+   "classification-cpv": [
+    "90513800",
+    "90481000",
+    "90513800",
+    "90481000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "deu": [
+     "Hamburger Stadtentwässerung AöR"
+    ]
+   },
+   "winner-name": {
+    "deu": [
+     "WULFENIA-Engineering Gesellschaft für Industrieanlagenbau mbH"
+    ]
+   },
+   "result-value-cur-notice": "EUR",
+   "notice-title": {
+    "fra": "Allemagne – Services de traitement des boues – DL-Vertrag_Personalgestellung Inbetriebsetzung thermische Klärschlammverwertungsanlage",
+    "deu": "Deutschland – Schlammbehandlung – DL-Vertrag_Personalgestellung Inbetriebsetzung thermische Klärschlammverwertungsanlage",
+    "eng": "Germany – Sludge treatment services – DL-Vertrag_Personalgestellung Inbetriebsetzung thermische Klärschlammverwertungsanlage"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831832-2026",
+   "contract-conclusion-date": [
+    "2026-11-19+02:00",
+    "2026-11-19+02:00"
+   ],
+   "result-value-notice": "243010.00",
+   "winner-country": [
+    "LVA"
+   ],
+   "total-value-cur": [
+    "EUR"
+   ],
+   "buyer-country": [
+    "LVA"
+   ],
+   "total-value": 243010,
+   "winner-identifier": [
+    "40003016840"
+   ],
+   "classification-cpv": [
+    "60100000",
+    "60100000",
+    "60100000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "lav": [
+     "Limbažu novada pašvaldība"
+    ]
+   },
+   "winner-decision-date": [
+    "2026-10-29+02:00",
+    "2026-10-29+02:00"
+   ],
+   "winner-name": {
+    "lav": [
+     "Akciju sabiedrība \"CATA\"",
+     "Akciju sabiedrība \"CATA\""
+    ]
+   },
+   "result-value-cur-notice": "EUR",
+   "notice-title": {
+    "fra": "Lettonie – Services de transport routier – Transporta pakalpojumu sniegšana skolēnu pārvadāšanai Limbažu novada pagastos",
+    "deu": "Lettland – Straßentransport/-beförderung – Transporta pakalpojumu sniegšana skolēnu pārvadāšanai Limbažu novada pagastos",
+    "eng": "Latvia – Road transport services – Transporta pakalpojumu sniegšana skolēnu pārvadāšanai Limbažu novada pagastos"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831835-2026",
+   "contract-conclusion-date": [
+    "2026-11-23+01:00"
+   ],
+   "winner-country": [
+    "DEU"
+   ],
+   "total-value-cur": [
+    "EUR"
+   ],
+   "buyer-country": [
+    "DEU"
+   ],
+   "winner-identifier": [
+    "USt-Id-Nr.: DE147035765"
+   ],
+   "classification-cpv": [
+    "90510000",
+    "90510000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "deu": [
+     "Landratsamt Konstanz, Eigenbetrieb \"Abfallwirtschaftsbetrieb Landkreis Konstanz\""
+    ]
+   },
+   "winner-name": {
+    "deu": [
+     "Striebel Textil GmbH"
+    ]
+   },
+   "result-value-cur-notice": "EUR",
+   "notice-title": {
+    "fra": "Allemagne – Élimination et traitement des ordures – Transport und Verwertung von Alttextilien",
+    "deu": "Deutschland – Beseitigung und Behandlung von Siedlungsabfällen – Transport und Verwertung von Alttextilien",
+    "eng": "Germany – Refuse disposal and treatment – Transport und Verwertung von Alttextilien"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831838-2026",
+   "contract-conclusion-date": [
+    "2026-11-27+01:00"
+   ],
+   "result-value-notice": "345245.53",
+   "winner-country": [
+    "ESP"
+   ],
+   "total-value-cur": [
+    "EUR"
+   ],
+   "buyer-country": [
+    "ESP"
+   ],
+   "total-value": 345245.53,
+   "winner-identifier": [
+    "340461",
+    "U16451767"
+   ],
+   "classification-cpv": [
+    "71631470",
+    "50225000",
+    "71631470",
+    "50225000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "spa": [
+     "Serveis Ferroviaris de Mallorca (SFM)"
+    ]
+   },
+   "winner-decision-date": [
+    "2026-11-26+01:00"
+   ],
+   "winner-name": {
+    "spa": [
+     "UTE MANTENIMIENTO SFM 2024"
+    ]
+   },
+   "result-value-cur-notice": "EUR",
+   "notice-title": {
+    "fra": "Espagne – Service de contrôle des voies ferrées – 2ª PRÓRROGA CO 18/23 - Servicio de Mantenimiento y Conservación de la Infraestructura y Superestructura de Vía de la red de Serveis Ferroviaris de Mallorca (SFM)",
+    "deu": "Spanien – Inspektion von Gleisen – 2ª PRÓRROGA CO 18/23 - Servicio de Mantenimiento y Conservación de la Infraestructura y Superestructura de Vía de la red de Serveis Ferroviaris de Mallorca (SFM)",
+    "eng": "Spain – Railway-track inspection services – 2ª PRÓRROGA CO 18/23 - Servicio de Mantenimiento y Conservación de la Infraestructura y Superestructura de Vía de la red de Serveis Ferroviaris de Mallorca (SFM)"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831844-2026",
+   "contract-conclusion-date": [
+    "2026-11-27+01:00"
+   ],
+   "winner-country": [
+    "DEU"
+   ],
+   "total-value-cur": [
+    "EUR"
+   ],
+   "buyer-country": [
+    "DEU"
+   ],
+   "total-value": 0,
+   "winner-identifier": [
+    "HRB 12042 PI",
+    "Umsatzsteuer Ident Nr: DE118579535"
+   ],
+   "classification-cpv": [
+    "33600000",
+    "33600000",
+    "33600000",
+    "33600000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "deu": [
+     "PBMG eG"
+    ]
+   },
+   "winner-name": {
+    "deu": [
+     "medac Gesellschaft für klinische Spezialpräparate mbH",
+     "medac Gesellschaft für klinische Spezialpräparate mbH",
+     "medac Gesellschaft für klinische Spezialpräparate mbH",
+     "medac Gesellschaft für klinische Spezialpräparate mbH",
+     "medac Gesellschaft für klinische Spezialpräparate mbH",
+     "medac Gesellschaft für klinische Spezialpräparate mbH",
+     "medac Gesellschaft für klinische Spezialpräparate mbH",
+     "medac Gesellschaft für klinische Spezialpräparate mbH",
+     "medac Gesellschaft für klinische Spezialpräparate mbH"
+    ]
+   },
+   "notice-title": {
+    "fra": "Allemagne – Produits pharmaceutiques – Vergaben von Arzneimitteln und apothekenüblichen Produkten zum 01.01.2027 und 01.07.2027",
+    "deu": "Deutschland – Arzneimittel – Vergaben von Arzneimitteln und apothekenüblichen Produkten zum 01.01.2027 und 01.07.2027",
+    "eng": "Germany – Pharmaceutical products – Vergaben von Arzneimitteln und apothekenüblichen Produkten zum 01.01.2027 und 01.07.2027"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831845-2026",
+   "contract-conclusion-date": [
+    "2026-11-13Z"
+   ],
+   "result-value-notice": "10194310",
+   "winner-country": [
+    "POL"
+   ],
+   "total-value-cur": [
+    "PLN"
+   ],
+   "buyer-country": [
+    "POL"
+   ],
+   "total-value": 10194310,
+   "winner-identifier": [
+    "NIP-7010608712, KRS-0000633913,REGON-365258388"
+   ],
+   "classification-cpv": [
+    "48000000",
+    "48000000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "pol": [
+     "NARODOWY INSTYTUT KARDIOLOGII STEFANA KARDYNAŁA WYSZYŃSKIEGO - PAŃSTWOWY INSTYTUT BADAWCZY"
+    ]
+   },
+   "winner-decision-date": [
+    "2026-09-18Z"
+   ],
+   "winner-name": {
+    "pol": [
+     "FNK IT Sp. z o.o."
+    ]
+   },
+   "result-value-cur-notice": "PLN",
+   "notice-title": {
+    "fra": "Pologne – Logiciels et systèmes d'information – Dostawa, wdrożenie z integracją, wsparcie serwisowe specjalistycznego oprogramowania analitycznego na potrzeby zadań realizowanych przez Centrum Medycyny Cyfrowej wraz ze szkoleniem personelu",
+    "deu": "Polen – Softwarepaket und Informationssysteme – Dostawa, wdrożenie z integracją, wsparcie serwisowe specjalistycznego oprogramowania analitycznego na potrzeby zadań realizowanych przez Centrum Medycyny Cyfrowej wraz ze szkoleniem personelu",
+    "eng": "Poland – Software package and information systems – Dostawa, wdrożenie z integracją, wsparcie serwisowe specjalistycznego oprogramowania analitycznego na potrzeby zadań realizowanych przez Centrum Medycyny Cyfrowej wraz ze szkoleniem personelu"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831848-2026",
+   "contract-conclusion-date": [
+    "2026-10-13+01:00"
+   ],
+   "result-value-notice": "229799.22",
+   "winner-country": [
+    "FRA"
+   ],
+   "total-value-cur": [
+    "EUR"
+   ],
+   "buyer-country": [
+    "FRA"
+   ],
+   "total-value": 229799.22,
+   "winner-identifier": [
+    "80807074200040"
+   ],
+   "classification-cpv": [
+    "90911200",
+    "90911200"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "fra": [
+     "INRAE Centre PACA"
+    ]
+   },
+   "winner-name": {
+    "fra": [
+     "GIMN'S"
+    ]
+   },
+   "result-value-cur-notice": "EUR",
+   "notice-title": {
+    "fra": "France – Services de nettoyage de bâtiments – Exécution des prestations nécessaires au nettoyage, à l’entretien et à l’hygiène des locaux pour le Centre INRAE PACA – Site d’Avignon – Domaine Saint Paul et Saint Maurice à Monfavet (84)",
+    "deu": "Frankreich – Gebäudereinigung – Exécution des prestations nécessaires au nettoyage, à l’entretien et à l’hygiène des locaux pour le Centre INRAE PACA – Site d’Avignon – Domaine Saint Paul et Saint Maurice à Monfavet (84)",
+    "eng": "France – Building-cleaning services – Exécution des prestations nécessaires au nettoyage, à l’entretien et à l’hygiène des locaux pour le Centre INRAE PACA – Site d’Avignon – Domaine Saint Paul et Saint Maurice à Monfavet (84)"
+   }
+  },
+  {
+   "notice-type": "can-desg",
+   "publication-number": "831849-2026",
+   "contract-conclusion-date": [
+    "2026-11-27+01:00"
+   ],
+   "winner-country": [
+    "DEU"
+   ],
+   "buyer-country": [
+    "DEU"
+   ],
+   "winner-identifier": [
+    "DE365447529"
+   ],
+   "classification-cpv": [
+    "45214210",
+    "45214210"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "deu": [
+     "Stadt Sankt Augustin"
+    ]
+   },
+   "winner-decision-date": [
+    "2026-11-27+01:00"
+   ],
+   "winner-name": {
+    "deu": [
+     "G. Bekteshi Trcoeknbau Gmbh"
+    ]
+   },
+   "notice-title": {
+    "fra": "Allemagne – Travaux de construction d'écoles primaires – Trockenbauarbeiten",
+    "deu": "Deutschland – Bau von Grundschulen – Trockenbauarbeiten",
+    "eng": "Germany – Primary school construction work – Trockenbauarbeiten"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831851-2026",
+   "contract-conclusion-date": [
+    "2026-10-28+01:00"
+   ],
+   "result-value-notice": "1",
+   "winner-country": [
+    "TUR",
+    "TUR",
+    "TUR"
+   ],
+   "total-value-cur": [
+    "GBP"
+   ],
+   "buyer-country": [
+    "AUT"
+   ],
+   "total-value": 1,
+   "winner-identifier": [
+    "262464",
+    "75959",
+    "302107"
+   ],
+   "classification-cpv": [
+    "55120000",
+    "55120000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "eng": [
+     "International Centre for Migration Policy Development (ICMPD)"
+    ]
+   },
+   "winner-name": {
+    "eng": [
+     "Aress Turizm Tedarik Araç Kiralama İnş. Dan. Eğt. İth. İhr. Ltd. Şti. (Consortium Leader)",
+     "Rubikon Turizm Organizasyon Hizmetleri Tic. Ltd. $ti.",
+     "Serenas Uluslararası Turizm Kongre Organizasyon A.Ş."
+    ]
+   },
+   "result-value-cur-notice": "GBP",
+   "notice-title": {
+    "fra": "Autriche – Services de réunions et de conférences organisés dans des hôtels – Provision of Integrated Event Management for ICMPD representation in Turkiye",
+    "deu": "Österreich – Sitzungs- und Konferenzdienstleistungen von Hotels – Provision of Integrated Event Management for ICMPD representation in Turkiye",
+    "eng": "Austria – Hotel meeting and conference services – Provision of Integrated Event Management for ICMPD representation in Turkiye"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831853-2026",
+   "contract-conclusion-date": [
+    "2026-11-24+01:00"
+   ],
+   "winner-country": [
+    "BEL"
+   ],
+   "total-value-cur": [
+    "EUR"
+   ],
+   "buyer-country": [
+    "BEL"
+   ],
+   "total-value": 231800,
+   "winner-identifier": [
+    "BE 0402.726.875"
+   ],
+   "classification-cpv": [
+    "71700000",
+    "71700000"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "fra": [
+     "SRL Centr'Habitat"
+    ]
+   },
+   "winner-name": {
+    "fra": [
+     "VINCOTTE VZW"
+    ]
+   },
+   "notice-title": {
+    "fra": "Belgique – Services de surveillance et de contrôle – Marché de services pour la désignation d'un organisme agréé pour les analyses de risques et contrôles selon la norme S21-100-1&2 et S21-112",
+    "deu": "Belgien – Kontroll- und Überwachungsleistungen – Marché de services pour la désignation d'un organisme agréé pour les analyses de risques et contrôles selon la norme S21-100-1&2 et S21-112",
+    "eng": "Belgium – Monitoring and control services – Marché de services pour la désignation d'un organisme agréé pour les analyses de risques et contrôles selon la norme S21-100-1&2 et S21-112"
+   }
+  },
+  {
+   "notice-type": "can-standard",
+   "publication-number": "831856-2026",
+   "contract-conclusion-date": [
+    "2026-10-30+01:00",
+    "2026-10-30+01:00",
+    "2026-10-30+01:00"
+   ],
+   "result-value-notice": "47628",
+   "winner-country": [
+    "POL"
+   ],
+   "total-value-cur": [
+    "PLN"
+   ],
+   "buyer-country": [
+    "POL"
+   ],
+   "total-value": 47628,
+   "winner-identifier": [
+    "1182227507"
+   ],
+   "classification-cpv": [
+    "77211400",
+    "77211400",
+    "77211400",
+    "77211400",
+    "77211400",
+    "77211400"
+   ],
+   "publication-date": "2026-12-01+01:00",
+   "buyer-name": {
+    "pol": [
+     "Regionalna Dyrekcja Ochrony Środowiska w Lublinie"
+    ]
+   },
+   "winner-decision-date": [
+    "2026-10-19+02:00",
+    "2026-10-19+02:00",
+    "2026-10-19+02:00"
+   ],
+   "winner-name": {
+    "pol": [
+     "Gospodarstwo Leśne Polskie Lasy Sp. o.o.",
+     "Gospodarstwo Leśne Polskie Lasy Sp. o.o.",
+     "Gospodarstwo Leśne Polskie Lasy Sp. o.o."
+    ]
+   },
+   "result-value-cur-notice": "PLN",
+   "notice-title": {
+    "fra": "Pologne – Services d'abattage d'arbres – Usunięcie drzew i krzewów oraz koszenie roślinności zielnej w obszarach Natura 2000 – VI części",
+    "deu": "Polen – Fällen von Bäumen – Usunięcie drzew i krzewów oraz koszenie roślinności zielnej w obszarach Natura 2000 – VI części",
+    "eng": "Poland – Tree-cutting services – Usunięcie drzew i krzewów oraz koszenie roślinności zielnej w obszarach Natura 2000 – VI części"
+   }
+  }
+ ],
+ "totalNoticeCount": 1541,
+ "iterationNextToken": null,
+ "timedOut": false
+}

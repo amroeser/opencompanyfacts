@@ -1,0 +1,516 @@
+[
+ {
+  "id": "allianz-2025-p158",
+  "company": "allianz",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/6ead681dc913cd914823759ee6e54b57cedbe1acc6031fc66c0105aa29c41848-v0.2.md",
+   "page": 158,
+   "excerpt_sha256": "a790c98141100213c16cb76a18f83ac124204efa46f5a0688c1dde617c8edcd9"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "was € 17.4 bn in 2025. For 2026, we envisage\nstrong performance in all business segments and an overall operating\nprofit of € 17.4 bn, plus or minus€1.0 bn.\nOur core net income attributable to shareholders was € 11.1 bn in\n2025. Consistent with our disclosure practice in the past and given the\nsensitivity of our non-operating results to capital market developments,\nwe have chosen not to provide a precise outlook for net income.\nHowever, since our outlook presumes no major disruptions in our\ncapital markets, we anticipate a positive development for both net\nincome and core net income in 2026.\nFrom the sale of our stakes in Bajaj General Insurance Company\nand Bajaj Life Insurance Company, we expect to recognize a nonoperating IFRS gain of approximately € 1.1 bn in our results for the first\nquarter 2026. Over the course of 2026 (most likely weighted to the\nsecond half), we plan to use the IFRS gain for investments in strategic\ngrowth and productivity initiatives, and the realization of losses to\naccelerate reinvestment of fixed income instruments into higher yields.\nThese actions will have a positive impact on future profitability and will\ncreate options for the future.\nIn this business segment, assuming no major impact from foreign\ncurrency translation, we expect total business volume to increase by\n6% in 2026, (2025: 4.7%) due to organic growth, which is supported by\nfavorable price and volume effects across our subsidiaries.\nWe believe that the rise in prices we saw in a number of markets\nin 2025 will continue in 2026. That said, we will continue to focus on\nachieving strong insurance service results by adhering to our strict\nunderwriting discipline, as in previous years.\n1_Operating revenues adjusted for foreign currency translation and (de)consolidation effects.\n2_The figure shown includes UniCredit Allianz Vita S.p.A. until the sale as well as the adjustment of the gross\nCSM opening balance effective from 1 January 2025 due to the transfer of the German APR and the\nAustrian Health businesses from the Property-Casualty to the Life/Health business segment.\nOur combined ratio was 92.2% in 2025. In 2026, we envisage a\ncombined ratio in the range of 92% to 93%. The underlying assumption\nis that the aggregate effect of improvements in pricing, claims\nmanagement, and productivity will compensate for inflation in\nattritional claims. Our outlook assumes a roughly ",
+  "expected": [
+   {
+    "metric": "ebit",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 16400000000,
+    "high": 18400000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "\"operating profit of € 17.4 bn, plus or minus €1.0 bn\""
+   },
+   {
+    "metric": "net_income",
+    "fiscal_year": 2026,
+    "kind": "direction",
+    "low": null,
+    "high": null,
+    "direction": "up",
+    "note": "\"we anticipate a positive development for both net income and core net income in 2026\""
+   }
+  ],
+  "out_of_scope": "Bajaj one-off gain (not a vocabulary metric); total business volume and combined ratio (segment / not in the vocabulary)"
+ },
+ {
+  "id": "bilfinger-se-2025-p81",
+  "company": "bilfinger-se",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/9826e12add60714e9f53deb7ea3970aaeaea01fc403b28db244952cf46633cd9-v0.2.md",
+   "page": 81,
+   "excerpt_sha256": "b94e2d5c14f80ff4b6f3c3ea87e2f818d742c4746954a03804a41fd5d61a68af"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "inflows in the mid double-digit million range following the conclusion of legal proceedings, as well as\noutflows for integration costs of acquired companies and for the efficiency program amounting to approximately €30\nmillion.\nResults of operations\nRevenue\nFor 2026, the Bilfinger Group expects revenue of between €5,400 million and €5,900 million\n(2025: €5,427.0 million). All three segments will contribute to organic growth.\nOrder backlog as of December 31, 2025, amounted to €4,316.0 million for the Group. It is\nexpected that most of this amount will translate into revenue in 2026.\nother forward-looking statements. Bilfinger cannot provide any guarantee that the expectations and targets expressed explicitly\nor implicitly in the forward-looking statements will be achieved.\n\n<!-- page 82 -->\n\nTo our shareholders Combined management report Consolidated financial statements Explanations and additional information Contents\nB.4 Outlook\nBilfinger SE Annual Report 2025 82\nEBITA / EBITA margin\nGroup profitability is expected to increase to an EBITA margin of between 5.8 percent and 6.2\npercent (2025: 5.5 percent). The increase is the result of operational improvements in all segments.\nNet assets and financial position\nFree cash flow\nFree cash flow is expected to be between €250 million and €300 million in 2026 (2025: €329.9\nmillion), corresponding to an adjusted cash conversion rate of around 80 percent.\nBalance-sheet structure\nBilfinger continues to strive for a fundamentally stable and balanced asset structure. The business model with relatively low capital commitment remains a key feature. The focus is on a\nsound equity base, careful management of working capital and conservative valuation of noncurrent assets. Measures to limit risk and strengthen operational efficiency are also intended\nto help maintain a robust asset position against external influences. Overall, the Group aims\nto secure an asset structure that supports its long-term strategic orientation and profitable\ngrowth.\nBilfinger has a syndicated credit facility of €300 million available which is due in December\n2029. It is expected that the limit defined in the loan agreement for the financial covenant\n(dynamic gearing ratio = adjusted net debt / adjusted EBITDA) will be maintained at all times.\nGeneral statement from the Executive Board of Bilfinger SE\non the anticipated development of the ",
+  "expected": [
+   {
+    "metric": "revenue",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 5400000000,
+    "high": 5900000000,
+    "unit": "currency",
+    "currency": "EUR"
+   },
+   {
+    "metric": "free_cash_flow",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 250000000,
+    "high": 300000000,
+    "unit": "currency",
+    "currency": "EUR"
+   }
+  ],
+  "out_of_scope": "EBITA margin (EBITA is not EBIT), cash conversion rate"
+ },
+ {
+  "id": "daimler-truck-2025-p194",
+  "company": "daimler-truck",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/318e89c02f4f27200bb07465090885d71f200401c912ebc8eebf0bafd24be4ac-v0.2.md",
+   "page": 194,
+   "excerpt_sha256": "b2a938a7f2c689114d41567a8e61d5218ccd41e522476fe3e85c847cb6e50750"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "units. The market for\nheavy duty trucks in the EU30 region (European Union, United\nKingdom, Switzerland and Norway) is anticipated to be between 290\nand 330 thousand units.\nUnit sales\nBased on our general assumptions about the global economy and the\ncommercial vehicle markets that are important to us, we expect unit\nsales from continuing operations of between 330 and 360 thousand\nunits for the Industrial Business.\nIn the Trucks North America segment, we expect unit sales to be\nabove the previous year's level in a corridor between 150 and 170\nthousand units.\nFor the Mercedes-Benz Trucks segment, we expect unit sales of\n150 to 170 thousand units. Vehicles of the FUSO brand are not\nincluded due to the planned deconsolidation of Mitsubishi Fuso.\nFor the Daimler Buses segment, we forecast a sales corridor of\nbetween 25 and 30 thousand units.\nDaimler Truck | 2025 Annual Report Daimler Truck at a Glance 194\nCombined Management Report > Outlook\nConsolidated Financial Statements\nFurther Information\n\nB.115\nEconomic growth for 2025 and 2026\nin %\n3.0\n2.2\n1.5\n0.4\n2.5\n5.0\n7.5\n3.0\n2.5\n1.0 1.0\n2.0\n4.5\n6.5\nWorld US Eurozone Germany Brazil China India\n 2025 2026 (Outlook)\n\n<!-- page 195 -->\n\nRevenue and EBIT\nBased on the global economic development explained above, market\ndevelopments and the plans of our segments, we expect an adjusted\nEBIT from continuing operations for the Daimler Truck Group of\nbetween €3.2 and €3.7 billion in 2026.\nFor the Industrial Business, we expect revenue from continuing\noperations of between €42 and €46 billion and an adjusted return on\nsales from continuing operations of 6% to 8%.\nFor the Trucks North America segment, we expect an adjusted\nreturn on sales of 6% to 8%.\nIn the Mercedes-Benz Trucks segment, we forecast an adjusted\nreturn on sales of 6% to 8%.\nFor the Daimler Buses segment, we forecast an adjusted return on\nsales of 8% to 10%.\nFor the Financial Services segment, we forecast an adjusted return\non equity of 6% to 8%.\nFree cash flow and Liquidity\nBased on our revenue and earnings expectations for 2026, we plan to\ncontinue to invest heavily in the attractiveness and future viability of\nour products and services. We expect the free cash flow of the\nIndustrial Business based on continuing and discontinued operations\nto be between €2.7 and €3.2 billion in 2026. This development is\nsignificantly influenced by a cash inflow resulting from ",
+  "expected": [
+   {
+    "metric": "adjusted_ebit",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 3200000000,
+    "high": 3700000000,
+    "unit": "currency",
+    "currency": "EUR"
+   }
+  ],
+  "out_of_scope": "market forecasts (EU30 trucks); unit sales, revenue, return on sales and free cash flow stated for the Industrial Business or segments, not for the group"
+ },
+ {
+  "id": "freenet-ag-2025-p55",
+  "company": "freenet-ag",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/e8472b3f49ce5028591a39482aebaae3d3f1edb41b8f5ac60d883f11e832072a-v0.2.md",
+   "page": 55,
+   "excerpt_sha256": "8b7ed6461488ec517009080e2ffb1a092ad194401373f71cc64900e08642eddb"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "in 2026, based primarily\non the adjusted EBITDA forecast and an expected constant cash conversion (>50%). In accordance with the\ndistribution policy, 80% of adjusted free cash flow or at least EUR 2.00 per share will be distributed. Consequently,\nthe expected dividend of at least EUR 2.00 for 2026 clearly exceeds the calculated lower bound of the adjusted\nfree cash flow guidance. With an adjusted free cash flow of at least EUR 293.7 million, the payout ratio of 80%\nwould be more advantageous for shareholders.\nGuidance of financial performance indicators: Group\nIn EUR million/as indicated\n2025 Reference\nfigure 2026 Guidance\nRevenues 2,439.9 Significant growth\nAdjusted EBITDA 515.4 500-530\nAdjusted free cash flow 292.1 270-300\n\n<!-- page 56 -->\n\n2025 Annual report | Summary management report\nBack to contents 53\nClassification of financial ambition for 2028\nPrinciples for statement on financial ambition for 2028\nThe financial ambition for 2028 does not take M&A activities into account. It is assumed that the trend from prepaid\nto postpaid contracts will continue. The mobile communications market is assumed to be rational, and the outlook\nfor the IPTV market is in line with the assumptions of other market participants.\nThe actual developments of freenet AG and the product-related segments may deviate positively or negatively\nfrom the stated ambition due to the factors mentioned in the report on opportunities and risks or in the event that\nexpectations and assumptions do not materialise (see report on opportunities and risks).\nFinancial ambition for 2028\nIn November 2024, the Executive Board of freenet AG presented its long-term financial ambitions for the period\nup to the 2028 financial year. The company continues to regard the existing operational and strategic focus of its\nbusiness activities as appropriate. freenet is concentrating on securing its financially resilient mobile communications business on the basis of a constant market share, high customer satisfaction and stable profitability. In\naddition, freenet is focusing on the rapidly growing IPTV business (waipu.tv), which it sees as particularly promising due to a sustainably growing market and a strong competitive position. According to the Executive Board,\nthis should lead to an increase in revenues and significant growth in adj. EBITDA.\nIn February 2026, the financial ambition for 2028 was adapted ",
+  "expected": [
+   {
+    "metric": "adjusted_ebitda",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 500000000,
+    "high": 530000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "guidance table, EUR million"
+   },
+   {
+    "metric": "adjusted_free_cash_flow",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 270000000,
+    "high": 300000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "guidance table, EUR million"
+   },
+   {
+    "metric": "revenue",
+    "fiscal_year": 2026,
+    "kind": "direction",
+    "low": null,
+    "high": null,
+    "direction": "up",
+    "strength": "significant",
+    "note": "guidance table: \"Significant growth\""
+   },
+   {
+    "metric": "dividend_per_share",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 2,
+    "high": null,
+    "unit": "per_share",
+    "currency": "EUR",
+    "note": "\"expected dividend of at least EUR 2.00 for 2026\""
+   }
+  ],
+  "out_of_scope": "financial ambition 2028 (mid-term, no figures in the excerpt)"
+ },
+ {
+  "id": "gea-group-2025-p253",
+  "company": "gea-group",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/7fd2f6a7814d0f98a2312001df970ed31ab0d5007c46ffcd9212add7526e07b1-v0.2.md",
+   "page": 253,
+   "excerpt_sha256": "8a6c8b9dc7e6ad64023e33e097a2b957b456794f5ad537404cdb8c99b324f93e"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "Beyond the\npresented statements, the forecast does not factor in any significant deterioration or improvement in\nthe described parameters that could have a negative or positive impact on global economic development or\nGEA’s business performance. It should also be emphasized that, at the time the forecast was prepared,\nthe military confrontations in the Middle East were not expected to have any material impact on business\nperformance.\nBased on the described macroeconomic conditions and the current assessment of the GEA-relevant industries, GEA expects organic sales growth of between +5.0 percent and +7.0 percent in 2026. Based on these\nrevenue assumptions, continued expansion of the service business and additional progress in implementing\nefficiency programs, the EBITDA margin before restructuring expenses is expected to be between 16.6 percent\nand 17.2  percent. GEA expects the return on capital employed (ROCE) to be between 34.0  percent and\n38.0 percent.\nOutlook financial year 2026 Forecast for 2026 FY 2025\nRevenue development (organic1) +5.0% to +7.0% EUR 5.495 million\nEBITDA margin before restructuring expenses 16.6% to 17.2% 16.5%\nROCE2 34.0% to 38.0% 36.2%\n1) \t Adjusted for portfolio and currency translation effects.\n2) \tCapital Employed as average of the last four quarters.\nGEA expects the investment level for the group to drop slightly below the value for financial year 2025 of\nEUR 255.3 million. Growth in revenue and investments shall be reflected accordingly in the development of\ncapital employed (2025: EUR  1,884.5 million). The planned organic growth will be primarily financed from\nongoing operating cash inflows. Apart from that, a comfortable net liquidity position is expected to remain\n(2025: EUR 378.9 million), which should ensure adequate financial flexibility and risk hedging.\nThe outlook for business development in the divisions takes into account the reorganization that has been in\nplace since January 1, 2026 (see the section “Fundamental information about the Group”):\nRevenue development (organic*) Forecast for 2026 FY 2025\nPure Flow Processing +2.5% to +5.0% EUR 1,953 million\nNutrition Plant Engineering +7.0% to +9.0% EUR 1,955 million\nPharma & Food Applications +5.5% to +7.5% EUR 1,058 million\nFarm Technologies +3.0% to +5.0% EUR 763 million\nOthers/Consolidation – EUR -234 million\n*) \t Adjusted for portfolio and currency translation ",
+  "expected": [
+   {
+    "metric": "revenue_growth",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 5,
+    "high": 7,
+    "unit": "%",
+    "basis": "organic"
+   },
+   {
+    "metric": "adjusted_ebitda_margin",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 16.6,
+    "high": 17.2,
+    "unit": "%",
+    "note": "EBITDA margin before restructuring expenses"
+   },
+   {
+    "metric": "capex",
+    "fiscal_year": 2026,
+    "kind": "direction",
+    "low": null,
+    "high": null,
+    "direction": "down",
+    "strength": "slight",
+    "note": "\"investment level ... to drop slightly below\" 2025"
+   }
+  ],
+  "out_of_scope": "ROCE; divisional revenue growth (segments)"
+ },
+ {
+  "id": "hannover-re-2025-p31",
+  "company": "hannover-re",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/3cff7a3aacdecb0eb2db18b3ec12f259d9a188db2cc4fedbf78998adbaee63e9-v0.2.md",
+   "page": 31,
+   "excerpt_sha256": "ffab4c2737e25497fe10871594e5aba3e7608c56bbec2d367e0a9529b372b3a9"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "inflation, we expect momentum on the measured indices to be\nslower than in prior years, leading to a lower return from the amortisation of\nour inflation-linked bonds.\nDue to application of the accounting standard IFRS 9, it remains our\nexpectation that the investment result will show increased market-driven\nvolatility and somewhat reduced predictability. This is because the fair value\nchanges of a significantly larger part of the investments are required to be\nrecognised directly in profit or loss.\nOutlook for the 2026 financial year\nIn a landscape still overshadowed by geopolitical uncertainties, demand for\nreliable reinsurance protection remains undiminished on a high level.\nHannover Re therefore anticipates Group net income of at least\nEUR 2.7 billion for the 2026 financial year. This represents an increase of\n12.5% compared to the original earnings expectation for 2025.\nAdjusted for exchange rate effects, traditional business (excluding\nstructured reinsurance) in property and casualty reinsurance is projected to\ndeliver growth in reinsurance revenue (gross) in the mid-single-digit\npercentage range. Hannover Re also anticipates a combined ratio below\n87%.\nHannover Re expects a reinsurance service result of around\nEUR 925 million in life and health reinsurance.\nIn view of the expected positive cash flow that we generate from the\ntechnical account and the investments themselves, and assuming roughly\nstable exchange rates and interest rate levels, our portfolio of investments\nshould remain roughly stable. The return on investment should reach\naround 3.5%.\nIn response to the growth in the book of property and casualty reinsurance\nand the rising loss expectancy from natural catastrophes, Hannover Re has\nraised its net large loss budget for 2026 to EUR 2.3 billion (EUR 2.1 billion).\nAchievement of the earnings guidance for 2026 is based on the premise\nthat large loss expenditure does not significantly exceed this budgeted level\nand assumes that there are no unforeseen distortions on capital markets.\nFinancial ambition over the\nstrategy cycle 2024–2026\nIn the current strategy cycle 2024–2026 Hannover Re has set itself the\nfollowing financial ambitions: we want to achieve a return on equity of more\nthan 14% annually on average and growth of more than 5% in the operating\nresult (EBIT). The contractual service margin (net) is planned to grow by\nmore than 2% per ",
+  "expected": [
+   {
+    "metric": "net_income",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 2700000000,
+    "high": null,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "\"Group net income of at least EUR 2.7 billion for the 2026 financial year\""
+   }
+  ],
+  "out_of_scope": "combined ratio, return on investment, P&C revenue growth (business segment), strategy-cycle ambitions 2024-2026 (mid-term), large-loss budget"
+ },
+ {
+  "id": "infineon-technologies-2026-p193",
+  "company": "infineon-technologies",
+  "report_fy": 2026,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/dce44482b04b0f326992c5896102979ec80943405fadb1d8c43a92183b73b2df-v0.2.md",
+   "page": 193,
+   "excerpt_sha256": "78121b30b61ab1fe048b92feaa41a492d3dddcb59cbfcf1c144d9d1b06c34ceb"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "Result Margin, adjusted Free Cash Flow and RoCE in the 2027 fiscal year are\ndeemed to be immaterial. The expected impact on Free Cash Flow is disclosed in the\nparagraph below “Free Cash Flow from continuing operations and adjusted Free Cash\nFlow”, p. 193.\nRevenue in the 2027 fiscal year\nGiven the geopolitical situation, and based on the above growth forecasts for the global\neconomy and the relevant segments of the semiconductor market for Infineon as well as\nan assumed exchange rate of US$1.15 to the euro, Infineon is forecasting revenue for the\n2027 fiscal year of around €20 billion. In the Power Systems segment, revenue is expected\nto grow significantly faster than Group revenue. Revenue generated from power supplies\nto data centers is forecast to reach close to €4.0 billion in the 2027 fiscal year. Revenue in\nthe Automotive segment is expected to increase by a figure in the mid-teens percentage\nrange, while revenue growth in the Edge Systems segment is forecast to be in the lowteens percentage range.\n192\nInfineon | Annual Report 2026\nReport on outlook, risk and opportunity\nOutlook\n\n<!-- page 194 -->\n\nSegment Result Margin expected to be in the mid-twenties percentage range\nGiven this revenue forecast, the Segment Result Margin for the 2027 fiscal year is\nexpected to be in the mid-twenties percentage range.\nFree Cash Flow from continuing operations and adjusted Free Cash Flow\nFor the 2027 fiscal year, Free Cash Flow from continuing operations of around €1.8 billion\nis forecast. Adjusted Free Cash Flow is expected to be around €2.2 billion.\nOn completion of the sale that has been announced of the NOR Flash and F-RAM business\nto Winbond, Free Cash Flow for the 2027 fiscal year would increase by up to €1 billion due\nto the expected pre-tax cash inflow from the sale.\nRoCE\nReturn on Capital Employed for the 2027 fiscal year is expected to be in the low-teens percentage range.\nInvestments and depreciation/amortization\nInfineon is planning investments (defined as the sum of investments in property, plant\nand equipment, investments in other intangible assets and capitalized development\ncosts) within a range of €3.0 to €3.5 billion in the 2027 fiscal year, depending on expected\ncustomer demand. Investments in other intangible assets included therein, including\ncapitalized development costs, will probably be at around the same level as in the previous year. In the ",
+  "expected": [
+   {
+    "metric": "revenue",
+    "fiscal_year": 2027,
+    "kind": "point",
+    "low": 20000000000,
+    "high": 20000000000,
+    "unit": "currency",
+    "currency": "EUR"
+   },
+   {
+    "metric": "free_cash_flow",
+    "fiscal_year": 2027,
+    "kind": "point",
+    "low": 1800000000,
+    "high": 1800000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "Free Cash Flow from continuing operations"
+   },
+   {
+    "metric": "adjusted_free_cash_flow",
+    "fiscal_year": 2027,
+    "kind": "point",
+    "low": 2200000000,
+    "high": 2200000000,
+    "unit": "currency",
+    "currency": "EUR"
+   },
+   {
+    "metric": "capex",
+    "fiscal_year": 2027,
+    "kind": "range",
+    "low": 3000000000,
+    "high": 3500000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "\"investments ... within a range of €3.0 to €3.5 billion\""
+   }
+  ],
+  "out_of_scope": "segment revenue, data-center revenue, Segment Result Margin and RoCE (no figure, not in the vocabulary)"
+ },
+ {
+  "id": "krones-aktiengesellschaft-2025-p211",
+  "company": "krones-aktiengesellschaft",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/2beb94a014645d4d3358debdc411043b4f7bdd927d80752061d935968b38eb3a-v0.2.md",
+   "page": 211,
+   "excerpt_sha256": "959f889abe05ff154bc0f2dca50143e1f70d62e4fb71ddc43299cda574dec721"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "expects revenue growth of 5%\nto 10% in the Intralogistics segment in 2026. The EBITDA margin is expected to\nbe between7.5%and8.5%.\nKrones forecasts profitable growth for the Group in 2026\nKrones made a good start to the 2026 financial year. However, there are various\nunforeseeable factors that could have an impact on the company’s business\nprocesses and production. These include geopolitical risks in Europe, the Middle East and other parts of the world. Uncertainty also surrounds global tariff\npolicies, which could lead to a decline in world trade. Material shortages and\nproblems in global supply chains remain a further source of uncertainty. The\nrevenue forecast is also impacted by large exchange rate fluctuations.\nBased on the prevailing macroeconomic outlook and\nthe current expected development of the markets relevant to Krones, the company expects consolidated revenue growth, adjusted for currency translation effects, of 3% to 5% in 2026.\nOn the basis of increasing operating revenue, an ongoing disciplined price\nstrategy and continued implementation of the cost optimisation measures,\nKrones aims to improve profitability again this year compared to 2025. At\ngroup level for 2026, the company forecasts an EBITDA margin of 10.7% to 11.1%.\nFor the third performance target, return on capital employed (ROCE), Krones\nexpects 19% to 20% in the current year.\nKrones aims to further\nincrease profitability in\n2026.\nIntralogistics segment\nGuidance for\n2026\n2025 actual Guidance for\n2025**\nRevenue growth 5%–10%* 13.2% 15%–20%\nEBITDA margin 7.5% –8.5% 8.4% 6.5%–7.5%\n* Adjusted for currency translation effects; ** From the report on expected developments in the 2024 management\nreport\nKrones Group\nGuidance for\n2026\n2025 actual Guidance for\n2025**\nRevenue growth 3%–5%* 7.0% 7%–9%\nEBITDA margin 10.7% – 11.1% 10.6% 10.2%–10.8%\nROCE 19%–20% 19.1% 18% – 20%\n* Adjusted for currency translation effects; ** From the report on expected developments in the 2024 management\nreport\nKrones will continue to share the company’s success with shareholders in the\nform of dividend payments. The company’s dividend strategy is to distribute\n25% to 30% of consolidated net income to shareholders, although in recent years\nit has aimed for the upper end of this range.\nReport on expected\ndevelopments\n\n<!-- page 212 -->\n\n2 | 212\n2 | Combined\n Management Report\n1 | To our shareholders 3 | Corporate ",
+  "expected": [
+   {
+    "metric": "revenue_growth",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 3,
+    "high": 5,
+    "unit": "%",
+    "basis": "constant_currency"
+   },
+   {
+    "metric": "ebitda_margin",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 10.7,
+    "high": 11.1,
+    "unit": "%"
+   }
+  ],
+  "out_of_scope": "Intralogistics segment, ROCE, dividend payout ratio, 2025 guidance columns of the tables"
+ },
+ {
+  "id": "nemetschek-se-2025-p171",
+  "company": "nemetschek-se",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/2c05a5f37094d6c4209273040ba5e974957afe0dabf943117c54c4e654889588-v0.2.md",
+   "page": 171,
+   "excerpt_sha256": "9d08ccef9b78de3a675911760b0b7520b79fe5372f348d9d822c9e5addbf2635"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "subscription and SaaS\ntransition and the resulting accounting-related effects will have a\ndampening effect on revenue growth and profitability in the short\nterm, as expected.\nThe Executive Board expects organic, currency-adjusted reve‑\nnue growth of 14% to 15% for the Nemetschek Group in fiscal\nyear 2026. The Nemetschek Group’s EBITDA margin is expected to be between 32% and 33% with continued high investments in the future growth of the business.\nFiscal Year\n2025 Actual Fiscal Year 2026 March 2026 Outlook\nRevenue and currency-adjusted\nrevenue growth\nEUR 1,191.2\nmillion,\n22.6%\nCurrencyadjusted\nrevenue growth\nof 14%–15%\nEBITDA and EBITDA margin\nEUR 371.1\nmillion,\n31.2%\nEBITDA margin\nbetween 32%\nand 33%\nAlthough the Nemetschek Group’s segments generally have a\nsimilar opportunity and risk profile, they operate in different submarkets of the construction and real estate industries as well as\nthe media industry. As a result, market-specific conditions vary\nand have a differing impact on the growth and profitability of the\nsegments. This being the case, the Nemetschek Group presents\na segment-level forecast in the management report, with prior-year comparisons, to illustrate the varying developments and\nsegment-specific growth drivers more transparently.\nThe Executive Board expects the segments to develop as follows:\nIn the Design segment, the ongoing transition to subscription\nand SaaS models and the resulting accounting effects will subdue revenue growth and profitability in the short term. However,\nin the long term, this transition means that higher revenues can\nbe generated over the lifetime of the client relationship. Moreover, these recurring revenues are more predictable and, as a\nresult, business generally gains added resilience – even across\neconomic cycles. For the Design segment, currency-adjusted\nrevenue growth is expected to be in the high single-digit or low\ndouble-digit percentage range and thus moderately below the\nexpected Group growth. The EBITDA margin will improve slightly\ncompared to the previous year but, as already described, is expected to be moderately below the average Group EBITDA margin due to the accounting-related effects of the subscription and\nSaaS transition.\nOUTLOOK 2026\n\n<!-- page 172 -->\n\n170\nIn the Build segment, which recorded very strong growth momentum in the 2025 fiscal year, growth is expected to normalize\nat a continued ",
+  "expected": [
+   {
+    "metric": "revenue_growth",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 14,
+    "high": 15,
+    "unit": "%",
+    "basis": "organic"
+   },
+   {
+    "metric": "ebitda_margin",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 32,
+    "high": 33,
+    "unit": "%"
+   }
+  ],
+  "out_of_scope": "Design and Build segments"
+ },
+ {
+  "id": "volkswagen-group-2025-p211",
+  "company": "volkswagen-group",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/6f3f1b606fe771020dad30685ad0140114e0f23fd6f0921bd47f0975e07d4338-v0.2.md",
+   "page": 211,
+   "excerpt_sha256": "4927bd18f12240a7b42a7a28fe02b7d68f4a7a6024a8fc6f7f599a21cd9d6cbb"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "markets for light commercial vehicles in the individual regions will be mixed; on the whole, the sales\nvolume for 2026 is likely to be on a level with the previous year.\nFor 2026, we expect new registrations for mid-sized and heavy trucks with a gross weight of more than six tonnes\nwill be on a level with the previous year in the markets that are relevant for the Volkswagen Group, with regional\nvariations. A slight year-on-year decrease in demand is anticipated for 2026 in the bus markets relevant for the Volkswagen Group, but this will vary depending on the region.\nWe assume that automotive financial services will continue to play an important role in global vehicle sales in\n2026, in conjunction with the development of vehicle markets.\nIn a challenging market environment, we anticipate that the number of deliveries to customers of the Volkswagen\nGroup in 2026 will be on a level with the previous year.\nChallenges will arise in particular from the economic environment, uncertainties related to international trade\nrestrictions and geopolitical tensions, intensifying competition, volatile commodity, energy and foreign exchange\nmarkets, as well as stricter emissions-related requirements.\n\n<!-- page 212 -->\n\n210\nGroup Management Report Outlook for 2026\nThe sales revenue of the Volkswagen Group is likely to develop within the range of 0% to +3% in 2026. The operating\nreturn on sales for the Group is projected to be between 4.0% and 5.5%. We assume that the investment ratio in the\nAutomotive Division will lie between 11% and 12% in 2026. We expect net cash flow for 2026 to be between €3 billion\nand €6 billion. Net liquidity in the Automotive Division in 2026 is expected to range between €32 billion and\n€34 billion. We remain committed to continuing our robust financing and liquidity policy.\nThe forecast is based on the assumption that the current tariff situation in international trade will persist.\nOVERVIEW OF KPI PROJECTIONS\nin € billion Actual 2025 Forecast for 2026\nDeliveries to customers (in million units) 9.0 at prior-year-level\nVolkswagen Group\nSales revenue 321.9 0 to +3.0%\nOperating return on sales (in %) 2.8 4.0 to 5.5\nOperating result 8.9 in forecast range\nPassenger Cars and Light Commercial Vehicles segment\nSales revenue 244.5 0 to +3.0%\nOperating return on sales (in %) 2.0 4.0 to 5.0\nOperating result 5.0 in forecast range\nCommercial Vehicles ",
+  "expected": [
+   {
+    "metric": "unit_sales",
+    "fiscal_year": 2026,
+    "kind": "direction",
+    "low": null,
+    "high": null,
+    "direction": "stable",
+    "note": "deliveries to customers on a level with the previous year"
+   },
+   {
+    "metric": "revenue_growth",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 0,
+    "high": 3,
+    "unit": "%"
+   },
+   {
+    "metric": "ebit_margin",
+    "fiscal_year": 2026,
+    "kind": "range",
+    "low": 4,
+    "high": 5.5,
+    "unit": "%",
+    "note": "operating return on sales"
+   }
+  ],
+  "out_of_scope": "market forecasts (trucks, buses, LCV), Automotive Division investment ratio and net liquidity, net cash flow (not in the vocabulary), segment rows of the table"
+ },
+ {
+  "id": "adidas-2025-p136",
+  "company": "adidas",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/084a0d2adb6100f095b5c02978ca4d0febe0cdf196d65173d89efd7876626379-v0.2.md",
+   "page": 136,
+   "excerpt_sha256": "e74a9a2fcec3f8d355d8b53eb615aa2c97e3fa92b0d2a91cffbbf44b486bfe1e"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "level of between\n€ 1.7 billion and € 1.8 billion\nto increase to a level of\naround € 2.0 billion € 2,056 million to increase to a level of around € 2.3 billion\nAverage operating\nworking capital\nin % of net sales\n19.7% between 21% and 22% between 21% and 22% 23.0% between 22% and 23%\nCapital expenditure € 540 million around € 600 million around € 600 million € 477 million around € 500 million\n1 As published on March 5, 2025.\n2 As published on October 21, 2025.\nCompany targets versus actual key metrics\n2024 Results 2025 Initial Targets1 2025 Updated Targets2 2025 Results 2026 Outlook\nIn 2025, revenues for the adidas brand increased 13% on a currency-neutral basis. Having completed the\nsale of the remaining Yeezy inventory in 2024, the company’s results for 2025 do not include any Yeezy\nrevenues (2024: around € 650 million). Including Yeezy sales in the prior year, currency-neutral revenues\nincreased 10%. This was better than our initial expectation (increase at a high-single-digit rate) and also\nahead of our latest guidance provided in October (increase by around 9%). Our currency-neutral top-line\ndevelopment reflects double-digit net sales growth for the adidas brand in all markets in 2025: Europe\n(+10%), North America (+10%), and Greater China (+13%) grew revenues at a low-double-digit rate, while\nLatin America (+22%), Emerging Markets (+17%), and Japan/South Korea (+14%) recorded even faster\ngrowth.\nOur operating profit reached € 2,056 million in 2025, ahead of our latest guidance of around € 2.0 billion\nprovided in October and significantly better than our initial expectation (to increase to a level of between\n€ 1.7 billion and € 1.8 billion). Having completed the sale of the remaining Yeezy inventory in 2024, there\nwas no Yeezy contribution to the company’s operating profit in 2025 (2024: around € 200 million).\n►SEE INCOMESTATEMENT\nANNUAL REPORT 2025\n1 2 3 4 5 6\nTO OUR\nSHAREHOLDERS\nGROUP MANAGEMENT REPORT –\nOUR COMPANY\nGROUP MANAGEMENT REPORT –\nFINANCIAL REVIEW\nGROUP MANAGEMENT REPORT –\nSUSTAINABILITY STATEMENT\nCONSOLIDATED\nFINANCIAL STATEMENTS\nADDITIONAL\nINFORMATION\n136\n\n<!-- page 137 -->\n\nAverage operating working capital as a percentage of sales increased 3.3 percentage points to 23.0%,\nabove the guidance of between 21% and 22%, driven by the company’s operating working capital\ninvestments. Capital expenditure decreased 12% to € 477 million, below our ",
+  "expected": [
+   {
+    "metric": "ebit",
+    "fiscal_year": 2026,
+    "kind": "point",
+    "low": 2300000000,
+    "high": 2300000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "\"2026 Outlook\" column: operating profit \"to increase to a level of around € 2.3 billion\""
+   },
+   {
+    "metric": "capex",
+    "fiscal_year": 2026,
+    "kind": "point",
+    "low": 500000000,
+    "high": 500000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "\"2026 Outlook\" column: capital expenditure around € 500 million"
+   }
+  ],
+  "out_of_scope": "2025 targets and results (look-back), operating working capital ratio"
+ },
+ {
+  "id": "munich-re-2025-p60",
+  "company": "munich-re",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/ef71c4a58ef99aed5ecf903fe0e2f6127b38a10c4950d7fc6f3541ceabb11e34-v0.2.md",
+   "page": 60,
+   "excerpt_sha256": "646f4ed5c609ccc95fb98e3bfab16e27c2655e71898f93a80d602211b545ff57"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "world,\nincluding performance guarantees for alternative energies\nand propulsion systems, risks from artificial intelligence\nand algorithms, parametric risks, flood risks and credit\ninsurance.\n\n<!-- page 61 -->\n\nCombined management report 59\nProspects\nMunich Re Group Annual Report 2025\nProspects\nThis section contains forward-looking statements that\nare based on current assumptions and forecasts of the\nmanagement of Munich Re. We do not accept any\nresponsibility or liability in the event that they are\nnot realised in part or in full.\nOutlook for Munich Re 2026\n2026\nInsurance revenue from insurance contracts issued €bn 64\nTotal technical result – Life and health reinsurance €bn 1�9\nCombined ratio – Property-casualty reinsurance % 80\nCombined ratio – Global Specialty Insurance % 90\nCombined ratio – ERGO Property-casualty Germany % 89\nCombined ratio – ERGO International % 89\nReturn on investment % over 3�5\nNet result €bn 6�3\n\nAll forecasts and targets face increased uncertainty owing\nto fragile macroeconomic and geopolitical developments\nand volatile capital markets. As always, the projections are\nsubject to major losses remaining within normal bounds,\nand to the income statement not being impacted by severe\nfluctuations in the currency or capital markets, significant\nchanges in the tax environment, or other one-off effects.\nMunich Re\nWe estimate that the Group’s insurance revenue in 2026\nwill total around €64bn, up on 2025.\nWe expect our annual return on investment to increase year\non year to over 3.5%.\nOur target net result for 2026 is around €6.3bn, higher\nthan the 2025 net result.\nSubject to approval by the Annual General Meeting, the\ndividend will amount to €24.00 per share, equivalent to\na total payout of €3.1bn.\nReinsurance\nIn the reinsurance field of business, we expect insurance\nrevenue of around €40bn for 2026, up slightly on 2025’s\nfigure. Currency translation effects could potentially have\na considerable impact on this estimate. The contribution\nmade by the reinsurance field of business to the net result\nis expected to total around €5.4bn.\nWe project a total technical result of around €1.9bn for life\nand health reinsurance. The total technical result\ncomprises the insurance service result and the result from\ninsurance-related financial instruments.\nWe anticipate the combined ratio in property-casualty\nreinsurance to be about 80%. In the GSI segment, ",
+  "expected": [
+   {
+    "metric": "revenue",
+    "fiscal_year": 2026,
+    "kind": "point",
+    "low": 64000000000,
+    "high": 64000000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "insurance revenue around €64bn"
+   },
+   {
+    "metric": "net_income",
+    "fiscal_year": 2026,
+    "kind": "point",
+    "low": 6300000000,
+    "high": 6300000000,
+    "unit": "currency",
+    "currency": "EUR",
+    "note": "target net result around €6.3bn"
+   }
+  ],
+  "out_of_scope": "return on investment, combined ratios, technical result, reinsurance field of business (segment), dividend for 2025 (the reporting year)"
+ },
+ {
+  "id": "mtu-aero-engines-2025-p79",
+  "company": "mtu-aero-engines",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/52edb9448b6bfa5afc67c915f5504ae68e5c80cc5cffa42fe202cb10c6a1ea83-v0.2.md",
+   "page": 79,
+   "excerpt_sha256": "2ea0229a4cbb1bfcb15cc164e8d070157553fe12db5c734b1f8be8ad5565953e"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "revenue and earnings before tax compared with the previous year.\nMTU AG\nMTU Aero Engines AG Annual Report 2025 79\n01\nTo our\nShareholders\n02\nCombined\nmanagement report\n05\nAdditional\ninformation\n03\nConsolidated financial\nstatements\n04\nResponsibility statement and\nIndependent Auditor’s Report\n\n<!-- page 80 -->\n\nMTU Aero Engines AG Annual Report 2025 80\nForecast 2026 Macroeconomic conditions\nIn its updated outlook from January 2026, the International Monetary Fund (IMF) is\nforecasting a further drop in inflation in 2026. Global consumer price inflation is expected to fall to 3.8% in 2026, with a forecast of 2.2% for industrialized countries. Monetary\npolicy may take a different trajectory, with central banks adjusting their interest rates\ndifferently depending on domestic inflation pressure and economic conditions. The IMF\nis estimating that global GDP growth in 2026 will remain stable at 3.3%, identical to 2025\n(Source: IMF World Economic Outlook Update, January 2026).\nGDP growth in the USA is predicted to rise to 2.4%, slightly above the 2025 level, due to\ntax reductions and the easing of interest rates.\nWeak growth of 1.3% is expected for the Eurozone, with increased uncertainty on several\nlevels and higher tariffs being the key factors in slowing growth. For Germany, the IMF is\nforecasting improved growth for 2026, but still at a low rate of 1.1%; this growth will be\nbolstered by the recovery of private consumption resulting from higher actual earnings\nand fiscal easing. China’s economy may remain weak over the year ahead with an ongoing slump in the real estate sector, restrictions on industrial subsidies and the risk of\na debt/deflation spiral hampering growth and overall productivity. Chinese GDP growth\nmight fall to 4.5% in 2026 (Source: IMF World Economic Outlook Update, January 2026).\nThe outlook for 2026 is cautiously stable despite some residual risks according to the\nIMF. Political uncertainty, possible disruptions to trade and occasional price peaks for\ncommodities could have an adverse effect on growth, while demographic and labor-market-related challenges could obstruct productivity gains in certain economies. Financial vulnerabilities and changes in the measurement of technology-related assets also\nrequire special attention.\nU.S. political developments under President Trump, including tensions in cases like Iran,\nGreenland or Venezuela, ",
+  "expected": [],
+  "out_of_scope": "IMF macro forecasts only"
+ },
+ {
+  "id": "scout24-2025-p53",
+  "company": "scout24",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/ce12817225e0ba31c6bbf9189f38c2d85f188195852c735c890c9a27385798f5-v0.2.md",
+   "page": 53,
+   "excerpt_sha256": "1d4b3b5ba7352733d90936f0c418d0b4026f7280c9290c19eaccbc71772adb2f"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "property listings across national\nmarket borders. Some Scout24 customers are already active in the professional B2B membership business in Spain.\nAs in previous years, Scout24 will continue to monitor the markets and make targeted acquisitions in order to\nsustainably strengthen its growth in the future. Overall, Scout24 considers the opportunity situation to be solid, as\nin the previous year.\n≡\nTo our\nshareholders\nCombined\nmanagement report\nConsolidated\nfinancial\nstatements\nNotes to the\nconsolidated\nfinancial statements\nOther\nstatements\nScout24 | Annual report and annual financial report 2025 53\n34 Instituto Nacional de Estadística, https://www.ine.es/jaxiT3/Datos.htm?t=6150, 13 January 2026.\n\n<!-- page 54 -->\n\nOutlook\nIn the 2025 financial year, the Scout24 Group continued its dynamic growth trajectory of recent years. Revenue\nincreased by 14.7% year on year, while ordinary operating EBITDA improved at a faster rate of 16.5% year on year\nwith an ordinary operating EBITDA margin of 62.5% (+1.0 percentage point). The Company has thus met the\nguidance forecast specified in October 2025 – revenue growth in the mid to upper range of 14-15% and increase in\nthe ordinary operating EBITDA margin at the upper end of up to 70 basis points – and exceeded it in terms of\nordinary operating EBITDA. The consistent implementation of the interconnectivity strategy, the strong revenue\ngrowth, the diversified product portfolio as well as the efficiency improvements realised and the successful\nintegration of acquired entities formed the basis for this strong development. In addition, the relevance of the\nImmoScout24 platform and the marketing capabilities that the product range offers have gained in importance in\nthe current market environment. For further information, see the }Overall assessment section. This provides the\nCompany with a strong starting point for the new 2026 financial year.\nIn 2026, global economic development will still be shaped by various macroeconomic and geopolitical risks. In\nparticular, ongoing international trade conflicts, geopolitical tensions and uncertainties regarding the future\neconomic policy of important trading partners are weighing on the prospects for the heavily export-orientated\nGerman economy. Germany’s domestic economy likewise poses a risk. The German Council of Economic Experts\nexpects Germany’s GDP to grow by 0.9% in 2026. Although ",
+  "expected": [],
+  "out_of_scope": "look-back on the 2025 guidance; GDP forecast"
+ },
+ {
+  "id": "tonies-se-2025-p48",
+  "company": "tonies-se",
+  "report_fy": 2025,
+  "source_kind": "annual_report",
+  "source": {
+   "text_storage_key": "markdown/pdf/33bb1dabdcadafb0dffd95f57c4d77e4fdd2e95bf1f6ef5a7eac35db1ec0f18d-v0.2.md",
+   "page": 48,
+   "excerpt_sha256": "34b25d6cd9e2291c6fc47cf4be9d09aee975f2821a14c1b7977911b25e8bc98e"
+  },
+  "licence": "excerpt of a mandatory publication (management report, outlook section)",
+  "labelled": "read by hand in the excerpt on 2026-12-13 (OCF gold-set review), not taken from extractor output",
+  "text": "increased from EUR 10.3 million to EUR 18.2 million due to the fair value\nrevaluation of warrants, primarily driven by the positive development of the tonies SE share price.\n\n<!-- page 49 -->\n\ntonies SE | Annual Report 2025 49\n2.3.5. Comparison between actual business performance and outlook\nIn the 2024 Annual Report, tonies had initially decided not to provide specific numerical guidance for 2025\ndue to the highly dynamic global tariff situation and macroeconomic uncertainties at the time of publication.\nSubsequently, in its half-year report 2025, tonies updated its outlook and provided specific guidance. Group\nrevenue was expected to grow by more than 25% year-over-year to above EUR 600 million (in constant\ncurrency). North America revenue was expected to grow by more than 30% year-over-year to above EUR 273\nmillion (in constant currency). Adjusted EBITDA margin was expected to come in between 6.5–8.5%.\nGroup revenue reached EUR 630.3 million and was therefore in-line with guidance, while North American\nrevenue also met the guidance at EUR 275.7 million. Overall, revenue increase was driven by double-digit\ngrowth across all regions. For the first time, North America became the largest market for tonies, mainly driven\nby a continued successful wholesale expansion in the US market.\nAdjusted EBITDA margin was slightly above the expected range of 6.5–8.5% and came in at 8.6%. The margin\nincrease resulted from an improved contribution margin.\nOverall, tonies achieved a strong business performance in 2025, successfully meeting or slightly exceeding its\nupdated guidance once again.\nOutlook versus performance 2025\nGuidance 2025 Actual 2025\nGroup revenue (EUR million) > 25% YoY growth (> EUR 600 million) 630.3\nNorth America revenue (EUR million) > 30% YoY growth (> EUR 273 million) 275.7\nGroup adjusted EBITDA (% of revenue) 6.5–8.5% 8.6%\n2.3.6. Overall assessment of the economic situation\nOverall, the management considers the Group’s economic situation to be sound based on the business performance described and the financial position. Following the initial refinancing of the syndicated loan on\n28 March 2025, which extended the facility to EUR 60 million, the Group further utilized its expansion options\nin August 2025 to increase the total facility to EUR 75 million. This strategic move, supported by an expanded\ngroup of five financial institutions, ensures ",
+  "expected": [],
+  "out_of_scope": "comparison of 2025 guidance with 2025 actuals (look-back)"
+ }
+]

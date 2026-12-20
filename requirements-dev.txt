@@ -1,0 +1,10 @@
+# development and CI only
+-r requirements.txt
+pytest==9.1.1
+ruff==0.8.4
+locust==2.32.4
+jinja2==3.1.6  # via locust/flask; pinned above the advisory PYSEC-2026-1471
+# optional tracing (enabled when OTEL_EXPORTER_OTLP_ENDPOINT is set):
+# opentelemetry-sdk, opentelemetry-instrumentation-fastapi, opentelemetry-exporter-otlp-proto-http
+# teaching notebooks (notebooks/) and their test
+matplotlib==3.10.7

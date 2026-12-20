@@ -1,0 +1,226 @@
+# Data-source credentials and contacts, shown on Settings › Data sources & API keys (/settings/data-sources).
+# One entry per key, sorted by name. Fields: name, label, env_var, help_url, signup_note, used_by (features),
+# required (bool), licence_note; optional: secret (default true; false = a contact or setting, shown in clear text),
+# choices (allowed values for a setting).
+# Code reads a value with app.core.source_keys.get_key(name): stored value first, then the environment / .env.
+- name: COINGECKO_API_KEY
+  label: CoinGecko demo API key (crypto prices, fallback)
+  env_var: COINGECKO_API_KEY
+  help_url: https://www.coingecko.com/en/api/pricing
+  signup_note: Free demo plan. Create a CoinGecko account and a demo API key. Used only after CoinPaprika, and only once the operator has recorded a decision on CoinGecko's robots.txt (it disallows /api/v3) in app/robots_exceptions.json.
+  used_by: [crypto prices]
+  required: false
+  licence_note: 'CoinGecko terms: attribution "Data provided by CoinGecko"; prices are shown here only and never exported.'
+- name: COMPANIES_HOUSE_API_KEY
+  label: Companies House API key (United Kingdom)
+  env_var: COMPANIES_HOUSE_API_KEY
+  help_url: https://developer.company-information.service.gov.uk/get-started
+  signup_note: Free. Create a Companies House developer account, register an application and create a REST API key.
+  used_by: [markets (United Kingdom), accounts filed at Companies House]
+  required: false
+  licence_note: Companies House data is Crown copyright under the Open Government Licence v3.0; 600 requests per 5 minutes per key.
+- name: EDINET_API_KEY
+  label: EDINET API key (Japan)
+  env_var: EDINET_API_KEY
+  help_url: https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html
+  signup_note: Free. Register on the EDINET API page of the FSA (multi-factor sign-in) to receive a Subscription-Key; see the EDINET API specification (Version 2).
+  used_by: [markets (Japan), annual securities reports]
+  required: false
+  licence_note: 'EDINET content is reusable under the Public Data License 1.0 (compatible with CC BY 4.0) with the credit "Source: EDINET"; automated access through the API only.'
+- name: ESTIMATES_ALLOW_AI
+  label: Allow licensed estimates in AI prompts
+  env_var: ESTIMATES_ALLOW_AI
+  help_url: ""
+  signup_note: Off by default. Set to 1 only if your licence allows sending consensus data to the AI provider you configured.
+  used_by: [analyst estimates, AI reports]
+  required: false
+  licence_note: Many data licences forbid passing licensed data to third-party services. Leave off unless yours allows it.
+  secret: false
+  choices: ["", "1"]
+- name: ESTIMATES_CACHE_HOURS
+  label: Estimates cache (hours)
+  env_var: ESTIMATES_CACHE_HOURS
+  help_url: ""
+  signup_note: How long fetched estimates are reused before the provider is asked again. Default 24.
+  used_by: [analyst estimates]
+  required: false
+  licence_note: A longer cache saves provider quota.
+  secret: false
+- name: ESTIMATES_PROVIDER
+  label: Analyst estimates provider (licensed, opt-in)
+  env_var: ESTIMATES_PROVIDER
+  help_url: ""
+  signup_note: Choose the provider your institution licenses, then enter its credentials below. Empty = no analyst estimates.
+  used_by: [analyst estimates]
+  required: false
+  licence_note: 'Licensed to this instance: values are shown here only, cached for a day, never exported. Check that your licence allows classroom use.'
+  secret: false
+  choices: ["", lseg, factset, fmp, finnhub]
+- name: FACTSET_API_KEY
+  label: FactSet API key
+  env_var: FACTSET_API_KEY
+  help_url: https://developer.factset.com/api-catalog/factset-estimates-api
+  signup_note: Create an API key in the FactSet Developer Portal (needs a FactSet subscription with Estimates).
+  used_by: [analyst estimates]
+  required: false
+  licence_note: 'Licensed to this instance: values are shown here only, cached for a day, never exported. Check that your licence allows classroom use.'
+- name: FACTSET_USERNAME_SERIAL
+  label: FactSet username-serial
+  env_var: FACTSET_USERNAME_SERIAL
+  help_url: https://developer.factset.com/learn/authentication-api-key
+  signup_note: Your FactSet USERNAME-SERIAL, used with the API key for HTTP basic authentication.
+  used_by: [analyst estimates]
+  required: false
+  licence_note: 'Licensed to this instance: values are shown here only, cached for a day, never exported. Check that your licence allows classroom use.'
+- name: FINNHUB_API_KEY
+  label: Finnhub API key
+  env_var: FINNHUB_API_KEY
+  help_url: https://finnhub.io/dashboard
+  signup_note: Free key on finnhub.io covers recommendation trends; price targets and estimates need a paid plan.
+  used_by: [analyst estimates]
+  required: false
+  licence_note: 'Licensed to this instance: values are shown here only, cached for a day, never exported. Check that your licence allows classroom use.'
+- name: FMP_API_KEY
+  label: Financial Modeling Prep API key
+  env_var: FMP_API_KEY
+  help_url: https://site.financialmodelingprep.com/developer/docs
+  signup_note: Key from your Financial Modeling Prep dashboard; analyst estimates need a plan that includes them.
+  used_by: [analyst estimates]
+  required: false
+  licence_note: 'Licensed to this instance: values are shown here only, cached for a day, never exported. Check that your licence allows classroom use.'
+- name: LSEG_APP_KEY
+  label: LSEG app key
+  env_var: LSEG_APP_KEY
+  help_url: https://developers.lseg.com/en/api-catalog/lseg-data-platform/lseg-data-library-for-python
+  signup_note: Generate it in LSEG Workspace (App Key Generator). Needs the optional library (pip install lseg-data).
+  used_by: [analyst estimates]
+  required: false
+  licence_note: 'Licensed to this instance: values are shown here only, cached for a day, never exported. Check that your licence allows classroom use.'
+- name: LSEG_PASSWORD
+  label: LSEG Data Platform password
+  env_var: LSEG_PASSWORD
+  help_url: https://developers.lseg.com/en/api-catalog/lseg-data-platform/lseg-data-library-for-python
+  signup_note: Only for the platform session (no Workspace on this machine).
+  used_by: [analyst estimates]
+  required: false
+  licence_note: 'Licensed to this instance: values are shown here only, cached for a day, never exported. Check that your licence allows classroom use.'
+- name: LSEG_SESSION
+  label: LSEG session type
+  env_var: LSEG_SESSION
+  help_url: https://developers.lseg.com/en/api-catalog/lseg-data-platform/lseg-data-library-for-python
+  signup_note: '"desktop" uses LSEG Workspace running on this machine; "platform" logs in to LSEG Data Platform with user and password.'
+  used_by: [analyst estimates]
+  required: false
+  licence_note: Setting, not a secret.
+  secret: false
+  choices: [desktop, platform]
+- name: LSEG_USERNAME
+  label: LSEG Data Platform user
+  env_var: LSEG_USERNAME
+  help_url: https://developers.lseg.com/en/api-catalog/lseg-data-platform/lseg-data-library-for-python
+  signup_note: Only for the platform session.
+  used_by: [analyst estimates]
+  required: false
+  licence_note: 'Licensed to this instance: values are shown here only, cached for a day, never exported. Check that your licence allows classroom use.'
+- name: OPENDART_API_KEY
+  label: OpenDART API key (Korea)
+  env_var: OPENDART_API_KEY
+  help_url: https://opendart.fss.or.kr/uss/umt/EgovMberInsertView.do
+  signup_note: Free. Apply for a personal 40-character key on OpenDART (Financial Supervisory Service); a daily request quota applies.
+  used_by: [markets (Korea), annual business reports]
+  required: false
+  licence_note: "OpenDART terms: free service with a daily quota per personal key; filings are the companies' own disclosures."
+- name: OPENFIGI_API_KEY
+  label: OpenFIGI API key
+  env_var: OPENFIGI_API_KEY
+  help_url: https://www.openfigi.com/api
+  signup_note: Free account on openfigi.com; the key raises the request limit for ISIN and ticker mapping.
+  used_by: [identifiers]
+  required: false
+  licence_note: OpenFIGI data is free to use; mappings are stored with their source.
+- name: PRICES_PROVIDER
+  label: Price provider (opt-in)
+  env_var: PRICES_PROVIDER
+  help_url: https://ranaroussi.github.io/yfinance/
+  signup_note: Set to "yfinance" to load daily prices from Yahoo Finance. Leave empty to show no provider prices.
+  used_by: [prices, analysis, decision support]
+  required: false
+  licence_note: Yahoo Finance data is for personal and educational use. Prices are shown on this instance only and never exported.
+  secret: false
+  choices: ["", yfinance]
+- name: REDDIT_CLIENT_ID
+  label: Reddit app client ID
+  env_var: REDDIT_CLIENT_ID
+  help_url: https://www.reddit.com/prefs/apps
+  signup_note: Create a "script" app in your Reddit account; used for the optional social sentiment in decision support.
+  used_by: [decision support]
+  required: false
+  licence_note: Reddit API terms apply; posts are analysed on this instance and not stored or exported.
+- name: REDDIT_CLIENT_SECRET
+  label: Reddit app client secret
+  env_var: REDDIT_CLIENT_SECRET
+  help_url: https://www.reddit.com/prefs/apps
+  signup_note: Shown with the client ID of your Reddit script app.
+  used_by: [decision support]
+  required: false
+  licence_note: Reddit API terms apply; posts are analysed on this instance and not stored or exported.
+- name: REDDIT_USER_AGENT
+  label: Reddit user agent
+  env_var: REDDIT_USER_AGENT
+  help_url: https://github.com/reddit-archive/reddit/wiki/API
+  signup_note: 'Reddit asks for a descriptive user agent, e.g. "opencompanyfacts-dss/0.1 by <your Reddit name>".'
+  used_by: [decision support]
+  required: false
+  licence_note: Contact string, not a secret.
+  secret: false
+- name: SAM_GOV_API_KEY
+  label: SAM.gov API key (US procurement, optional)
+  env_var: SAM_GOV_API_KEY
+  help_url: https://open.gsa.gov/api/entity-api/
+  signup_note: Optional and off by default. Sign in to SAM.gov, open Account Details and request a public API key. Used only to ask for the ultimate parent of a US contract recipient whose USAspending profile names several parents (PROCUREMENT_SAM_LIMIT requests a run, default 10).
+  used_by: [public procurement (United States)]
+  licence_note: SAM.gov entity data is US government data; a personal key allows 10 requests a day. Without the key the procurement job uses USAspending and TED only.
+- name: SANCTIONS_LISTS
+  label: Sanctions lists to read
+  env_var: SANCTIONS_LISTS
+  help_url: ""
+  signup_note: 'Comma-separated keys of the lists the daily sanctions screening reads: ofac_sdn, ofac_cons, us_csl, eu_fsf, uk_fcdo, un_sc. Empty = all except the UN list (un_sc stays off until its terms of use are settled; name it to read it).'
+  used_by: [sanctions screening, red flags, webhooks (sanctions.match)]
+  required: false
+  licence_note: 'Official lists, no key needed: OFAC and the US Consolidated Screening List (US government works), EU Financial Sanctions File (Commission reuse policy), UK Sanctions List (Open Government Licence v3.0), UN Security Council Consolidated List (UN terms of use).'
+  secret: false
+- name: SANCTIONS_PERSON_HINTS
+  label: Sanctions name hints for people
+  env_var: SANCTIONS_PERSON_HINTS
+  help_url: ""
+  signup_note: 'Default 0: board members and managers are never matched by name against the sanctions lists, and no such hint is shown in API or web (a namesake is no finding about a person). 1 shows unchecked name hints for people as well.'
+  used_by: [sanctions screening]
+  required: false
+  licence_note: Switch, not a secret.
+  secret: false
+- name: SEC_USER_AGENT
+  label: SEC contact (User-Agent)
+  env_var: SEC_USER_AGENT
+  help_url: https://www.sec.gov/os/accessing-edgar-data
+  signup_note: 'No sign-up. The SEC asks every automated client to declare a contact: "<project name> <your e-mail>".'
+  used_by: [SEC ingest, filing viewer, 13F, insiders, regulation]
+  required: true
+  licence_note: SEC EDGAR data is in the public domain. Requests are limited to the SEC fair-access rate.
+  secret: false
+- name: TWELVEDATA_API_KEY
+  label: Twelve Data API key
+  env_var: TWELVEDATA_API_KEY
+  help_url: https://twelvedata.com/pricing
+  signup_note: Account on twelvedata.com; an alternative price provider to yfinance.
+  used_by: [prices, analysis]
+  required: false
+  licence_note: Under your Twelve Data licence. Prices are shown on this instance only and never exported.
+- name: WIKIMEDIA_USER_AGENT
+  label: Wikimedia contact (User-Agent)
+  env_var: WIKIMEDIA_USER_AGENT
+  help_url: https://meta.wikimedia.org/wiki/User-Agent_policy
+  signup_note: Optional. Without it, requests name the program but no person; the SEC contact is not sent to Wikimedia. Their policy asks for a contact.
+  used_by: [industry, logos]
+  required: false
+  licence_note: Contact string, not a secret. Wikidata is CC0; logo files keep their own licence.
+  secret: false

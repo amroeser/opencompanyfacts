@@ -1,0 +1,27 @@
+{
+ "id": "sixt-se-2025",
+ "company": "Sixt SE",
+ "slug": "sixt-se",
+ "country": "DE",
+ "report_fy": 2025,
+ "layout": "pdf-text-en",
+ "source": {
+  "filing_url": "https://www.hauptversammlung.de/fileadmin/public/user_upload/Sixt_GB25.pdf",
+  "text_storage_key": "markdown/pdf/6169ef64e4efbc67798c9c64b7c80f1860f122388f4ae674cf747c27a6c8e6b9-v0.2.md",
+  "converter": "pdfium-text",
+  "text_sha256": "5cda6a9e1015ed886c895710d801c97bad30be9b3967e0d998adfe17b0360489",
+  "pages": {
+   "IS": [
+    137
+   ],
+   "BS": [
+    138
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "137": "KONZERNABSCHLUSS\nKONZERN-GEWINN- UND VERLUSTRECHNUNG SOWIE GESAMTERGEBNISRECHNUNG\nSixt SE Geschäftsbericht 2025 — 135\nC.1 \\\\ KONZERN-GEWINN- UND VERLUSTRECHNUNG\nSOWIE GESAMTERGEBNISRECHNUNG\nder Sixt SE, Pullach, für die Zeit vom 1. Januar bis 31. Dezember 2025\nGewinn- und Verlustrechnung Konzernin TEUR anhang 2025 2024\nUmsatzerlöse \\4.1\\ 4.282.980 4.002.172\nSonstige betriebliche Erträge \\4.2\\ 358.905 316.960\nAufwendungen für Fuhrpark \\4.3\\ 1.033.471 916.967\nPersonalaufwand \\4.4\\ 726.581 694.824\na) Löhne und Gehälter 614.928 591.865\nb) Soziale Abgaben 111.652 102.959\nAbschreibungen und Wertminderungen \\4.5\\ 869.240 976.647\na) Abschreibungen auf Vermietfahrzeuge 611.128 753.693\nb) Abschreibungen auf Sachanlagevermögen 238.130 211.681\nc) Abschreibungen auf immaterielle Vermögenswerte 19.981 11.273\nSonstige betriebliche Aufwendungen \\4.6\\ 1.469.359 1.248.000\nErgebnis der betrieblichen Geschäftstätigkeit (EBIT) 543.235 482.695\nFinanzergebnis \\4.7\\ -142.707 -147.545\na) Zinsen und ähnliche Erträge 4.809 3.297\nb) Zinsen und ähnliche Aufwendungen 147.660 154.362\nc) Sonstiges Finanzergebnis 144 3.521\nErgebnis der gewöhnlichen Geschäftstätigkeit (EBT) 400.527 335.150\nErtragsteuern \\4.8\\ 114.719 91.238\nKonzernergebnis 285.808 243.913\nDavon Gesellschaftern der Sixt SE zustehendes Ergebnis 285.808 243.913\nErgebnis je Stammaktie unverwässert (in Euro)1\\4.9\\ 6,08 5,19\nErgebnis je Vorzugsaktie unverwässert (in Euro)1\\4.9\\ 6,10 5,21\nGesamtergebnisrechnung Konzernin TEUR anhang 2025 2024\nKonzernergebnis 285.808 243.913\n\nSonstiges Ergebnis (erfolgsneutral) -136.532 65.921\nKomponenten, die künftig erfolgswirksam werden können\nWährungsumrechnungen -138.839 68.062\nUmgliederungsbeträge für erfolgswirksame Realisierung von Währungsumrechnungen -39 -2.887\nVeränderung des beizulegenden Zeitwerts von derivativen Finanzinstrumenten in Hedge-Beziehung -1.813 -2.040\nUmgliederungsbeträge für erfolgswirksame Realisierung 4.149 2.961\nDarauf entfallende latente Steuern -721 -51\n\nKomponenten, die künftig nicht erfolgswirksam werden\nVeränderung aus der Neubewertung von leistungsorientierten Verpflichtungen \\4.23\\ 170 -131\nDarauf entfallende latente Steuern 6 31\nVeränderung aus der Neubewertung von Eigenkapitalinstrumenten 1.045 -25\nDarauf entfallende latente Steuern -489 -\n\nGesamtergebnis 149.276 309.833\n\nDavon Anteile der Gesellschafter der Sixt SE 149.276 309.833\n1 Das verwässerte Ergebnis je Aktie entspricht dem unverwässerten Ergebnis je Aktie\nC \\\\ KONZERNABSCHLUSS",
+  "138": "KONZERNABSCHLUSS\nKONZERN-BILANZ\n136 — Sixt SE Geschäftsbericht 2025\nC.2 \\\\ KONZERN-BILANZ\nder Sixt SE, Pullach, zum 31. Dezember 2025\nAktiva Konzernin TEUR anhang 31.12.2025 31.12.2024\nLangfristige Vermögenswerte\nGeschäfts- oder Firmenwert \\4.10\\ 25.030 25.375\nImmaterielle Vermögenswerte \\4.11\\ 58.426 58.370\nSachanlagevermögen \\4.12\\ 1.148.617 1.139.867\nAls Finanzinvestitionen gehaltene Immobilien \\4.13\\ 27.084 27.477\nFinanzanlagen \\4.14\\ 16.502 15.765\nSonstige Forderungen und Vermögenswerte \\4.18\\ 20.037 10.291\nLatente Ertragsteueransprüche \\4.8\\ 46.075 33.513\nSumme langfristige Vermögenswerte 1.341.772 1.310.656\nKurzfristige Vermögenswerte\nVermietfahrzeuge \\4.15\\ 4.421.756 4.120.589\nVorräte \\4.16\\ 212.861 175.534\nForderungen aus Lieferungen und Leistungen \\4.17\\ 767.241 580.567\nSonstige Forderungen und Vermögenswerte \\4.18\\ 208.833 149.145\nErtragsteuerforderungen 35.331 50.587\nBankguthaben und Kassenbestand \\4.19\\ 155.481 163.577\nSumme kurzfristige Vermögenswerte 5.801.502 5.240.000\n\nBilanzsumme 7.143.274 6.550.656\nPassiva Konzernin TEUR anhang 31.12.2025 31.12.2024\nEigenkapital\nGezeichnetes Kapital \\4.20\\ 120.175 120.175\nKapitalrücklage \\4.21\\ 204.218 208.148\nÜbriges Eigenkapital \\4.22\\ 1.826.463 1.800.336\nSumme Eigenkapital 2.150.856 2.128.658\nLangfristige Verbindlichkeiten und Rückstellungen\nRückstellungen für Pensionen und andere Leistungen\nnach Beendigung des Arbeitsverhältnisses \\4.23\\ 3.313 3.444\nSonstige Rückstellungen \\4.24\\ 12.430 15.475\nFinanzverbindlichkeiten \\4.25\\ 2.927.243 2.757.739\nSonstige Verbindlichkeiten \\4.26\\ 5.721 9.546\nLatente Ertragsteuerverpflichtungen \\4.8\\ 31.323 40.297\nSumme langfristige Verbindlichkeiten und Rückstellungen 2.980.030 2.826.502\nKurzfristige Verbindlichkeiten und Rückstellungen\nSonstige Rückstellungen \\4.24\\ 265.286 223.162\nErtragsteuerschulden 100.726 128.879\nFinanzverbindlichkeiten \\4.25\\ 694.736 368.061\nVerbindlichkeiten aus Lieferungen und Leistungen \\4.27\\ 740.119 635.277\nSonstige Verbindlichkeiten \\4.26\\ 211.521 240.117\nSumme kurzfristige Verbindlichkeiten und Rückstellungen 2.012.387 1.595.496\n\nBilanzsumme 7.143.274 6.550.656"
+ }
+}

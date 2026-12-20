@@ -1,0 +1,379 @@
+{
+  "_about": "Optional per-company overrides for app/news.py, keyed by company slug; entries whose slug is not in the database are ignored. The news job derives the GDELT phrase, aliases, tickers, sibling companies and the issuer website from the database by itself and stores the issuer feeds it finds in the news_targets table; an entry here only adds to or replaces that: 'query_name' (GDELT phrase tried first), 'aliases' and 'tickers' (extra headline matches), 'site' and 'press_pages' (where to look for an RSS/Atom feed), 'feeds' (extra feeds), 'exclude' (words after the name that make it something else, e.g. 'Leverkusen' after 'Bayer'). Newswire feeds (EQS, GlobeNewswire) are disabled: their feed terms could not be confirmed.",
+  "newswires": {
+    "eqs": {
+      "enabled": false,
+      "reason": "EQS News feed terms not found on eqs-news.com (checked 2026-11-07)"
+    },
+    "globenewswire": {
+      "enabled": false,
+      "reason": "rss list page returned Access Denied to an automated client (2026-11-07); terms unconfirmed"
+    }
+  },
+  "companies": {
+    "airbus-se": {
+      "query_name": "Airbus",
+      "aliases": [
+        "Airbus SE",
+        "Airbus"
+      ],
+      "tickers": [
+        "AIR"
+      ],
+      "site": "https://www.airbus.com",
+      "press_pages": [
+        "https://www.airbus.com/en/newsroom/press-releases"
+      ]
+    },
+    "allianz-se": {
+      "query_name": "Allianz",
+      "aliases": [
+        "Allianz SE",
+        "Allianz"
+      ],
+      "tickers": [
+        "ALV"
+      ],
+      "site": "https://www.allianz.com",
+      "press_pages": [
+        "https://www.allianz.com/en/press/news.html"
+      ]
+    },
+    "asml-holding-n-v": {
+      "query_name": "ASML",
+      "aliases": [
+        "ASML Holding",
+        "ASML"
+      ],
+      "tickers": [
+        "ASML",
+        "ASMI"
+      ],
+      "site": "https://www.asml.com",
+      "press_pages": [
+        "https://www.asml.com/en/news/press-releases"
+      ]
+    },
+    "basf-se": {
+      "query_name": "BASF",
+      "aliases": [
+        "BASF SE",
+        "BASF"
+      ],
+      "tickers": [
+        "BAS"
+      ],
+      "site": "https://www.basf.com",
+      "press_pages": [
+        "https://www.basf.com/global/en/media/news-releases"
+      ]
+    },
+    "bayer-aktiengesellschaft": {
+      "query_name": "Bayer AG",
+      "aliases": [
+        "Bayer AG",
+        "Bayer"
+      ],
+      "tickers": [
+        "BAYN"
+      ],
+      "site": "https://www.bayer.com",
+      "press_pages": [
+        "https://www.bayer.com/media/en-us/"
+      ]
+    },
+    "deutsche-telekom-ag": {
+      "query_name": "Deutsche Telekom",
+      "aliases": [
+        "Deutsche Telekom",
+        "Telekom"
+      ],
+      "tickers": [
+        "DTE"
+      ],
+      "site": "https://www.telekom.com",
+      "press_pages": [
+        "https://www.telekom.com/en/media/media-information"
+      ]
+    },
+    "enel-spa": {
+      "query_name": "Enel",
+      "aliases": [
+        "Enel SpA",
+        "Enel S.p.A.",
+        "Enel"
+      ],
+      "tickers": [
+        "ENEL"
+      ],
+      "site": "https://www.enel.com",
+      "press_pages": [
+        "https://www.enel.com/media/explore/search-press-releases"
+      ]
+    },
+    "iberdrola-sa": {
+      "query_name": "Iberdrola",
+      "aliases": [
+        "Iberdrola SA",
+        "Iberdrola"
+      ],
+      "tickers": [
+        "IBE"
+      ],
+      "site": "https://www.iberdrola.com",
+      "press_pages": [
+        "https://www.iberdrola.com/press-room/news"
+      ]
+    },
+    "infineon-technologies-ag": {
+      "query_name": "Infineon",
+      "aliases": [
+        "Infineon Technologies",
+        "Infineon"
+      ],
+      "tickers": [
+        "IFX"
+      ],
+      "site": "https://www.infineon.com",
+      "press_pages": [
+        "https://www.infineon.com/cms/en/about-infineon/press/press-releases/"
+      ]
+    },
+    "koninklijke-philips-n-v": {
+      "query_name": "Philips",
+      "aliases": [
+        "Koninklijke Philips",
+        "Royal Philips",
+        "Philips"
+      ],
+      "tickers": [
+        "PHIA",
+        "PHG"
+      ],
+      "site": "https://www.philips.com",
+      "press_pages": [
+        "https://www.philips.com/a-w/about/news/home"
+      ],
+      "feeds": [
+        "https://www.philips.com/content/corporate/en_AA/feed.rss.xml?pageSize=15&startIndex=0&src=/content/corporate/en_AA/about/news/archive&sortMode=createdDate"
+      ]
+    },
+    "mercedes-benz-group-ag": {
+      "query_name": "Mercedes-Benz",
+      "aliases": [
+        "Mercedes-Benz Group",
+        "Mercedes-Benz",
+        "Mercedes"
+      ],
+      "tickers": [
+        "MBG"
+      ],
+      "site": "https://group.mercedes-benz.com",
+      "press_pages": [
+        "https://group.mercedes-benz.com/company/news/"
+      ]
+    },
+    "nokia-oyj": {
+      "query_name": "Nokia",
+      "aliases": [
+        "Nokia Oyj",
+        "Nokia Corporation",
+        "Nokia"
+      ],
+      "tickers": [
+        "NOKIA",
+        "NOK"
+      ],
+      "site": "https://www.nokia.com",
+      "press_pages": [
+        "https://www.nokia.com/about-us/newsroom/"
+      ]
+    },
+    "novo-nordisk-a-s": {
+      "query_name": "Novo Nordisk",
+      "aliases": [
+        "Novo Nordisk A/S",
+        "Novo Nordisk"
+      ],
+      "tickers": [
+        "NOVO B",
+        "NVO"
+      ],
+      "site": "https://www.novonordisk.com",
+      "press_pages": [
+        "https://www.novonordisk.com/news-and-media/latest-news.html"
+      ]
+    },
+    "schneider-electric-se": {
+      "query_name": "Schneider Electric",
+      "aliases": [
+        "Schneider Electric SE",
+        "Schneider Electric"
+      ],
+      "tickers": [
+        "SU"
+      ],
+      "site": "https://www.se.com",
+      "press_pages": [
+        "https://www.se.com/ww/en/about-us/newsroom/news/"
+      ]
+    },
+    "siemens-aktiengesellschaft": {
+      "query_name": "Siemens AG",
+      "aliases": [
+        "Siemens AG",
+        "Siemens"
+      ],
+      "tickers": [
+        "SIE"
+      ],
+      "site": "https://press.siemens.com",
+      "press_pages": [
+        "https://press.siemens.com/global/en"
+      ]
+    },
+    "telefonaktiebolaget-lm-ericsson": {
+      "query_name": "Ericsson",
+      "aliases": [
+        "Telefonaktiebolaget LM Ericsson",
+        "Ericsson"
+      ],
+      "tickers": [
+        "ERIC B",
+        "ERIC"
+      ],
+      "site": "https://www.ericsson.com",
+      "press_pages": [
+        "https://www.ericsson.com/en/newsroom/latest-news"
+      ],
+      "feeds": [
+        "https://www.ericsson.com/en/newsroom/latest-news/feed?typeFilters=1,2,3,4&disableLocationDetect=true"
+      ]
+    },
+    "totalenergies-se": {
+      "query_name": "TotalEnergies",
+      "aliases": [
+        "TotalEnergies SE",
+        "TotalEnergies"
+      ],
+      "tickers": [
+        "TTE"
+      ],
+      "site": "https://totalenergies.com",
+      "press_pages": [
+        "https://totalenergies.com/news/press-releases"
+      ]
+    },
+    "bayer": {
+      "exclude": [
+        "Leverkusen",
+        "04"
+      ]
+    },
+    "mercedes-benz-group": {
+      "exclude": [
+        "AMG Petronas",
+        "Formula One team",
+        "F1 team"
+      ]
+    }
+  },
+  "media_feeds": {
+    "_about": "Tech and business news feeds read by app.trends.signals for the trend radar's media signal: only the headline, the teaser the feed itself gives (at most 300 characters), the link and the date are stored, never article bodies. 'archive': 'paged' marks WordPress feeds that serve older items with ?paged=N (used once to backfill 36 months). robots.txt is asked before every feed. Not used: Reuters (no public RSS feed any more, checked 2026-12-05), The Register (robots.txt disallows its feeds), VentureBeat (answers 429 to an automated client).",
+    "feeds": [
+      {
+        "key": "techcrunch",
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/feed/",
+        "language": "en",
+        "archive": "paged"
+      },
+      {
+        "key": "arstechnica",
+        "name": "Ars Technica",
+        "url": "https://arstechnica.com/feed/",
+        "language": "en",
+        "archive": "paged"
+      },
+      {
+        "key": "technologyreview",
+        "name": "MIT Technology Review",
+        "url": "https://www.technologyreview.com/feed/",
+        "language": "en",
+        "archive": "paged"
+      },
+      {
+        "key": "theverge",
+        "name": "The Verge",
+        "url": "https://www.theverge.com/rss/index.xml",
+        "language": "en"
+      },
+      {
+        "key": "wired",
+        "name": "WIRED",
+        "url": "https://www.wired.com/feed/rss",
+        "language": "en"
+      },
+      {
+        "key": "engadget",
+        "name": "Engadget",
+        "url": "https://www.engadget.com/rss.xml",
+        "language": "en"
+      },
+      {
+        "key": "zdnet",
+        "name": "ZDNET",
+        "url": "https://www.zdnet.com/news/rss.xml",
+        "language": "en"
+      },
+      {
+        "key": "ieee_spectrum",
+        "name": "IEEE Spectrum",
+        "url": "https://spectrum.ieee.org/feeds/feed.rss",
+        "language": "en"
+      },
+      {
+        "key": "cnbc_tech",
+        "name": "CNBC Technology",
+        "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+        "language": "en"
+      },
+      {
+        "key": "bbc_tech",
+        "name": "BBC News Technology",
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "language": "en"
+      },
+      {
+        "key": "guardian_tech",
+        "name": "The Guardian Technology",
+        "url": "https://www.theguardian.com/uk/technology/rss",
+        "language": "en"
+      },
+      {
+        "key": "heise",
+        "name": "heise online",
+        "url": "https://www.heise.de/rss/heise-atom.xml",
+        "language": "de"
+      },
+      {
+        "key": "golem",
+        "name": "Golem.de",
+        "url": "https://www.golem.de/rss.php",
+        "language": "de"
+      },
+      {
+        "key": "t3n",
+        "name": "t3n",
+        "url": "https://t3n.de/rss.xml",
+        "language": "de"
+      },
+      {
+        "key": "handelsblatt_tech",
+        "name": "Handelsblatt Technologie",
+        "url": "https://www.handelsblatt.com/contentexport/feed/technologie",
+        "language": "de"
+      }
+    ]
+  }
+}

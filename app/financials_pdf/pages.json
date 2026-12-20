@@ -1,0 +1,1535 @@
+{
+  "_about": "Consolidated statement pages (1-based PDF page numbers) per stored PDF, found with app/financials_pdf/locate.py and checked by hand on 2026-11-07. Key = first 12 chars of the stored file name (sha prefix). 'CI' = statement of comprehensive income.",
+  "a702335f2c2d": {
+    "company": "Siemens AG",
+    "fiscal_year_end": "09-30",
+    "IS": [
+      43
+    ],
+    "BS": [
+      44
+    ],
+    "CF": [
+      45
+    ]
+  },
+  "6ead681dc913": {
+    "company": "Allianz SE",
+    "template": "insurer",
+    "fiscal_year_end": "12-31",
+    "BS": [
+      192
+    ],
+    "IS": [
+      193
+    ],
+    "CI": [
+      194
+    ],
+    "CF": [
+      196
+    ]
+  },
+  "de5d9b070579": {
+    "company": "Deutsche Telekom AG",
+    "fiscal_year_end": "12-31",
+    "BS": [
+      229
+    ],
+    "IS": [
+      230
+    ],
+    "CI": [
+      231
+    ],
+    "CF": [
+      234
+    ]
+  },
+  "e58d59d4e475": {
+    "company": "Bayer AG",
+    "fiscal_year_end": "12-31",
+    "IS": [
+      264
+    ],
+    "CI": [
+      265
+    ],
+    "BS": [
+      266
+    ],
+    "CF": [
+      268
+    ]
+  },
+  "4da7852d5e55": {
+    "company": "Infineon Technologies AG",
+    "fiscal_year_end": "09-30",
+    "IS": [
+      93
+    ],
+    "CI": [
+      94
+    ],
+    "BS": [
+      95
+    ],
+    "CF": [
+      96
+    ]
+  },
+  "14a69ab18bda": {
+    "company": "Mercedes-Benz Group AG",
+    "fiscal_year_end": "12-31",
+    "IS": [
+      252
+    ],
+    "CI": [
+      253
+    ],
+    "BS": [
+      254,
+      255
+    ],
+    "CF": [
+      256,
+      257
+    ]
+  },
+  "e2fe51905953": {
+    "company": "BASF SE",
+    "fiscal_year_end": "12-31",
+    "IS": [
+      2
+    ],
+    "CI": [
+      3
+    ],
+    "BS": [
+      4,
+      5
+    ],
+    "CF": [
+      6
+    ]
+  },
+  "083610311b92": {
+    "IS": [
+      232
+    ],
+    "CI": [
+      233
+    ],
+    "BS": [
+      234,
+      235
+    ],
+    "CF": [
+      238
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "TUI AG",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text",
+    "fiscal_year_end": "09-30"
+  },
+  "1fff0f75dcdd": {
+    "IS": [
+      189
+    ],
+    "CI": [
+      190
+    ],
+    "BS": [
+      187,
+      188
+    ],
+    "CF": [
+      192
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "CTS Eventim AG & Co. KGaA",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "318e89c02f4f": {
+    "IS": [
+      199
+    ],
+    "BS": [
+      201
+    ],
+    "CF": [
+      202
+    ],
+    "CI": [
+      200
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Daimler Truck AG",
+    "parser": "columns",
+    "reviewed": "2026-11-07: column parser, balance check passed"
+  },
+  "a933dd6643e0": {
+    "IS": [
+      127
+    ],
+    "BS": [
+      130,
+      131
+    ],
+    "CF": [
+      129
+    ],
+    "CI": [
+      128
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Heidelberg Materials AG",
+    "rejected": "balance check not run (no total assets or equity and liabilities)"
+  },
+  "2bdc41c46b79": {
+    "IS": [
+      186
+    ],
+    "CI": [
+      187
+    ],
+    "BS": [
+      188,
+      189
+    ],
+    "CF": [
+      191
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "Bechtle Aktiengesellschaft",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "01cadd4bfa43": {
+    "IS": [
+      206
+    ],
+    "CI": [
+      207
+    ],
+    "BS": [
+      208
+    ],
+    "CF": [
+      209
+    ],
+    "auto": true,
+    "company": "HELLA GmbH & Co. KGaA",
+    "locator": "v2.2"
+  },
+  "32d304eb1d4b": {
+    "IS": [
+      193
+    ],
+    "BS": [
+      195
+    ],
+    "CF": [
+      196
+    ],
+    "CI": [
+      194
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "JENOPTIK Aktiengesellschaft"
+  },
+  "4771d77199f7": {
+    "IS": [
+      233
+    ],
+    "BS": [
+      231,
+      232
+    ],
+    "CF": [
+      235,
+      236
+    ],
+    "CI": [
+      234
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "PUMA SE"
+  },
+  "812e9cdd2174": {
+    "IS": [
+      109
+    ],
+    "BS": [
+      111
+    ],
+    "CF": [
+      112
+    ],
+    "CI": [
+      110
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "Siltronic AG",
+    "replaced": {
+      "IS": [
+        2
+      ],
+      "BS": [
+        111
+      ],
+      "auto": true,
+      "company": "Siltronic AG"
+    }
+  },
+  "c6a25d9cc4c8": {
+    "IS": [
+      183
+    ],
+    "BS": [
+      185,
+      186
+    ],
+    "CF": [
+      187,
+      188
+    ],
+    "CI": [
+      184
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "SUSS MicroTec SE",
+    "rejected": "no values"
+  },
+  "d22529601075": {
+    "IS": [
+      216
+    ],
+    "CI": [
+      217
+    ],
+    "BS": [
+      214,
+      215
+    ],
+    "CF": [
+      218
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "TAG Immobilien AG",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text",
+    "rejected": "balance check not run: unlabelled totals include held-for-sale assets, sum test fails"
+  },
+  "2ab5f09bb342": {
+    "IS": [
+      195
+    ],
+    "BS": [
+      197,
+      198
+    ],
+    "CF": [
+      199,
+      200
+    ],
+    "CI": [
+      196
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Dürr Aktiengesellschaft"
+  },
+  "00efe7396a5f": {
+    "IS": [
+      139
+    ],
+    "BS": [
+      140
+    ],
+    "CF": [
+      142,
+      143
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "KWS SAAT SE & Co. KGaA",
+    "replaced": {
+      "IS": [
+        139
+      ],
+      "CI": [
+        139
+      ],
+      "BS": [
+        166
+      ],
+      "CF": [
+        142
+      ],
+      "auto": true,
+      "company": "KWS SAAT SE & Co. KGaA"
+    }
+  },
+  "d67f4cccc72b": {
+    "IS": [
+      161
+    ],
+    "BS": [
+      163,
+      164
+    ],
+    "CF": [
+      166
+    ],
+    "CI": [
+      162
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Deutsche Börse Aktiengesellschaft",
+    "parser": "columns",
+    "reviewed": "2026-11-07: column parser, balance check passed"
+  },
+  "280fc9ee8a38": {
+    "IS": [
+      10
+    ],
+    "BS": [
+      14
+    ],
+    "CF": [
+      16
+    ],
+    "auto": true,
+    "company": "MBB SE"
+  },
+  "a8f1069b55ad": {
+    "IS": [
+      287
+    ],
+    "BS": [
+      288,
+      289
+    ],
+    "CF": [
+      290
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "NORMA Group SE",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "708b476ab520": {
+    "IS": [
+      118
+    ],
+    "BS": [
+      116,
+      117
+    ],
+    "CF": [
+      120
+    ],
+    "CI": [
+      119
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "PATRIZIA SE"
+  },
+  "2117af2b1546": {
+    "IS": [
+      243
+    ],
+    "BS": [
+      245
+    ],
+    "CF": [
+      247
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "ProCredit Holding AG",
+    "rejected": "implausible: total assets or revenue above 3e+12 in 2024 (thousands read as millions?)"
+  },
+  "2f1c10047cd1": {
+    "IS": [
+      11
+    ],
+    "BS": [
+      10
+    ],
+    "CF": [
+      13
+    ],
+    "auto": true,
+    "company": "secunet Security Networks Aktiengesellschaft"
+  },
+  "c59ede43f21e": {
+    "IS": [
+      99
+    ],
+    "BS": [
+      101,
+      102
+    ],
+    "CF": [
+      104
+    ],
+    "CI": [
+      100
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "SFC Energy AG",
+    "rejected": "implausible: total assets or revenue above 3e+12 in 2023 (thousands read as millions?)"
+  },
+  "7a7fd36bf7f2": {
+    "IS": [
+      271
+    ],
+    "BS": [
+      273,
+      274
+    ],
+    "CF": [
+      275,
+      276
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "Bayerische Motoren Werke Aktiengesellschaft",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "29722e681339": {
+    "IS": [
+      162
+    ],
+    "BS": [
+      164
+    ],
+    "CF": [
+      165
+    ],
+    "CI": [
+      163
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "DHL AG",
+    "replaced": {
+      "IS": [
+        199
+      ],
+      "BS": [
+        164
+      ],
+      "CF": [
+        165
+      ],
+      "auto": true,
+      "company": "DHL AG"
+    }
+  },
+  "3cff7a3aacde": {
+    "IS": [
+      110
+    ],
+    "BS": [
+      109
+    ],
+    "CF": [
+      113
+    ],
+    "CI": [
+      111
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "Hannover Rück SE",
+    "replaced": {
+      "IS": [
+        110
+      ],
+      "BS": [
+        124
+      ],
+      "CF": [
+        24
+      ],
+      "auto": true,
+      "company": "Hannover Rück SE"
+    }
+  },
+  "6f3f1b606fe7": {
+    "IS": [
+      463
+    ],
+    "BS": [
+      466,
+      467
+    ],
+    "CF": [
+      469
+    ],
+    "CI": [
+      464
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "VOLKSWAGEN AKTIENGESELLSCHAFT",
+    "replaced": {
+      "IS": [
+        487
+      ],
+      "CI": [
+        464
+      ],
+      "BS": [
+        125
+      ],
+      "CF": [
+        121
+      ],
+      "auto": true,
+      "company": "VOLKSWAGEN AKTIENGESELLSCHAFT"
+    }
+  },
+  "f65a0560e12d": {
+    "IS": [
+      100,
+      101
+    ],
+    "BS": [
+      98,
+      99
+    ],
+    "CF": [
+      104,
+      105
+    ],
+    "CI": [
+      100
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "IONOS SE"
+  },
+  "b26400fda23c": {
+    "IS": [
+      255
+    ],
+    "BS": [
+      253,
+      254
+    ],
+    "CF": [
+      257,
+      258
+    ],
+    "CI": [
+      256
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "Nordex SE",
+    "replaced": {
+      "IS": [
+        255
+      ],
+      "BS": [
+        254
+      ],
+      "CF": [
+        318
+      ],
+      "auto": true,
+      "company": "Nordex SE"
+    }
+  },
+  "040aeaabbc19": {
+    "IS": [
+      102
+    ],
+    "BS": [
+      103
+    ],
+    "CF": [
+      104
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "RATIONAL Aktiengesellschaft",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "d62b4e4cae9b": {
+    "IS": [
+      139
+    ],
+    "BS": [
+      142,
+      143
+    ],
+    "CF": [
+      146
+    ],
+    "CI": [
+      140
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "TRATON SE",
+    "replaced": {
+      "IS": [
+        139
+      ],
+      "CI": [
+        201
+      ],
+      "BS": [
+        65
+      ],
+      "auto": true,
+      "company": "TRATON SE"
+    }
+  },
+  "32f9ff276df0": {
+    "IS": [
+      4
+    ],
+    "BS": [
+      6,
+      7
+    ],
+    "CF": [
+      8,
+      9
+    ],
+    "CI": [
+      5
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "AIRBUS SE",
+    "rejected": "balance check not run (no total assets or equity and liabilities)"
+  },
+  "e72f6184b8bd": {
+    "IS": [
+      233
+    ],
+    "BS": [
+      235
+    ],
+    "CF": [
+      236
+    ],
+    "CI": [
+      234
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "Beiersdorf Aktiengesellschaft"
+  },
+  "df034c5f6095": {
+    "IS": [
+      199
+    ],
+    "BS": [
+      200
+    ],
+    "CF": [
+      201
+    ],
+    "CI": [
+      199
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Rheinmetall Aktiengesellschaft",
+    "parser": "columns",
+    "reviewed": "2026-11-07: column parser, balance check passed"
+  },
+  "7356cd44a1f8": {
+    "IS": [
+      2
+    ],
+    "BS": [
+      4,
+      5
+    ],
+    "CF": [
+      6,
+      7
+    ],
+    "CI": [
+      3
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2",
+    "company": "Vonovia SE"
+  },
+  "e99e0a7f9976": {
+    "IS": [
+      187
+    ],
+    "BS": [
+      185
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Aroundtown SA",
+    "rejected": "no values"
+  },
+  "8fee97fd1294": {
+    "IS": [
+      227
+    ],
+    "BS": [
+      229,
+      230
+    ],
+    "CF": [
+      232
+    ],
+    "CI": [
+      228
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2",
+    "company": "FUCHS SE"
+  },
+  "8df5d5bc0a5b": {
+    "IS": [
+      240
+    ],
+    "BS": [
+      242,
+      243
+    ],
+    "CF": [
+      244
+    ],
+    "CI": [
+      241
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "K+S Aktiengesellschaft"
+  },
+  "2c05a5f37094": {
+    "IS": [
+      181
+    ],
+    "BS": [
+      182,
+      183
+    ],
+    "CF": [
+      184
+    ],
+    "CI": [
+      181
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2",
+    "company": "Nemetschek SE"
+  },
+  "0c0f629ed787": {
+    "IS": [
+      266
+    ],
+    "BS": [
+      268
+    ],
+    "CF": [
+      269
+    ],
+    "CI": [
+      267
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "Sartorius Aktiengesellschaft"
+  },
+  "72e387cc9003": {
+    "IS": [
+      40
+    ],
+    "BS": [
+      44
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "LEG Immobilien SE",
+    "rejected": "statements are the condensed tables of the management report (review, 2026-11-07)"
+  },
+  "0d64038f6f1f": {
+    "IS": [
+      170
+    ],
+    "BS": [
+      172,
+      173
+    ],
+    "CF": [
+      176
+    ],
+    "CI": [
+      171
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "BRENNTAG SE"
+  },
+  "63aa51bdb2aa": {
+    "IS": [
+      262
+    ],
+    "CI": [
+      263
+    ],
+    "BS": [
+      260,
+      261
+    ],
+    "CF": [
+      264,
+      265
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "United Internet AG",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "d807ec2c95e5": {
+    "IS": [
+      344
+    ],
+    "BS": [
+      342,
+      343
+    ],
+    "CF": [
+      348
+    ],
+    "CI": [
+      345
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Henkel AG & Co. KGaA",
+    "parser": "columns",
+    "reviewed": "2026-11-07: column parser, balance check passed"
+  },
+  "ef71c4a58ef9": {
+    "IS": [
+      228
+    ],
+    "BS": [
+      226,
+      227
+    ],
+    "CF": [
+      232
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "63b8b5e8d548": {
+    "IS": [
+      56
+    ],
+    "BS": [
+      55
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "RWE Aktiengesellschaft",
+    "rejected": "no income-statement values"
+  },
+  "e1a6b7485682": {
+    "IS": [
+      148
+    ],
+    "BS": [
+      150
+    ],
+    "CF": [
+      151
+    ],
+    "CI": [
+      149
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2",
+    "company": "Siemens Energy AG"
+  },
+  "cf3fb6b75cbd": {
+    "IS": [
+      189
+    ],
+    "BS": [
+      190
+    ],
+    "CF": [
+      192
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2",
+    "company": "DEUTZ Aktiengesellschaft"
+  },
+  "d4104b500614": {
+    "IS": [
+      73
+    ],
+    "BS": [
+      72
+    ],
+    "CF": [
+      74
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "Elmos Semiconductor SE",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "9ced9b10ffb6": {
+    "IS": [
+      225
+    ],
+    "BS": [
+      227,
+      228
+    ],
+    "CF": [
+      229
+    ],
+    "CI": [
+      226
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2",
+    "company": "Wacker Chemie AG"
+  },
+  "38de17d66f1e": {
+    "IS": [
+      133
+    ],
+    "BS": [
+      132
+    ],
+    "CF": [
+      135
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2",
+    "company": "BEFESA S.A."
+  },
+  "f10407bc5119": {
+    "IS": [
+      205,
+      206
+    ],
+    "BS": [
+      203,
+      204
+    ],
+    "CF": [
+      208
+    ],
+    "CI": [
+      205
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.2",
+    "company": "KSB SE & Co. KGaA"
+  },
+  "42974c8802b0": {
+    "IS": [
+      137
+    ],
+    "BS": [
+      138
+    ],
+    "CF": [
+      140
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "PNE AG",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text",
+    "rejected": "side-by-side balance sheet with restated and opening columns not split; labels carry note references"
+  },
+  "d2a086633d63": {
+    "IS": [
+      34
+    ],
+    "BS": [
+      42
+    ],
+    "CF": [
+      41
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "SMA Solar Technology AG",
+    "rejected": "no values"
+  },
+  "728ef48671b4": {
+    "IS": [
+      194
+    ],
+    "BS": [
+      198
+    ],
+    "CF": [
+      196,
+      197
+    ],
+    "CI": [
+      195
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Südzucker AG",
+    "rejected": "implausible: equity > total assets in 2025"
+  },
+  "8a433e03161e": {
+    "IS": [
+      135
+    ],
+    "BS": [
+      137,
+      138,
+      139
+    ],
+    "CF": [
+      140
+    ],
+    "fiscal_year_end": "06-30",
+    "manual": true,
+    "parser": "columns",
+    "company": "Verbio SE",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "1d300ed995c6": {
+    "IS": [
+      133
+    ],
+    "CI": [
+      134
+    ],
+    "BS": [
+      135,
+      136
+    ],
+    "CF": [
+      137,
+      138
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "Evotec SE",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "62072f217d8a": {
+    "IS": [
+      222
+    ],
+    "CI": [
+      223
+    ],
+    "BS": [
+      224,
+      225
+    ],
+    "CF": [
+      226,
+      227
+    ],
+    "fiscal_year_end": "12-31",
+    "company": "Continental Aktiengesellschaft",
+    "note": "manual map, 2026-11-07: page heads read from the stored text; balance check passed 2024 and 2025 in a dry run"
+  },
+  "24cbf1eb831b": {
+    "IS": [
+      201
+    ],
+    "CI": [
+      202
+    ],
+    "BS": [
+      203
+    ],
+    "CF": [
+      204
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "Salzgitter AG",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "b8a50bfe2205": {
+    "IS": [
+      271
+    ],
+    "CI": [
+      272
+    ],
+    "BS": [
+      273,
+      274
+    ],
+    "CF": [
+      275,
+      276
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "KION GROUP AG",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "cf46b04cda4b": {
+    "IS": [
+      329
+    ],
+    "BS": [
+      331
+    ],
+    "CF": [
+      332,
+      333
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "Fresenius SE & Co. KGaA",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "d4abe5cf5685": {
+    "IS": [
+      188
+    ],
+    "CI": [
+      189
+    ],
+    "BS": [
+      190
+    ],
+    "CF": [
+      191
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "Fraport AG",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "2beb94a01464": {
+    "IS": [
+      233
+    ],
+    "CI": [
+      234
+    ],
+    "BS": [
+      235,
+      236
+    ],
+    "CF": [
+      237
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "KRONES AG",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "aaff4f33ef3b": {
+    "IS": [
+      172
+    ],
+    "CI": [
+      173
+    ],
+    "BS": [
+      174
+    ],
+    "CF": [
+      175
+    ],
+    "manual": true,
+    "parser": "columns",
+    "company": "",
+    "reviewed": "2026-11-08: pages read from the stored page-marked text"
+  },
+  "53bafc8a3010": {
+    "IS": [
+      166
+    ],
+    "BS": [
+      168,
+      169
+    ],
+    "CF": [
+      170,
+      171
+    ],
+    "CI": [
+      167
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "RWE Aktiengesellschaft",
+    "rejected": "balance check not run (no total assets or equity and liabilities)"
+  },
+  "3dc68306b21b": {
+    "IS": [
+      214
+    ],
+    "BS": [
+      216
+    ],
+    "CF": [
+      215
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Heidelberg Materials AG"
+  },
+  "ce12817225e0": {
+    "IS": [
+      117
+    ],
+    "BS": [
+      118
+    ],
+    "CF": [
+      120
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Scout24 SE"
+  },
+  "084a0d2adb61": {
+    "IS": [
+      311
+    ],
+    "BS": [
+      309,
+      310
+    ],
+    "CF": [
+      314
+    ],
+    "CI": [
+      312
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "adidas AG"
+  },
+  "4421845e7bd4": {
+    "IS": [
+      361
+    ],
+    "BS": [
+      359,
+      360
+    ],
+    "CF": [
+      364,
+      365
+    ],
+    "CI": [
+      362
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "adidas AG",
+    "rejected": "implausible: equity > total assets in 2023"
+  },
+  "7fd2f6a7814d": {
+    "IS": [
+      313
+    ],
+    "BS": [
+      312
+    ],
+    "CF": [
+      315
+    ],
+    "CI": [
+      314
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "GEA Group Aktiengesellschaft",
+    "parser_BS": "lines",
+    "rejected": "implausible: equity > total assets in 2024"
+  },
+  "da89dca1336a": {
+    "IS": [
+      207
+    ],
+    "BS": [
+      209
+    ],
+    "CF": [
+      208
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Heidelberg Materials AG"
+  },
+  "40bdddb85c14": {
+    "IS": [
+      187
+    ],
+    "BS": [
+      191,
+      192
+    ],
+    "CF": [
+      189,
+      190
+    ],
+    "CI": [
+      188
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Heidelberg Materials AG"
+  },
+  "f60a70eba511": {
+    "IS": [
+      170
+    ],
+    "BS": [
+      174,
+      175
+    ],
+    "CF": [
+      172,
+      173
+    ],
+    "CI": [
+      171
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "Heidelberg Materials AG"
+  },
+  "52edb9448b6b": {
+    "IS": [
+      243
+    ],
+    "BS": [
+      245,
+      246
+    ],
+    "CF": [
+      248
+    ],
+    "CI": [
+      244
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "MTU Aero Engines AG"
+  },
+  "0a911c5eaf5b": {
+    "IS": [
+      228
+    ],
+    "BS": [
+      230,
+      231
+    ],
+    "CF": [
+      233
+    ],
+    "CI": [
+      229
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "MTU Aero Engines AG"
+  },
+  "c0c5c561385d": {
+    "IS": [
+      135
+    ],
+    "BS": [
+      137,
+      138
+    ],
+    "CF": [
+      140
+    ],
+    "CI": [
+      136
+    ],
+    "fiscal_year_end": "12-31",
+    "auto": true,
+    "locator": "v2.3",
+    "company": "MTU Aero Engines AG"
+  }
+}

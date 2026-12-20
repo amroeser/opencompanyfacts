@@ -1,0 +1,21 @@
+# ruff config (backend). CI runs `ruff check app tools tests`.
+target-version = "py313"
+line-length = 140
+extend-exclude = ["tools/contrast.py"]  # standalone checker script
+
+[lint]
+select = ["E", "F", "W", "B"]
+ignore = [
+  "E501",  # long SQL strings and docstrings are fine
+  "B008",  # FastAPI Query()/Depends() defaults are idiomatic
+  "B905",  # zip() without strict= is intended where lengths are known
+]
+
+[lint.per-file-ignores]
+"app/main.py" = ["E402"]  # routers are included after the app is defined
+"tests/**" = ["B011"]
+# older modules: unused tuple-unpacking names and short loop names; behaviour verified by tests
+"app/financials/extract.py" = ["B007", "F841"]
+"app/financials_pdf/parse.py" = ["E741", "F841"]
+"app/financials_pdf/run.py" = ["E741", "B007"]
+"app/trends/__init__.py" = ["E741"]  # g, l: take-up and drop rates, as in the method description

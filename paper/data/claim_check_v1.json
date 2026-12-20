@@ -1,0 +1,50 @@
+{
+  "measured_at": "2026-11-08T19:16:29+00:00",
+  "seed": 20261108,
+  "companies_sampled": 60,
+  "sentences": 8245,
+  "by_variant": {
+    "true": {
+      "n": 1342,
+      "flagged": 267
+    },
+    "+0.5 %": {
+      "n": 1003,
+      "flagged": 945
+    },
+    "+2 %": {
+      "n": 1118,
+      "flagged": 959
+    },
+    "-5 %": {
+      "n": 1205,
+      "flagged": 949
+    },
+    "+10 %": {
+      "n": 1266,
+      "flagged": 953
+    },
+    "x10 (unit slip)": {
+      "n": 1342,
+      "flagged": 1164
+    },
+    "digits swapped": {
+      "n": 969,
+      "flagged": 946
+    }
+  },
+  "perturbed_by_style": {
+    "full": {
+      "n": 2699,
+      "flagged": 2698
+    },
+    "billions": {
+      "n": 1522,
+      "flagged": 595
+    },
+    "millions": {
+      "n": 2682,
+      "flagged": 2623
+    }
+  }
+}

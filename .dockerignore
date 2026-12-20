@@ -1,0 +1,15 @@
+# build context: only what the Dockerfiles copy (keeps secrets, data and local folders out)
+*
+!app/
+!db/schema.sql
+!docs/methods/
+!requirements.txt
+!web/
+web/node_modules/
+web/.output/
+web/.tanstack/
+web/test-results*/
+web/tests/__screenshots__/
+**/__pycache__/
+**/.env
+**/.env.*

@@ -1,0 +1,23 @@
+{
+ "id": "lennar-corp-new-2022",
+ "company": "LENNAR CORP /NEW/",
+ "slug": "lennar-corp-new",
+ "country": "US",
+ "report_fy": 2022,
+ "layout": "sec-10k-markdown",
+ "source": {
+  "filing_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828023001606/0001628280-23-001606-index.htm",
+  "text_storage_key": "markdown/sec/0001628280-23-001606.md",
+  "converter": "edgar-html-markdownify",
+  "text_sha256": "3722a8b9d2278513e6126f030ca8c93e6591c24356a7bbd7197f625aca37d802",
+  "pages": {
+   "BS": [
+    2
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "2": "Table of ContentsLENNAR CORPORATION AND SUBSIDIARIESCONSOLIDATED BALANCE SHEETSNovember 30, 2022 and 2021\n\n|  |  |  |  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  | | | 2022 (2) | | |  | | | 2021 (2) | | |\n|  | | | (Dollars in thousands except per share amounts) | | | | | | | | |\n| LIABILITIES AND EQUITY | | |  | | |  | | |  | | |\n| Homebuilding: | | |  | | |  | | |  | | |\n| Accounts payable | | | $ | 1,616,128 |  |  | | | 1,321,247 | |  |\n| Liabilities related to consolidated inventory not owned | | | 1,967,551 | |  |  | | | 976,602 | |  |\n| Senior notes and other debts payable, net | | | 4,047,294 | |  |  | | | 4,652,338 | |  |\n| Other liabilities | | | 3,347,673 | |  |  | | | 2,920,055 | |  |\n|  | | | 10,978,646 | |  |  | | | 9,870,242 | |  |\n| Financial Services | | | 2,353,904 | |  |  | | | 1,906,343 | |  |\n|\n| Multifamily | | | 313,484 | |  |  | | | 288,930 | |  |\n| Lennar Other | | | 97,894 | |  |  | | | 145,981 | |  |\n| Total liabilities | | | 13,743,928 | |  |  | | | 12,211,496 | |  |\n| Stockholders’ equity: | | |  | | |  | | |  | | |\n| Preferred stock | | | — | |  |  | | | — | |  |\n| Class A common stock of $0.10 par value per share; Authorized: 2022 and 2021 - 400,000,000 shares; Issued: 2022 - 256,084,147 shares; 2021 - 300,500,075 shares | | | 25,608 | |  |  | | | 30,050 | |  |\n| Class B common stock of $0.10 par value per share; Authorized: 2022 and 2021 - 90,000,000 shares, Issued: 2022 - 36,601,215 shares; 2021 - 39,443,168 shares | | | 3,660 | |  |  | | | 3,944 | |  |\n| Additional paid-in capital | | | 5,417,796 | |  |  | | | 8,807,891 | |  |\n| Retained earnings | | | 18,861,417 | |  |  | | | 14,685,329 | |  |\n| Treasury stock, at cost; 2022 - 2,455,387 shares of Class A common stock and 419,860 shares of Class B common stock; 2021 - 38,586,961 shares of Class A common stock and 1,922,016 shares of Class B common stock | | | (210,389) | |  |  | | | (2,709,448) | |  |\n| Accumulated other comprehensive income (loss) | | | 2,408 | |  |  | | | (1,341) | |  |\n| Total stockholders’ equity | | | 24,100,500 | |  |  | | | 20,816,425 | |  |\n| Noncontrolling interests | | | 139,867 | |  |  | | | 179,857 | |  |\n| Total equity | | | 24,240,367 | |  |  | | | 20,996,282 | |  |\n| Total liabilities and equity | | | $ | 37,984,295 |  |  | | | 33,207,778 | |  |"
+ }
+}

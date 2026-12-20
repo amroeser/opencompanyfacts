@@ -1,0 +1,1044 @@
+[
+ {
+  "item": "revenue",
+  "company_id": "c008b178-43a2-4d2c-9927-229ae2d0024f",
+  "company": "CENERGY HOLDINGS",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of CENERGY HOLDINGS in fiscal year 2025?",
+  "relevant": [
+   "14ec89bd-eea1-4d86-bdea-50bbfe9fb0c5",
+   "1c145d31-82be-4916-9d02-ade4e7ca72ea",
+   "4b8e5d91-10d4-47d8-b3f9-2eda49f93165",
+   "5fe9fb0a-1372-405c-924d-92515cf42f95",
+   "648811b1-1077-4ffb-adb2-d9e045b2a1aa",
+   "9f433a5b-2217-4a58-8938-6f4ed10de729",
+   "9f6fd383-f6d9-4fcf-b140-0421af9a1597",
+   "c4d8804a-cd72-43c7-99d5-3ab77d72d8ac",
+   "cea17fe5-3b7a-4d57-a4d1-6224698f0e37"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "5cfcf22f-a7a5-47d0-bbef-832297458168",
+  "company": "NORMA Group SE",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of NORMA Group SE in fiscal year 2025?",
+  "relevant": [
+   "1a867b41-cbf9-4b82-a7fa-57e5b651d52e",
+   "2265bd06-824c-4059-a1de-c4fb7b91a8a5",
+   "25c8049e-82ed-4d10-afad-138a981a351b",
+   "6f62bae6-5553-4a4e-9e1c-12b558e83b89",
+   "72ad5110-c0bc-46e8-acd4-bd86ad39eab1",
+   "b26585f0-1792-498a-9394-a6560f959f9c",
+   "ed97c90e-103f-4af4-ae37-9b95b28b86ad"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "2db54d32-570a-496d-a689-a483007b3502",
+  "company": "DO & CO Aktiengesellschaft",
+  "fiscal_year": 2026,
+  "question": "What was the revenue of DO & CO Aktiengesellschaft in fiscal year 2026?",
+  "relevant": [
+   "fbb81f9e-56bb-4df2-9515-cce8add504fc"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "7bdf1339-38dd-4ca4-b656-bc457065fc33",
+  "company": "Kontron AG",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of Kontron AG in fiscal year 2025?",
+  "relevant": [
+   "00eebf02-5058-476a-9c1a-c2329f7c77a6",
+   "0bf948ba-76b0-4c0d-b87b-c6fe16ef9418",
+   "3dc64545-fc72-4210-a314-709a099e782d",
+   "3f9de900-eadc-456f-b327-909a4f819994",
+   "7f6613b8-5606-4a25-ae18-2672088c57bf",
+   "81b6c30f-25e9-4311-aec1-e9dd558deed0",
+   "9adc29d2-6dca-4458-a620-334667b182b9",
+   "d1d841ea-f79c-45d8-a388-92f02336797e"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "e33e00c2-f449-441a-9ef6-85af0534fe7c",
+  "company": "RTX A/S",
+  "fiscal_year": 2026,
+  "question": "What was the revenue of RTX A/S in fiscal year 2026?",
+  "relevant": [
+   "10d24fa0-6423-4290-adf2-e36b7ba55a08",
+   "7c05e93d-4275-49a5-bd21-6a43c2fd253f"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "9fdb83fb-46e5-420a-9f85-fd29541877a1",
+  "company": "ROYAL UNIBREW A/S",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of ROYAL UNIBREW A/S in fiscal year 2025?",
+  "relevant": [
+   "3958deea-3666-4804-a814-b9884e579192",
+   "3eb41b7f-e252-4af7-83de-0c4dd0bd03cf",
+   "3f52747b-acb8-4db5-a242-1ce28e2c93b7",
+   "5bda9c7f-b32f-4efd-baa3-10c93a7e38a5",
+   "731b4899-02d9-44a8-a473-299dbd808554",
+   "79c97af9-d0ed-44b9-803e-be22a0c266b2",
+   "81eacc0b-1b05-4182-91b1-34a7123e566e",
+   "9c90d418-5dac-49f0-ba72-67fb3b8c29db",
+   "db736579-c1a1-4cd5-8636-524b4565533f",
+   "e2b5a933-3c73-4ca1-8d1a-806cbf789c9f",
+   "ec965f2e-750c-45de-a19a-a299e24e35b4"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "5630be92-76ac-4591-b9c9-ebf577802709",
+  "company": "Bayerische Motoren Werke Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of Bayerische Motoren Werke Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "01c277d3-d262-4d44-b911-7baebc0cd3cc",
+   "29e6a856-7995-4e64-ab67-69e88ac61ac2",
+   "5a09a1d7-7e9e-4521-abb4-4f655dd8302d",
+   "69f76784-39fc-4a37-bb3d-23579cb29593",
+   "83e7fee9-c621-4110-b65a-5b360629df85",
+   "9bd2c4af-3936-4838-82e8-ab9f67b0bd63",
+   "b1920302-2ae3-4b28-bb7a-e936f7a79af6",
+   "b3d01ec7-5e44-48a9-88ab-0e7dc39614b7",
+   "cf051c05-2dd0-42a2-9a7e-6f95dc3b3e47",
+   "fc0a8a22-c637-491e-8125-b90d56b08cad"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "e20eba9b-d047-47f2-b639-ce63c3f38555",
+  "company": "FAES FARMA SA",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of FAES FARMA SA in fiscal year 2025?",
+  "relevant": [
+   "1e75536d-8106-4812-9486-a58f3aa65eb3",
+   "57e42a25-3679-4f97-9ccb-50e320fcfe5d",
+   "7cc67281-da2e-43c4-bb7d-83f471ee6613",
+   "ea253dc7-8b95-4391-928f-82215c31dc67",
+   "f98ed3ba-51ea-4406-a13e-cfe1dde82ca6"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "ccc0440a-4676-438d-acec-35840d0a352c",
+  "company": "TALGO SA",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of TALGO SA in fiscal year 2025?",
+  "relevant": [
+   "2516be91-5a3a-4823-af02-c0b96f57754f",
+   "4614e16d-f4a6-42f6-95b1-73a839fd5f48",
+   "5f39dae7-4923-4f88-844d-a1c9bf005e41",
+   "6374997a-7f06-4338-9014-32d4e8480992"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "737f7025-de82-40c5-85cd-6261d0617492",
+  "company": "AMAG Austria Metall AG",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of AMAG Austria Metall AG in fiscal year 2025?",
+  "relevant": [
+   "45d008c8-5941-4de5-8779-3c0ebf925c53",
+   "51863e03-9ef4-4aa7-8bc1-3d57b04eea60",
+   "79ccf477-358e-4ae5-94cd-d1e4ebdf5dea",
+   "845c8705-ebc4-46d9-a423-b1e27a76336d",
+   "8d49d911-daf4-47d5-804b-c7d2817cb995",
+   "bdf67979-f8c2-4cc4-85e2-2d2ed54a85a8",
+   "c1af0d80-2d93-4f56-b8e0-4393c1e4ae15",
+   "d97e03ad-763a-4801-97fd-adb1e289f02d"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "099b8b91-bff9-462f-9a22-4bca76b9e625",
+  "company": "Salzgitter Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of Salzgitter Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "b0e92f96-c1f8-4c99-ba79-204cacf7c526",
+   "b3160c3a-b33b-44cd-b3f7-78f876d8dd87",
+   "b9864376-ab8e-40fd-b555-76b0a33e5b05",
+   "ec743076-36be-45e6-b19e-97b6b40bbafd"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "9490a43e-e3b4-4e6d-b94a-ef99d4406477",
+  "company": "IMI PLC",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of IMI PLC in fiscal year 2025?",
+  "relevant": [
+   "09ee69be-16c9-44a5-a3fe-a729af0047e9",
+   "1709185b-bc8e-4135-b1b0-01e9959e11f6",
+   "1dfc8f31-823d-47b4-af6e-e116f8fe5771",
+   "444ce9f2-3bec-49f5-94ec-916465f60e74",
+   "58eded7b-b4f3-4b93-8cf1-09c988eb8087",
+   "6b3e2bea-16e6-4228-89ab-8a9366149791",
+   "6fee3ab2-5781-46f5-a97d-900ecfe05849",
+   "70a226ff-609e-4c45-baec-66c3b7b7b47b",
+   "751a3af4-54b8-4c4f-9ca8-290fae1f4633",
+   "83c666c7-553e-455e-b96c-768cb6b50d08",
+   "d380297e-5203-4c9d-aad0-53ad53aaeefe"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "2bd268bb-f9e4-4f50-8d60-c7f003240065",
+  "company": "DHL AG",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of DHL AG in fiscal year 2025?",
+  "relevant": [
+   "12087f0f-7f29-4973-90e6-8c803e54e379",
+   "26c0f454-2995-4237-b7cc-8789c721ef9d",
+   "371b8426-8efe-452e-b786-1dda6136450a",
+   "685659c5-ed27-4a68-b968-c899cc4112c1",
+   "86fa6c29-728c-4eea-ba0d-4204f3503968",
+   "9bc29dc4-a43c-475d-bfe9-285abf6d6801",
+   "ad4b7d71-376a-47f2-99b5-3b430e64cf93",
+   "bc1feb2d-f857-4fc0-91d3-d89b9071cd8c",
+   "f32d7426-833b-4d93-9910-8894dd04957b"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "2da81d62-dc05-435d-a274-56e0c143176a",
+  "company": "SRV Yhti\u00f6t Oyj",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of SRV Yhti\u00f6t Oyj in fiscal year 2025?",
+  "relevant": [
+   "7fc3bbf6-bfc3-4353-8387-55b89720fb85",
+   "ea4d4571-ea93-41fa-a9c3-d8293a46f933"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "68cd0724-db1b-4e51-961c-adda8621e255",
+  "company": "HARBOES BRYGGERI A/S",
+  "fiscal_year": 2026,
+  "question": "What was the revenue of HARBOES BRYGGERI A/S in fiscal year 2026?",
+  "relevant": [
+   "022b5d58-ba9d-40b8-bf01-a47491fcaa76",
+   "1ece7843-2b42-4025-950f-d31065346db4",
+   "2a347a77-21a7-43c8-b166-5f9af40f479b",
+   "51165fed-9357-4a24-85da-4ff9fb038c94",
+   "6e5e5eab-867e-4d8f-a53d-d6e0c0920bd6",
+   "b9b0c1ac-5efc-4f8f-8710-1d240b2b8a40",
+   "cfb575e3-2be1-488f-9e69-9fd4343441d4",
+   "dab56463-cb68-4313-94db-c7aac54cd369"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "9063618d-4357-45a6-b508-117ae90c6759",
+  "company": "DSV A/S",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of DSV A/S in fiscal year 2025?",
+  "relevant": [
+   "0d60dc65-6db2-427a-96cb-fb987b38d9c9",
+   "14244f0c-84df-450c-ad32-ccbf6ee2859d",
+   "3840aea0-4c58-43bf-9e74-90a0cc1da94b",
+   "41df9819-2301-4da0-a351-234db1bf9bc1",
+   "44b59a88-92cf-4eb0-803c-4a4c245284d8",
+   "73f58279-df65-4a60-9d00-0f01d25c1d8e",
+   "8280f013-90e1-4a98-8e00-b8cf49b1e0d1",
+   "8dc264db-2a83-4a11-9df7-255be4c21bfb",
+   "b65ad082-fd51-4ed2-9620-f3cc1709c252",
+   "d7e2e4ab-5010-4393-90ec-d3cdd16ee9be"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "b8d6a382-73f0-4d39-9584-4e50c5ba4817",
+  "company": "Verkkokauppa.com Oyj",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of Verkkokauppa.com Oyj in fiscal year 2025?",
+  "relevant": [
+   "95bf12ff-c75b-44cb-a0bb-d315ff997a7a",
+   "fe8d6e2e-e4cb-4660-a9e5-efe1ac10cafa"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "5df9a986-60d0-4afd-8c1b-0910e70d8f51",
+  "company": "Mercedes-Benz Group AG",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of Mercedes-Benz Group AG in fiscal year 2025?",
+  "relevant": [
+   "23ca1d21-5269-4894-abc5-e771eff8bae0",
+   "3f9e4304-4430-4301-b247-9242dc91b4db",
+   "4a0864bf-66b7-4f61-8c8c-74de0f827f8c",
+   "5d04310d-41ea-45e1-bdf7-aafbf43aa137",
+   "7a996881-2640-4dd6-8b70-78fabe4349b2",
+   "7eebfa79-0fa9-4c60-b4d2-dad08c61b2bc",
+   "80b6b869-f044-4f77-b1c3-00e07ee2fc32",
+   "94b5ae1c-721c-44b0-82de-3a5fbc954e31",
+   "957e1a4c-2639-4e8f-abce-1ffe2c80faa4",
+   "a0adf8d8-c1bd-4d82-a55e-e21d9508efb7",
+   "c927219f-3ac4-499a-8073-38e9bc2b3526",
+   "d68d3f6d-294f-4f76-b8e5-d8702fbbd3b2",
+   "e226289c-c9c2-4018-8ebd-618e0af58f08",
+   "f4ff14d9-1efe-449e-9c08-f70a8921e63e"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "3794a02d-0c7d-4e1b-929e-810db18008c2",
+  "company": "Evotec SE",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of Evotec SE in fiscal year 2025?",
+  "relevant": [
+   "057a0e12-deee-4ff6-a30e-0353a4590a80",
+   "43e99c02-4070-4f8f-8c81-38c466181919",
+   "47eeb2e1-1608-4497-a0c8-d81b9eb9d99a",
+   "6876d9a7-cd27-4956-8307-dac7cf60a814",
+   "6d7dd78b-9f8f-44b7-9e7d-023b20ec6205",
+   "7a7ed96f-389d-4b78-aa8c-59b0934b0ba6",
+   "8708c02f-0781-45f7-9d20-bc5cf3bb767d",
+   "c5ce5dee-2007-409a-84c2-e29af2ac745d",
+   "d0f0e343-d314-480c-96fd-49417a722a74",
+   "d996bdcc-37dc-4321-b763-16e8bd093314"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "1e8ab957-efb4-4a89-a021-5e236dd4d1c5",
+  "company": "SOLAR A/S",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of SOLAR A/S in fiscal year 2025?",
+  "relevant": [
+   "39ea8a5b-cec5-4854-a228-d1271dc18cd4",
+   "600c46ae-c452-4954-83c6-185f9a58d935",
+   "68b5fe1b-eda1-4581-881d-d45fcdc24de4",
+   "81d1614b-bc38-4b55-b24c-6e7ac8025bc9",
+   "9237740e-6c50-4037-b72c-2961dbea1a4c",
+   "b4747df8-ecc3-4af7-bbfc-eb109eac61cf",
+   "d604a77c-b1b2-4e61-a97a-b6434ca75350",
+   "f5031eae-f761-4567-9326-e51ddc89aa3c"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "b15b90ac-d4bc-4c54-afcb-c0ba6b0025fd",
+  "company": "RATIONAL Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of RATIONAL Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "1a241de5-1e9c-46b1-b356-cc0ed8957dc8",
+   "278480bf-e7bc-4ae2-84e7-3c53b9852483",
+   "316acd17-3b7e-4094-a5d0-74cd6b35e041",
+   "323136b5-2605-47a0-8309-95a4c4ba56fd",
+   "34350bd9-96ad-44d2-86a9-b5c2897ff5e7",
+   "54c19515-cde2-43a3-ac21-784cad42b9ad",
+   "6ec0cc93-6170-4c63-9471-51ca10464283",
+   "b76ae8a9-8bc8-47a4-a1f4-b4e81510ab85",
+   "b9c3ef53-aa06-4483-acab-616b2e5712a0",
+   "d468240c-a226-4ee0-b50f-12628a07ff3b",
+   "d4fe54d8-9f26-48bf-bb48-5ffe58016b5a",
+   "efaaf283-2c6a-4555-8fe5-126462175ec8",
+   "f83c76c0-5135-420f-8a9a-9f55f3b04a36"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "5958f951-0d73-479d-b04f-07670d91198d",
+  "company": "KELAG-K\u00e4rntner Elektrizit\u00e4ts-Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of KELAG-K\u00e4rntner Elektrizit\u00e4ts-Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "6cc16e41-b4b2-41fe-91e8-0d5e8244bf2c",
+   "788ce9bd-9bc8-47c3-bbb3-df18689b09cc",
+   "de09af42-442f-4ff3-9352-86cd6d38ff29"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "6b1b7437-35dd-4c4f-b4ee-ab371f858550",
+  "company": "Continental Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of Continental Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "3464ebf2-73df-43b8-97d1-21ea7e587d04",
+   "3564df5d-9fde-486f-8e52-46de38bc9be1",
+   "4d1efe9a-6f32-4138-abde-1bdf8bf0b3a9",
+   "67e15c85-ccc2-4365-9907-ee473a7c0a17",
+   "7831e167-c9db-4852-8d8c-cf4d2d72b464",
+   "7b7b01fc-5a66-4410-9e23-4f1f51f00f81",
+   "9ffeb336-930c-4f59-8930-88c5dc023043",
+   "b3bb3a97-f78b-45ba-b51f-57a77902ee52",
+   "b6f88a8c-6461-4b9e-9525-3f660d8dbef1",
+   "c654a070-8f28-4135-a9b4-e5c8b9bdf421",
+   "eba8f519-2783-498d-b203-56d642a69c97"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "6d1f22d7-4126-4273-a4a2-348ff647cb09",
+  "company": "S IMMO AG",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of S IMMO AG in fiscal year 2025?",
+  "relevant": [
+   "0cb548d4-18ad-4146-8bf1-e83d714d30cd"
+  ]
+ },
+ {
+  "item": "revenue",
+  "company_id": "ecbe071b-b538-4506-9241-3a82485c9226",
+  "company": "KRONES Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the revenue of KRONES Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "017643a7-9fcb-4e69-9a6a-377e06cbdd35",
+   "3d8086f1-2529-475b-b3c3-bf877f1fccd9",
+   "4c53d2fb-3434-46a3-9c4b-3a0e4ccc2f8e",
+   "c5144d78-1399-4f70-9814-354ce0c5f3e5",
+   "ce1a7102-0a52-426d-b064-72b3d38dfa17",
+   "e02a79c6-72db-450e-9af5-81b7a13a0ff5"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "3a9f210b-f278-4bda-a7f5-2ba72bc70ee7",
+  "company": "PETROL, Slovenska energetska dru\u017eba, d.d., Ljubljana",
+  "fiscal_year": 2025,
+  "question": "What was the net income of PETROL, Slovenska energetska dru\u017eba, d.d., Ljubljana in fiscal year 2025?",
+  "relevant": [
+   "2fef0500-b0e8-4e2d-8920-2fc199ca434f",
+   "b02db041-10ec-4028-9269-2894a6c2682e"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "0b8ddc5f-ba5d-4c3b-b8f2-d7796546c0ed",
+  "company": "ENDESA SA",
+  "fiscal_year": 2025,
+  "question": "What was the net income of ENDESA SA in fiscal year 2025?",
+  "relevant": [
+   "0bc03f89-c717-4c4e-86c9-694e8eddde19",
+   "a8cb2389-64ef-4b28-98b8-a3f2e33d12ba",
+   "bb90af8d-893f-4098-bf81-ab2d7ff945ad",
+   "cdf4b952-aa5a-4de1-8e67-9c9c555edbce"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "3a6764f6-c304-43a5-b043-95b3fd0f3443",
+  "company": "Sampo Oyj",
+  "fiscal_year": 2025,
+  "question": "What was the net income of Sampo Oyj in fiscal year 2025?",
+  "relevant": [
+   "5d9fae26-ce2c-4bff-9110-2a77493da72b",
+   "62c8579d-d27c-4921-915c-b29af6507d99",
+   "9e3bd9fd-20be-41d3-b299-ddc2963223f4",
+   "a3ed68bd-0d9a-489f-a20c-8730997a85b0",
+   "a88b6536-d8f9-4a4c-8134-09ef029c48f9",
+   "db31d538-18e7-4201-8c9d-0fb1f09a31ea"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "483b75c2-c4c4-46a1-8cd6-cf7b3057a004",
+  "company": "Raiffeisen-Landesbank Steiermark AG",
+  "fiscal_year": 2025,
+  "question": "What was the net income of Raiffeisen-Landesbank Steiermark AG in fiscal year 2025?",
+  "relevant": [
+   "1078f226-0413-4ac9-9dbc-c951fe33a074",
+   "62b0fc05-b40d-49d3-88f6-eac337d6a4e7",
+   "ac29c9f1-164e-4c61-8e04-15f441b1afde",
+   "cface042-6f23-4fe5-b682-6a42a22b2d22"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "2bd268bb-f9e4-4f50-8d60-c7f003240065",
+  "company": "DHL AG",
+  "fiscal_year": 2025,
+  "question": "What was the net income of DHL AG in fiscal year 2025?",
+  "relevant": [
+   "12087f0f-7f29-4973-90e6-8c803e54e379",
+   "26c0f454-2995-4237-b7cc-8789c721ef9d",
+   "437a1ebe-e89a-48db-bcaf-03113e84af77",
+   "60d34b46-82e0-455a-be44-435596283912",
+   "775b158b-795b-4ed4-8e89-2f465e18c66e",
+   "883fe71a-03d5-4e88-afe7-b792b3a6f65a"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "4d3fb4be-3553-469c-abb6-47a6e28df9e9",
+  "company": "CIE AUTOMOTIVE SA",
+  "fiscal_year": 2025,
+  "question": "What was the net income of CIE AUTOMOTIVE SA in fiscal year 2025?",
+  "relevant": [
+   "c3ab922a-5bfa-4556-99a3-9c33df99e529",
+   "fac96f8c-3e44-4850-9c8d-6906c19175cb"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "8b485b6f-c93a-443b-a972-e7d9bdc54488",
+  "company": "VIOHALCO",
+  "fiscal_year": 2025,
+  "question": "What was the net income of VIOHALCO in fiscal year 2025?",
+  "relevant": [
+   "062a605d-16f0-41c6-849e-48620baef206",
+   "1e9c4dc1-7546-4130-bfc9-00e6101278a2",
+   "3e742f5e-2f81-492e-b55a-325c621355c6",
+   "491fabf9-b558-4de0-96b4-03a402ff16ce",
+   "6fe0e0ca-3140-4786-bde2-bba495f20566",
+   "f51b36fe-bb21-4555-91e1-5e784654473b"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "09bb64a3-13b5-48eb-98af-65413366e4ac",
+  "company": "Nemetschek SE",
+  "fiscal_year": 2025,
+  "question": "What was the net income of Nemetschek SE in fiscal year 2025?",
+  "relevant": [
+   "3bd8ce50-4e9c-4c2a-82d5-bc03145905a8",
+   "950a4fb1-9770-4d15-8064-a3d38a9617cc"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "c008b178-43a2-4d2c-9927-229ae2d0024f",
+  "company": "CENERGY HOLDINGS",
+  "fiscal_year": 2025,
+  "question": "What was the net income of CENERGY HOLDINGS in fiscal year 2025?",
+  "relevant": [
+   "1c145d31-82be-4916-9d02-ade4e7ca72ea",
+   "585a7f1b-01d9-4038-8264-c58e55a6e297",
+   "5fe9fb0a-1372-405c-924d-92515cf42f95",
+   "6f42df3a-3f34-4f50-9112-752e3c15a424",
+   "9f6fd383-f6d9-4fcf-b140-0421af9a1597",
+   "ccb718d2-295e-4a5e-81bd-e3a4983f0685"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "dbc8d395-8d95-4f3c-acd5-11a017a8397d",
+  "company": "Bayer Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the net income of Bayer Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "26e76600-94b9-4fd5-9958-220f5119926e",
+   "2dc8cc82-53c9-4ec8-b8b9-3fed16ceb1d8",
+   "f7fbd978-8bd6-48c6-b5b9-4d8e1cce9280"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "ecbe071b-b538-4506-9241-3a82485c9226",
+  "company": "KRONES Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the net income of KRONES Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "3a5cb696-d81e-47f3-9a9f-23901aa7d4db",
+   "80eb8f88-cfb2-4e5a-9903-0981499e3b96"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "84e610a2-fbce-4a88-b812-6ae5ece843f2",
+  "company": "Allianz SE",
+  "fiscal_year": 2025,
+  "question": "What was the net income of Allianz SE in fiscal year 2025?",
+  "relevant": [
+   "28312189-d221-4b80-839b-4b2dedc3caec",
+   "28e2737a-f742-4622-8b6a-84def2f62d57",
+   "68026391-a02e-429e-acc7-b1255f9885d1",
+   "a27fb1be-e071-4aba-a052-aaf88fb77801",
+   "b095fb3e-e806-4263-8ce8-0d73ec1b4d9b",
+   "ebee9722-bf22-4bcb-b07d-4171ddf4f991"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "f2da6785-a2d8-4156-95c1-e65efae355f5",
+  "company": "PIERER Mobility AG",
+  "fiscal_year": 2025,
+  "question": "What was the net income of PIERER Mobility AG in fiscal year 2025?",
+  "relevant": [
+   "42226118-9f18-4b3b-9340-f5df32336b1f",
+   "e1bf5a3e-ae98-466e-b284-6b33d00a0212"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "01e71d76-9238-4458-8b7e-d4c50d2b5c2d",
+  "company": "Bechtle Aktiengesellschaft",
+  "fiscal_year": 2024,
+  "question": "What was the net income of Bechtle Aktiengesellschaft in fiscal year 2024?",
+  "relevant": [
+   "375ebdb3-7e0d-4833-bc47-3e031f81dac8",
+   "5c60e50c-7c8c-4a2c-84f6-683de7803cfe",
+   "714ad7ea-f520-4d4a-a6bc-75c6125c93fe",
+   "73062881-d932-4ce7-9770-c77d219d4bee",
+   "e3877470-2274-455c-b012-9e06e2571db3",
+   "f398888c-6c8e-4e40-8f9d-899c438966e1"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "ccc0440a-4676-438d-acec-35840d0a352c",
+  "company": "TALGO SA",
+  "fiscal_year": 2025,
+  "question": "What was the net income of TALGO SA in fiscal year 2025?",
+  "relevant": [
+   "6374997a-7f06-4338-9014-32d4e8480992",
+   "d1c42d3b-b990-42ea-8140-c253c03b4f80"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "bea799fb-bbe6-4274-9f3b-2a5db3e587a7",
+  "company": "NEINOR HOMES SA",
+  "fiscal_year": 2025,
+  "question": "What was the net income of NEINOR HOMES SA in fiscal year 2025?",
+  "relevant": [
+   "01d56137-ccdd-495b-b874-0c2a9ddb7dab",
+   "19198dbc-64fe-447a-8873-91edca89312c",
+   "6bb05f7a-59a8-49d9-9181-29da7ebb14c0",
+   "7de8a77b-4221-4d38-9802-c1fa66f57228"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "b2d03120-70c7-41a9-a9d5-56c64a893f4b",
+  "company": "KWS SAAT SE & Co. KGaA",
+  "fiscal_year": 2026,
+  "question": "What was the net income of KWS SAAT SE & Co. KGaA in fiscal year 2026?",
+  "relevant": [
+   "3400ba9c-e99a-4fb8-8922-5ec1ff234e27",
+   "ada9f1d2-24fb-4bb1-b34f-d6c665409944",
+   "c07dbf7c-8097-4fa2-b4dd-42c902efed56",
+   "e5ed6b59-7a34-488b-b4bc-1d9cc98690fc",
+   "fe680f87-3f2b-445b-ab5f-9ad11b314532"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "43abbd6c-06ce-449e-baec-155b83bc4d93",
+  "company": "BKS Bank AG",
+  "fiscal_year": 2025,
+  "question": "What was the net income of BKS Bank AG in fiscal year 2025?",
+  "relevant": [
+   "be3261a6-abff-41ba-8410-605f53193b55",
+   "dd21d15a-0003-4646-8701-70ffb44a6f92",
+   "f503c249-45dd-4d37-8cb5-f4491f0fdab1"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "77a675b4-a366-48c0-9a70-58e3063a193e",
+  "company": "JENOPTIK Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the net income of JENOPTIK Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "6178bf8b-c648-4a3a-9887-54139257b911",
+   "9ff4913c-d02b-4299-9885-99dbbdac65f8"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "2bf29682-b7ac-40d3-8383-f5554844fff8",
+  "company": "Oberbank AG",
+  "fiscal_year": 2025,
+  "question": "What was the net income of Oberbank AG in fiscal year 2025?",
+  "relevant": [
+   "182c707b-8fe4-4d9e-987d-ab1b4189519f",
+   "20837310-8b4f-4b8a-b4ec-0e7afb361f28",
+   "76160354-879d-489e-ae90-9391220d1eec",
+   "76baca30-4929-4ae8-9115-efbeef61b1a2",
+   "775950a2-7d51-43b9-b0a9-d70b6870df8c"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "e9a3e0bc-6866-484e-a9e4-73b030aac7e4",
+  "company": "CAIXABANK SA",
+  "fiscal_year": 2025,
+  "question": "What was the net income of CAIXABANK SA in fiscal year 2025?",
+  "relevant": [
+   "00583f79-f294-406d-9ca1-372ac5b6dd62",
+   "217a1f00-891f-41d3-8f2a-195254943710",
+   "441e6ccf-033c-4a6a-befc-2022e060074b",
+   "8e970676-b5b2-4a01-a7ff-40c0e79f5f30"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "2dde6dc5-8628-4fe9-ab93-509ba5ddd580",
+  "company": "Siemens Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the net income of Siemens Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "0617b101-def9-424f-8257-2869a29446e1",
+   "75f2d363-d48b-4f7c-836a-891309745a1f",
+   "778a8c3c-c82f-49be-9b55-632c3727198c",
+   "897310be-7ed7-41bb-851b-49c36baee35b",
+   "d5c13c11-febd-44c2-8440-3e401721e4f7",
+   "e5e73a0f-8da4-41b8-953d-3e4efaa05037",
+   "edeeae3a-b261-4df0-9942-5b472961133c",
+   "f938aea5-36d3-4f7b-bd9b-b77a1ab5176d"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "f97b0dd4-2213-4737-99a0-cb00a917dd8d",
+  "company": "TRATON SE",
+  "fiscal_year": 2025,
+  "question": "What was the net income of TRATON SE in fiscal year 2025?",
+  "relevant": [
+   "1396437e-69aa-431b-a53a-0c8c9234f801",
+   "23cb2389-a95d-4c9a-8e30-5ad6fe085d14",
+   "7d7d192a-573e-474b-bb11-82097f5726ba",
+   "f8394335-dfb3-49c0-9962-3b340b1e2b9f"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "6d1f22d7-4126-4273-a4a2-348ff647cb09",
+  "company": "S IMMO AG",
+  "fiscal_year": 2025,
+  "question": "What was the net income of S IMMO AG in fiscal year 2025?",
+  "relevant": [
+   "0cb548d4-18ad-4146-8bf1-e83d714d30cd",
+   "32667f34-12b0-465a-8da6-de219ad6298f",
+   "c0d30379-1afd-458a-9dd9-098e9130437f"
+  ]
+ },
+ {
+  "item": "net_income",
+  "company_id": "179b3d7f-3d82-49f1-8505-0a48c52d632e",
+  "company": "Fresenius SE & Co. KGaA",
+  "fiscal_year": 2025,
+  "question": "What was the net income of Fresenius SE & Co. KGaA in fiscal year 2025?",
+  "relevant": [
+   "8aa1df46-2ce7-40dd-a61d-808bc2399124",
+   "9898a5e7-182d-4071-bed0-3667b9429134",
+   "ed5ef91b-6b64-445d-b41c-765d2993c472"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "c7e67ad0-0c14-4ae5-85a2-2a9f840a93d2",
+  "company": "Nordex SE",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of Nordex SE in fiscal year 2025?",
+  "relevant": [
+   "e275314c-7ade-4d12-9382-11db1bc39335"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "0f74a8fa-59d0-443e-80bb-e4bfdcb5bc40",
+  "company": "Deutsche B\u00f6rse Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of Deutsche B\u00f6rse Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "0f782750-f70f-4737-bc2d-6193d1ddce34",
+   "20d19d8f-326c-4154-8408-af0659c980b9",
+   "85e19bd1-6c33-461f-b0c7-931efd0df61e",
+   "fef9fbd3-e9af-455e-a290-2b989cb7628d"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "b1dbf76d-e15c-4c28-a2be-c78900489523",
+  "company": "CBRAIN A/S",
+  "fiscal_year": 2026,
+  "question": "What was the total assets of CBRAIN A/S in fiscal year 2026?",
+  "relevant": [
+   "0a4579cb-9838-496e-ba4a-76d7be5f7bde",
+   "2a20abfb-d5e2-47f7-84fa-6ffb60d6ffc3"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "eb6ee705-4f63-40a6-ac83-6075007fb392",
+  "company": "D\u00fcrr Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of D\u00fcrr Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "2a435c9e-38e9-4db2-ad9b-de2e53a320dc",
+   "2dde7252-603c-4078-a223-6972719fce9a",
+   "45b28262-df77-4416-951e-5b5616630081",
+   "fb290b99-9a28-438f-ba21-97a32b891b6f"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "b36b6ac2-06fe-403b-87c6-3e7ea4a51b31",
+  "company": "DEUTSCHE TELEKOM AG",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of DEUTSCHE TELEKOM AG in fiscal year 2025?",
+  "relevant": [
+   "1f5e0575-614f-49c6-899d-a8937b501ff3",
+   "26a6ebce-4dfc-4009-a289-17e19c72b84f",
+   "610452f1-ce64-40f1-9540-bd030bd9aa22",
+   "c36658c3-3329-42ed-bc67-d95255c88dce",
+   "d83cf4b3-4490-4de8-b4b5-97756c8857ab"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "5df9a986-60d0-4afd-8c1b-0910e70d8f51",
+  "company": "Mercedes-Benz Group AG",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of Mercedes-Benz Group AG in fiscal year 2025?",
+  "relevant": [
+   "1724c801-0334-4beb-9a42-e198a04e6c31",
+   "28c556af-bb05-425a-a827-73737fa6db6d",
+   "4e266a42-e211-4c0c-ac21-fcdbda4876d8",
+   "66615c5f-bceb-4a9e-8bd0-036e4fa31035",
+   "c316fd3b-4d8f-4ab8-b360-d4c63c4872fc",
+   "f6b0b57c-30a7-4165-8f44-5d473c19c913"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "44476487-48d7-4ab1-8b76-9f6284e51744",
+  "company": "GYLDENDAL A/S",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of GYLDENDAL A/S in fiscal year 2025?",
+  "relevant": [
+   "56fb579f-774b-4ae6-9332-f3b9e8f745d6",
+   "af9b4511-dd59-4f7f-a56d-7e08d6cd9a2e"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "4ea885ac-8850-4d74-8605-81711d599d56",
+  "company": "Sif Holding N.V.",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of Sif Holding N.V. in fiscal year 2025?",
+  "relevant": [
+   "2ea9dbe0-4f04-40c1-badf-9390b4f8588c",
+   "e6898289-3c70-4846-bc7c-04bdf1823212"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "f1135003-3c11-4e6e-907a-6f6cbdb4e5c5",
+  "company": "FOMENTO DE CONSTRUCCIONES Y CONTRATAS S.A.",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of FOMENTO DE CONSTRUCCIONES Y CONTRATAS S.A. in fiscal year 2025?",
+  "relevant": [
+   "25c34c71-2eee-4981-ae58-c7d28c102c6a",
+   "de5ef2d2-8948-4358-ba19-0debb5c6d675",
+   "e7110d13-dddd-478b-bff6-35b7334c29e1"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "2c5148d1-1734-4a04-aca6-9dd1dac8c22c",
+  "company": "DEMANT A/S",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of DEMANT A/S in fiscal year 2025?",
+  "relevant": [
+   "795490f7-e008-4e01-b2a3-238f2418705e",
+   "876d3543-61d9-4d37-8420-6ddead1d7899",
+   "8f368f92-6860-4542-88a7-d1b1a07780c7",
+   "c0336f22-2056-4175-92f5-ab786190f0f6",
+   "e2a8169a-4fb5-48bb-9d39-b11e4fc75842"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "fcfe12b1-fa7d-4fc0-8021-c311ba9cbc32",
+  "company": "CELLNEX TELECOM SA",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of CELLNEX TELECOM SA in fiscal year 2025?",
+  "relevant": [
+   "68f5869c-896b-439c-a573-e01b8b7fa5c4",
+   "70a39ec0-e722-4ca6-bc4f-dfe289e2d6b0",
+   "a99750c8-db30-423e-9a77-2a9e5fe6a94d",
+   "efdcb7f8-659e-4ddc-abe3-fa975b61e9f3"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "3bcd5ec5-5e63-4ee6-b845-01ea0a7b6343",
+  "company": "SW Umwelttechnik Stoiser & Wolschner AG",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of SW Umwelttechnik Stoiser & Wolschner AG in fiscal year 2025?",
+  "relevant": [
+   "45445882-4d67-494c-9336-403f43cfe860",
+   "5cd11675-1d47-4eed-b17a-50555bce9a39",
+   "64014ea6-2d87-4ccc-933e-bc74c24bd676"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "ecbe071b-b538-4506-9241-3a82485c9226",
+  "company": "KRONES Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of KRONES Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "5d18e950-9037-4dbb-b36e-5dff3ac73801",
+   "888ec687-e774-43a5-8148-18f1f89415ed",
+   "cfff90b2-8f0b-4ff0-983e-ba2fbd198153",
+   "e9daef4e-09a0-4f9d-b11c-fe86443b2682"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "276f7d00-5a8d-44ee-8cff-8e40802d5de6",
+  "company": "CTS Eventim AG & Co. KGaA",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of CTS Eventim AG & Co. KGaA in fiscal year 2025?",
+  "relevant": [
+   "372d3382-bc8a-43b9-934f-807958dd98fc",
+   "619ee399-fbfd-4f29-9b0a-ce07b9b735a3",
+   "7b5f3485-1317-4873-a00a-3ae805996bd9",
+   "9a1c018f-03a6-4839-856f-c48f59d5a6a7"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "0b8ddc5f-ba5d-4c3b-b8f2-d7796546c0ed",
+  "company": "ENDESA SA",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of ENDESA SA in fiscal year 2025?",
+  "relevant": [
+   "0f9310e9-f27f-4e2b-be61-79afa6934800",
+   "39b5a3b4-7012-4dfb-9d93-88e7003fc556",
+   "59a7dc31-3768-431b-8b23-800c277913fc",
+   "8cd09fb5-1266-4b5a-8182-25d18288b3cf",
+   "a9b12a83-6d83-44d7-8404-a118cb76aa57"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "8b485b6f-c93a-443b-a972-e7d9bdc54488",
+  "company": "VIOHALCO",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of VIOHALCO in fiscal year 2025?",
+  "relevant": [
+   "11754b96-aa33-432f-b560-6b58827f3aa5",
+   "18433bc3-1a84-4e31-883d-7c4a1bcc1f63",
+   "3e742f5e-2f81-492e-b55a-325c621355c6",
+   "6fe0e0ca-3140-4786-bde2-bba495f20566",
+   "71434dc5-9ab7-4bd7-ab5d-c3343d8da883",
+   "868823dd-acb0-4c4d-a936-e98dc870cbc3"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "bf3ffc23-2ea8-4f67-ab5b-4d8175928cc3",
+  "company": "ROBLON AKTIESELSKAB",
+  "fiscal_year": 2026,
+  "question": "What was the total assets of ROBLON AKTIESELSKAB in fiscal year 2026?",
+  "relevant": [
+   "0ae29d20-9055-4a43-a30e-0b9f9066d6b9"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "5ddc91f3-8413-4cac-84f0-94a42d66d6af",
+  "company": "COLUMBUS A/S",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of COLUMBUS A/S in fiscal year 2025?",
+  "relevant": [
+   "ba6b7312-7b24-4e76-91eb-28f54e64dcb3"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "30caacc9-9442-44f0-95a9-b5b8651df0dc",
+  "company": "INDRA SISTEMAS, S.A.",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of INDRA SISTEMAS, S.A. in fiscal year 2025?",
+  "relevant": [
+   "3886b81f-3085-4e41-8ebc-be5a57222ff2",
+   "cd5d23f1-1947-48f5-adef-8907f15213e5",
+   "f05adf51-2c61-45a5-837d-11d34e5d7240"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "f97b0dd4-2213-4737-99a0-cb00a917dd8d",
+  "company": "TRATON SE",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of TRATON SE in fiscal year 2025?",
+  "relevant": [
+   "03e1c252-9578-4522-8b09-70245484f4bf",
+   "0505f3dc-d8aa-40bb-afbf-c4429a3fb8a0",
+   "074df344-96ee-4526-8b75-9761c01291d4",
+   "3a0f4163-220d-44da-8767-908627975902"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "4591500b-2ce2-4ecf-9566-db1edcff022f",
+  "company": "PATRIZIA SE",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of PATRIZIA SE in fiscal year 2025?",
+  "relevant": [
+   "0984c969-e02f-437e-9db7-4d15239474b6",
+   "26749bc9-5f74-4cc1-aa36-10a3fa8e52d4",
+   "5a57f79a-b551-4a8f-bd94-3b237985b4ec",
+   "600a1bdc-f8fe-4dc9-838a-b6d2d6be8d8a",
+   "c1924854-0306-4391-87cf-db95b5bd9c64"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "c008b178-43a2-4d2c-9927-229ae2d0024f",
+  "company": "CENERGY HOLDINGS",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of CENERGY HOLDINGS in fiscal year 2025?",
+  "relevant": [
+   "14ec89bd-eea1-4d86-bdea-50bbfe9fb0c5",
+   "40d31251-aba6-4bef-8f7b-a76a625b25f3",
+   "5fe9fb0a-1372-405c-924d-92515cf42f95",
+   "79ca8d47-79aa-4ad4-a958-40b05252fcf8",
+   "9f6fd383-f6d9-4fcf-b140-0421af9a1597",
+   "d6ac98dd-a8f6-4ba2-a39d-23670ca8fb09"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "0babd9fc-7cc8-4da6-a046-ed5ba1ae3719",
+  "company": "ENEL - SPA",
+  "fiscal_year": 2024,
+  "question": "What was the total assets of ENEL - SPA in fiscal year 2024?",
+  "relevant": [
+   "189d7df4-d344-46c2-87ba-cdaa15ce1170",
+   "72431963-0b73-448b-b295-a19a7c0bee6c"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "32604edc-893d-400d-911f-5a179f7cdca4",
+  "company": "AUDAX RENOVABLES S.A.",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of AUDAX RENOVABLES S.A. in fiscal year 2025?",
+  "relevant": [
+   "cbb9b7c2-22d6-4942-accc-105c5f5e5610",
+   "fc8bc5fe-c10b-4edc-bc32-e93d745a6313"
+  ]
+ },
+ {
+  "item": "total_assets",
+  "company_id": "5630be92-76ac-4591-b9c9-ebf577802709",
+  "company": "Bayerische Motoren Werke Aktiengesellschaft",
+  "fiscal_year": 2025,
+  "question": "What was the total assets of Bayerische Motoren Werke Aktiengesellschaft in fiscal year 2025?",
+  "relevant": [
+   "5a09a1d7-7e9e-4521-abb4-4f655dd8302d",
+   "60d83b21-287f-45d3-bef9-b8d3f750e651",
+   "84df8a00-c374-48d6-bf59-f327f88a29e9",
+   "dc12148c-8f49-41f9-aad1-dbe0e3ad0397",
+   "e463aee8-2fb6-47f8-b3b6-ea76010b5044",
+   "fffbc276-6ac6-42a5-b1b4-195806a60dce"
+  ]
+ }
+]

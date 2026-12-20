@@ -1,0 +1,27 @@
+{
+ "id": "beiersdorf-2025",
+ "company": "Beiersdorf Aktiengesellschaft",
+ "slug": "beiersdorf",
+ "country": "DE",
+ "report_fy": 2025,
+ "layout": "pdf-text-en",
+ "source": {
+  "filing_url": "https://reports.beiersdorf.com/annual-report/2025/_assets/downloads/entire-beiersdorf-ar25.pdf",
+  "text_storage_key": "markdown/pdf/e72f6184b8bd6c03d3dfd4630b5ff43413a34f19988dc26472c2a1290242b61a-v0.2.md",
+  "converter": "pdfium-text",
+  "text_sha256": "b1c0c5891feaf0db75bc9c8537f4bea954a672d55a23e3d9b5b54f11744f93fa",
+  "pages": {
+   "IS": [
+    233
+   ],
+   "BS": [
+    235
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "233": "Consolidated Financial Statements1\nIncome Statement\n(in € million)\nNote 2024 2025\nSales 01 9,850 9,852\nCost of goods sold 02 -4,090 -4,166\nGross profit 5,760 5,686\nMarketing and selling expenses 03 -3,461 -3,454\nResearch and development expenses 04 -354 -365\nGeneral and administrative expenses 05 -605 -593\nOther operating income 06 457 442\nOther operating expenses 07 -503 -396\nOperating result (EBIT) 1,294 1,320\nInterest income 08 72 57\nInterest expense 08 -45 -24\nNet pension result 08 -10 -10\nOther financial result 08 15 5\nFinancial result 08 32 28\nProfit before tax 1,326 1,348\nIncome taxes 09 -398 -393\nProfit after tax 928 955\nOf which attributable to\n– Equity holders of Beiersdorf AG 912 939\n– Non-controlling interests 16 16\nBasic/diluted earnings per share (in €) 10 4.05 4.25\nANNUAL REPORT 2025\nTo our Shareholders Combined Management Report Consolidated Financial Statements Additional Information\n233\n1\n Due to the choice of numerical format (in € million), there may be deviations from the amounts actually posted or rounding\ndifferences in the calculation of subtotals and final totals. In addition, the percentage changes relate to values in € thousand.",
+  "235": "Balance Sheet\n(in € million)\nAssets Note Dec. 31, 2024 Dec. 31, 2025\nIntangible assets 11 888 822\nProperty, plant, and equipment 12 2,719 2,845\nNon-current securities 16 2,466 1,845\nOther non-current financial assets 15 151 210\nInvestments accounted for using the equity method 15 12 10\nOther non-current assets 15 9 48\nDeferred tax assets 09 325 317\nNon-current assets 6,570 6,097\nInventories 13 1,612 1,609\nTrade receivables 14 1,792 1,910\nOther current financial assets 15 137 117\nIncome tax receivables 09 250 303\nOther current assets 15 282 260\nCurrent securities 16 1,159 1,260\nCash and cash equivalents 17 1,207 1,200\nNon-current assets and disposal groups held for sale 15 2 2\nCurrent assets 6,441 6,661\n 13,011 12,758\nEquity and liabilities Note Dec. 31, 2024 Dec. 31, 2025\nShare capital 19 248 243\nAdditional paid-in capital 22 47 47\nRetained earnings 23 8,508 8,839\nAccumulated other comprehensive income 24 -328 -528\nEquity attributable to equity holders of Beiersdorf AG 8,475 8,601\nNon-controlling interests 25 20 17\nEquity 8,495 8,618\nProvisions for pensions and other post-employment benefits 27 328 163\nOther non-current provisions 28 205 128\nNon-current financial liabilities 29 152 117\nOther non-current liabilities 28 — 36\nDeferred tax liabilities 09 135 187\nNon-current liabilities 820 631\nOther current provisions 28 599 546\nIncome tax liabilities 09 195 167\nTrade payables 29 2,571 2,484\nOther current financial liabilities 29 200 164\nOther current liabilities 29 131 148\nCurrent liabilities 3,696 3,509\n 13,011 12,758\nANNUAL REPORT 2025\nTo our Shareholders Combined Management Report Consolidated Financial Statements Additional Information\n235"
+ }
+}

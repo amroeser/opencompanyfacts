@@ -1,0 +1,35 @@
+% German PDF path with the counts of the development instance on 8 November 2026 (app/financials_pdf/pages.json,
+% financial_values; script paper/tools/measure.py).
+\begin{tikzpicture}[
+    font=\footnotesize,
+    every node/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+    box/.style={draw=black!55, rounded corners=2pt, align=center, inner sep=3pt, minimum height=9mm, fill=white, line width=0.5pt},
+    stage/.style={box, text width=26mm},
+    gate/.style={diamond, aspect=1.7, draw=ofaccent, line width=0.9pt, fill=ofaccent!7, align=center, inner sep=1pt, text width=22mm},
+    ok/.style={box, draw=ofaccent, line width=0.9pt, text width=30mm},
+    no/.style={box, fill=black!5, text width=30mm},
+    arr/.style={-{Stealth[length=1.7mm]}, draw=black!55, line width=0.5pt},
+    cnt/.style={font=\scriptsize, text=black!65, fill=white, inner sep=1pt},
+  ]
+  \node[stage] (in)  at (0, 0) {\textbf{79} annual-report\\PDFs from issuer\\websites};
+  \node[stage] (txt) at (3.4, 0) {text with\\page markers};
+  \node[stage] (loc) at (6.8, 0) {\textbf{locator}\\[-1pt]{\scriptsize scores pages for}\\[-2pt]{\scriptsize statement vocabulary}};
+  \node[stage] (col) at (10.4, 0) {\textbf{column parser}\\[-1pt]{\scriptsize line items, years,}\\[-2pt]{\scriptsize units}};
+  \node[gate] (g)   at (14.1, 0) {acceptance\\gate};
+  \node[ok]   (acc) at (18.3, 1.2) {\textbf{accepted: 40}\\[-1pt]{\scriptsize values stored with}\\[-2pt]{\scriptsize their page}};
+  \node[no]   (rej) at (18.3,-1.2) {\textbf{rejected: 13}\\[-1pt]{\scriptsize 5 implausible, 3 balance}\\[-2pt]{\scriptsize check not computable,}\\[-2pt]{\scriptsize 3 no values, 2 other}};
+  \node[box, dashed, text width=26mm, text=black!70] (man) at (6.8,-1.9) {\textbf{27} page maps\\[-1pt]{\scriptsize set by hand}};
+
+  \draw[arr] (in) -- (txt);
+  \draw[arr] (txt) -- (loc);
+  \draw[arr] (loc) -- node[cnt, above=2pt] {53 maps} (col);
+  \draw[arr] (man.east) -| (col.south);
+  \draw[arr] (col) -- (g);
+  \draw[arr] (g.north) |- (acc.west);
+  \draw[arr] (g.south) |- (rej.west);
+
+  \node[font=\scriptsize, align=center, text=black!70] at (14.1,-2.25) {%
+    balance sheet balances within 0.5\,\%;\\income statement yields values;\\equity $\le$ total assets;\\total assets $\ge$ 5\,\% of revenue};
+  \node[font=\scriptsize, align=center, text=ofaccent] at (18.3, 2.75) {%
+    with the hand-set maps: 63 reports,\\58 companies; 121 of 121\\total-assets values balance};
+\end{tikzpicture}

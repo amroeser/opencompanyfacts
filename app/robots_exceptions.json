@@ -1,0 +1,68 @@
+{
+ "exceptions": [
+  {
+   "host": "api.bls.gov",
+   "path": "/publicAPI/",
+   "status": "documented_api",
+   "reason": "Public Data API of the US Bureau of Labor Statistics, made for programs; robots.txt says 'Disallow: /' for every crawler",
+   "terms": "https://www.bls.gov/developers/termsOfService.htm",
+   "checked": "2026-12-03"
+  },
+  {
+   "host": "api.imf.org",
+   "path": "/external/sdmx/",
+   "status": "documented_api",
+   "reason": "SDMX API of the IMF, made for programs; robots.txt answered HTTP 502 on the day of the check",
+   "terms": "https://data.imf.org/en/Resource-Pages/IMF-API",
+   "checked": "2026-12-03"
+  },
+  {
+   "host": "filings.xbrl.org",
+   "path": "/",
+   "status": "decided",
+   "reason": "Public JSON API and report packages, documented by the operator of the site; the only source of ESEF filings here (ADR-0003). robots.txt disallows /api/, *.zip, *.xbri, *.json and *.gz under the heading 'Bulk data' and allows /indexes/. The operator of this instance decided on 2026-12-03 to keep using the documented API",
+   "terms": "https://filings.xbrl.org/docs/api",
+   "checked": "2026-12-03"
+  },
+  {
+   "host": "api.twelvedata.com",
+   "path": "/",
+   "status": "documented_api",
+   "reason": "Keyed API under the operator's own contract; robots.txt says 'Disallow: /'",
+   "terms": "https://twelvedata.com/terms",
+   "checked": "2026-12-03"
+  },
+  {
+   "host": "oauth.reddit.com",
+   "path": "/",
+   "status": "documented_api",
+   "reason": "Keyed OAuth API, only with the operator's own credentials; robots.txt says 'Disallow: /'",
+   "terms": "https://redditinc.com/policies/data-api-terms",
+   "checked": "2026-12-03"
+  },
+  {
+   "host": "www.reddit.com",
+   "path": "/api/v1/access_token",
+   "status": "documented_api",
+   "reason": "Token address of the Reddit OAuth API; only with the operator's own credentials",
+   "terms": "https://redditinc.com/policies/data-api-terms",
+   "checked": "2026-12-03"
+  },
+  {
+   "host": "query1.finance.yahoo.com",
+   "path": "/",
+   "status": "decision_pending",
+   "reason": "Unofficial addresses used by the opt-in library yfinance (PRICES_PROVIDER=yfinance); robots.txt says 'Disallow: /'. The library does not use httpx, so this entry documents the conflict only",
+   "terms": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+   "checked": "2026-12-03"
+  },
+  {
+   "host": "query2.finance.yahoo.com",
+   "path": "/",
+   "status": "decision_pending",
+   "reason": "As query1.finance.yahoo.com",
+   "terms": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+   "checked": "2026-12-03"
+  }
+ ]
+}

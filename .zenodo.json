@@ -1,0 +1,25 @@
+{
+  "title": "Open Company Facts open data: standardised filings, XBRL facts and financials from public regulatory sources",
+  "upload_type": "dataset",
+  "description": "Snapshot of the Open Company Facts open-data export: companies, filings metadata, filing texts and passages, XBRL facts, standardised point-in-time financials with provenance and quality flags, ownership data from SEC datasets and regulatory metadata. Only data whose source terms allow redistribution is included (see sources.csv, LICENSE.txt and release.json in the deposit). Prices, news headlines and other restricted data are excluded.",
+  "creators": [
+    {
+      "name": "Open Company Facts contributors"
+    }
+  ],
+  "license": "other-open",
+  "access_right": "open",
+  "keywords": [
+    "financial reporting",
+    "ESEF",
+    "XBRL",
+    "SEC EDGAR",
+    "annual reports",
+    "research data",
+    "open data"
+  ],
+  "related_identifiers": [],
+  "notes": "Data licence varies per source (US public domain, CC0, CC BY 4.0, filings.xbrl.org terms); see sources.csv. Software: AGPL-3.0-only, client libraries Apache-2.0 (CITATION.cff).",
+  "version": "opencompanyfacts-data-2026-11-07-fc8d58c8dc",
+  "publication_date": "2026-11-07"
+}

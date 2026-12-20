@@ -1,0 +1,29 @@
+{
+ "id": "airbus-se-2025",
+ "company": "AIRBUS SE",
+ "slug": "airbus-se",
+ "country": "NL",
+ "report_fy": 2025,
+ "layout": "pdf-text-en",
+ "source": {
+  "filing_url": "https://www.airbus.com/sites/g/files/jlcbta136/files/2026-02/airbus_fy_2025_financial_statements_1.pdf",
+  "text_storage_key": "markdown/pdf/32f9ff276df00fa20fc44d8337c046624b68b3c4ceb406be93e95c1eb167dc3a-v0.2.md",
+  "converter": "pdfium-text",
+  "text_sha256": "2aa2818c3f248feb7013eef3522e83bbc3eba3d3d85a786e68799535881bb441",
+  "pages": {
+   "IS": [
+    4
+   ],
+   "BS": [
+    6,
+    7
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "4": "1.\nAirbus SE\nIFRS Consolidated Financial Statements\nAirbus SE – IFRS Consolidated Income Statement\nfor the years ended 31 December 2025 and 2024\n(in € million) Note 2025 2024\nRevenue 12 73,420 69,230\nCost of sales (62,453) (58,555)\nGross margin 12 10,967 10,675\nSelling expenses (856) (877)\nAdministrative expenses (1,722) (1,744)\nResearch and development expenses 13 (3,153) (3,250)\nOther income 14 979 303\nOther expenses 14 (488) (197)\nShare of profit from investments accounted for under the equity method 15 305 350\nOther income from investments 15 50 44\nProfit before financial result and income taxes 6,082 5,304\nInterest income 16 710 802\nInterest expense 16 (770) (900)\nOther financial result 16 328 219\nTotal financial result 16 268 121\nIncome taxes 17 (1,390) (1,347)\nProfit for the period 4,960 4,078\nAttributable to:\nEquity owners of the parent (Net Income) 5,221 4,232\nNon-controlling interests (261) (154)\nEarnings per share € €\nBasic 18 6.61 5.36\nDiluted 18 6.60 5.35\nThe accompanying notes are an integral part of these Consolidated Financial Statements (IFRS).\nAIRBUS - FINANCIAL STATEMENTS 2025 - 3",
+  "6": "Airbus SE – IFRS Consolidated Statement of Financial Position\nfor the years ended 31 December 2025 and 2024\n(in € million) Note 2025 2024\nAssets\nNon-current assets\nIntangible assets 19 16,847 17,179\nProperty, plant and equipment 20 20,893 19,112\nInvestment property 68 35\nInvestments accounted for under the equity method 9 2,360 2,433\nOther investments and other long-term financial assets 21 5,470 5,077\nNon-current contract assets 22 17 61\nNon-current other financial assets 25 1,070 697\nNon-current other assets 26 2,762 2,650\nDeferred tax assets 17 1,808 3,505\nNon-current securities 36 9,997 9,032\nTotal non-current assets 61,292 59,781\nCurrent assets\nInventories 23 41,676 37,745\nTrade receivables 22 5,454 5,293\nCurrent portion of other long-term financial assets 21 734 897\nCurrent contract assets 22 1,639 1,474\nCurrent other financial assets 25 2,557 2,004\nCurrent other assets 26 3,760 3,463\nCurrent tax assets 543 663\nCurrent securities 36 3,093 2,829\nCash and cash equivalents 36 14,128 15,003\nTotal current assets 73,584 69,371\nAssets and disposal group of assets classified as held for sale 8 63 61\nTotal assets 134,939 129,213\nAIRBUS - FINANCIAL STATEMENTS 2025 - 5",
+  "7": "(in € million) Note 2025 2024\nEquity and liabilities\nEquity attributable to owners of the parent\nCapital stock 793 793\nShare premium 4,002 4,002\nRetained earnings 22,334 18,687\nOther components of equity (70) (3,286)\nTreasury shares (955) (590)\nTotal equity attributable to owners of the parent 26,104 19,606\nNon-controlling interests 80 90\nTotal equity 34 26,184 19,696\nLiabilities\nNon-current liabilities\nNon-current provisions 24 3,976 4,630\nLong-term financing liabilities 36 9,063 10,355\nNon-current contract liabilities 22 26,484 25,572\nNon-current other financial liabilities 25 4,809 7,576\nNon-current other liabilities 26 477 463\nDeferred tax liabilities 17 428 271\nNon-current deferred income 7 27\nTotal non-current liabilities 45,244 48,894\nCurrent liabilities\nCurrent provisions 24 4,369 4,307\nShort-term financing liabilities 36 5,186 3,924\nTrade liabilities 22 15,878 13,791\nCurrent contract liabilities 22 32,112 30,136\nCurrent other financial liabilities 25 1,000 3,050\nCurrent other liabilities 26 4,223 4,022\nCurrent tax liabilities 133 593\nCurrent deferred income 528 725\nTotal current liabilities 63,429 60,548\nDisposal group of liabilities classified as held for sale 8 82 75\nTotal liabilities 108,755 109,517\nTotal equity and liabilities 134,939 129,213\nThe accompanying notes are an integral part of these Consolidated Financial Statements (IFRS).\nAIRBUS - FINANCIAL STATEMENTS 2025 - 6"
+ }
+}

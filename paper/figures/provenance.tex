@@ -1,0 +1,32 @@
+% One value traced end to end: the explained ratio in the web app, the cited page of the annual report, and the stored
+% record the API and MCP tools return. Screenshots: paper/tools/make_figure_shots.mjs (Siemens AG, fiscal year 2025).
+\begin{tikzpicture}[
+    font=\footnotesize,
+    shot/.style={inner sep=0pt, draw=black!35, line width=0.5pt},
+    num/.style={circle, fill=ofaccent, text=white, font=\scriptsize\bfseries, inner sep=1.2pt},
+    lab/.style={font=\scriptsize, text=black!75, align=left, anchor=north west},
+    arr/.style={-{Stealth[length=2mm]}, draw=ofaccent, line width=0.9pt},
+  ]
+  \node[shot, anchor=north west] (a) at (0,0) {\includegraphics[width=52mm]{figures/shots/prov-explain.png}};
+  \node[shot, anchor=north west] (b) at (67mm,0) {\includegraphics[width=82mm]{figures/shots/prov-page.png}};
+  \node[draw=black!35, fill=black!3, rounded corners=2pt, anchor=north west, align=left, inner sep=4pt,
+        font=\scriptsize\ttfamily, text width=74mm] (c) at (71mm,-58mm) {%
+    "revenue": \{"value": 78914000000.0,\\
+    \ \ "method": "pdf\_table", "page": 43,\\
+    \ \ "concept": "ifrs-full:Revenue",\\
+    \ \ "filing\_id": "baad7ade-\ldots", "qc\_flags": []\}};
+
+  \node[num] at ([shift={(2.5mm,-2.5mm)}]a.north west) {1};
+  \node[num] at ([shift={(2.5mm,-2.5mm)}]b.north west) {2};
+  \node[num] at ([shift={(-0.5mm,0.5mm)}]c.north west) {3};
+
+  \draw[arr] ([yshift=-12mm]a.east) to[out=0, in=180] node[below=1mm, font=\scriptsize, text=black!70, align=center] {link to\\page 43} ([yshift=-8mm]b.west);
+  \draw[arr] ([xshift=-7mm]b.south east) -- ([xshift=-7mm]b.south east |- c.north);
+
+  \node[lab, text width=52mm] at ([yshift=-1.5mm]a.south west) {%
+    \textbf{Explain this number:} gross margin, its formula, and each input with its value, report and page.};
+  \node[lab, text width=60mm] at ([shift={(0mm,-1.5mm)}]b.south west) {%
+    \textbf{Source:} page 43 of the PDF annual report, opened at the statement, the label highlighted.};
+  \node[lab, text width=74mm] at ([yshift=-1.2mm]c.south west) {%
+    \textbf{Stored record} returned by the API and the MCP tools: method, page and IFRS concept.};
+\end{tikzpicture}

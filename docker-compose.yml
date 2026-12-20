@@ -1,0 +1,196 @@
+# Open Company Facts stack: Postgres 16 + pgvector, API, worker (scheduled ingest), web.
+#
+#   docker compose up -d db                 # database only (host-run API/web, the dev setup)
+#   docker compose --profile app up -d      # everything in containers
+#
+# Ports bind to 127.0.0.1 only. Override with API_PORT / WEB_PORT / DB_PORT (e.g. when the dev servers
+# already use 8765 and 3000: `API_PORT=18765 WEB_PORT=13000 docker compose --profile app up -d`).
+# Files (originals, Markdown, exports) live in DATA_DIR (default ./data); a second stack needs its own DATA_DIR.
+# Secrets: dev defaults only. For any shared deployment set POSTGRES_PASSWORD in a .env file.
+
+x-api-env: &api-env
+  DATABASE_URL: postgresql://opencompanyfacts:${POSTGRES_PASSWORD:-opencompanyfacts-dev}@db:5432/opencompanyfacts?gssencmode=disable
+  # SEC EDGAR requires a declared contact; the US ingest refuses to run while this is empty
+  SEC_USER_AGENT: ${SEC_USER_AGENT:-}
+  # where the browser loads sandboxed originals (the sandbox service below, on its own origin)
+  SANDBOX_ORIGIN: ${PUBLIC_SANDBOX_URL:-http://localhost:${SANDBOX_PORT:-8766}}
+  # where links in API and MCP results point (the web service below)
+  OPENCOMPANYFACTS_WEB: ${PUBLIC_WEB_URL:-http://localhost:${WEB_PORT:-3000}}
+  WEB_BASE_URL: ${PUBLIC_WEB_URL:-http://localhost:${WEB_PORT:-3000}}
+  # fundamentals digest (app/digest): links in messages point at the public API; e-mail and Telegram stay off while unset
+  DIGEST_API_URL: ${PUBLIC_API_URL:-http://localhost:${API_PORT:-8765}}
+  DIGEST_SECRET: ${DIGEST_SECRET:-}
+  DIGEST_SMTP_HOST: ${DIGEST_SMTP_HOST:-}
+  DIGEST_SMTP_PORT: ${DIGEST_SMTP_PORT:-}
+  DIGEST_SMTP_USER: ${DIGEST_SMTP_USER:-}
+  DIGEST_SMTP_PASSWORD: ${DIGEST_SMTP_PASSWORD:-}
+  DIGEST_SMTP_FROM: ${DIGEST_SMTP_FROM:-}
+  DIGEST_SMTP_TLS: ${DIGEST_SMTP_TLS:-}
+  DIGEST_TELEGRAM_BOT_TOKEN: ${DIGEST_TELEGRAM_BOT_TOKEN:-}
+  # onnxruntime threads for embeddings (app/embed.py): 2 without spin-waiting did the same vectors with a third of the
+  # CPU-seconds of the old one-thread-per-core default on a shared host
+  EMBED_THREADS: ${EMBED_THREADS:-2}
+  # model files in the data volume: a recreated container no longer downloads the 240 MB model again
+  FASTEMBED_CACHE_PATH: /srv/app/data/.cache/fastembed
+  # the "Claude Code (subscription)" AI provider (app/ai/claude_code.py): set 1 on an instance you run for yourself; the CLI is in the image
+  OPENCOMPANYFACTS_ALLOW_CLAUDE_CODE: ${OPENCOMPANYFACTS_ALLOW_CLAUDE_CODE:-}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: opencompanyfacts
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-opencompanyfacts-dev}   # dev default only
+      POSTGRES_DB: opencompanyfacts
+    ports:
+      - "127.0.0.1:${DB_PORT:-54329}:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      # first start only: schema + reference seed. Later changes come from app/migrations via the `migrate` service.
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/0001_schema.sql:ro
+      - ./app/seed.sql:/docker-entrypoint-initdb.d/0002_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opencompanyfacts"]
+      interval: 30s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s   # fast while starting, then every 30 s instead of every 2 s
+    # Postgres itself needs ~0.2 GB (128 MB shared_buffers + backends); the rest of what docker stats shows for it is the
+    # kernel page cache of the 10 GB database, which the cgroup keeps as long as nothing caps it. The cap only makes the
+    # kernel drop cached pages earlier; DB_MEM_LIMIT=0 removes it.
+    mem_limit: ${DB_MEM_LIMIT:-1536m}
+
+  migrate:
+    profiles: ["app"]
+    env_file: [{ path: .env, required: false }]   # settings from .env (keys, AI, limits); `environment` wins
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    image: opencompanyfacts-api:dev
+    command: ["python", "-m", "app.worker", "migrate"]
+    environment: *api-env
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    profiles: ["app"]
+    env_file: [{ path: .env, required: false }]   # settings from .env (keys, AI, limits); `environment` wins
+    image: opencompanyfacts-api:dev
+    environment:
+      <<: *api-env
+      DB_STATEMENT_TIMEOUT_MS: "60000"   # a request fails after 60 s instead of hanging behind a lock (app/db.py)
+      # the query-embedding model (~0.6 GB) leaves the API process after 10 idle minutes; reloading takes ~1-2 s
+      EMBED_IDLE_UNLOAD_S: ${EMBED_IDLE_UNLOAD_S:-600}
+    ports:
+      - "127.0.0.1:${API_PORT:-8765}:8765"
+    volumes:
+      - ${DATA_DIR:-./data}:/srv/app/data
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  # original filings (third-party HTML) render only here: a separate origin with CSP sandbox, no scripts (app/sandbox.py).
+  # In production give it its own host name (SANDBOX_ORIGIN), never a path on the API or web host.
+  sandbox:
+    profiles: ["app"]
+    env_file: [{ path: .env, required: false }]   # settings from .env (keys, AI, limits); `environment` wins
+    image: opencompanyfacts-api:dev
+    command: ["python", "-m", "uvicorn", "app.sandbox:app", "--host", "0.0.0.0", "--port", "8766", "--proxy-headers"]
+    environment:
+      <<: *api-env
+      SANDBOX_FRAME_ANCESTORS: ${PUBLIC_WEB_URL:-http://localhost:${WEB_PORT:-3000}}
+    ports:
+      - "127.0.0.1:${SANDBOX_PORT:-8766}:8766"
+    volumes:
+      - ${DATA_DIR:-./data}:/srv/app/data:ro
+    healthcheck:
+      # the image's probe targets the API port 8765; the sandbox listens on 8766
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8766"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  worker:
+    profiles: ["app"]
+    env_file: [{ path: .env, required: false }]   # settings from .env (keys, AI, limits); `environment` wins
+    image: opencompanyfacts-api:dev
+    command: ["python", "-m", "app.worker"]
+    environment:
+      <<: *api-env
+      # the MCP tool canary (app.mcp_canary, daily) runs the tools here; they read the REST API of the api service
+      OPENCOMPANYFACTS_API: http://api:8765
+    volumes:
+      - ${DATA_DIR:-./data}:/srv/app/data
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      # the worker is alive if it can reach the database (a TCP connect from bash: a Python probe cost ~0.45 CPU-s)
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/db/5432"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Optional: pages that build their lists with JavaScript (app/jsrender). Not started with the stack and not running
+  # between jobs: one run renders the pages the static jobs asked for (rendered_pages), stores the DOM and exits.
+  # Start it from the host's scheduler, e.g. nightly before the issuer-notice job (01:20):
+  #   docker compose --profile jsrender run --rm jsrender
+  # and set JSRENDER=1 in .env so the worker's jobs ask for and read renderings. Without it nothing changes.
+  jsrender:
+    profiles: ["jsrender"]
+    env_file: [{ path: .env, required: false }]
+    build: { context: ., dockerfile: docker/jsrender.Dockerfile }
+    image: opencompanyfacts-jsrender:dev
+    command: ["python", "-m", "app.jsrender", "--max-minutes", "60"]
+    environment:
+      <<: *api-env
+      JSRENDER: "1"
+    volumes:
+      - ${DATA_DIR:-./data}:/srv/app/data
+    # one page at a time: the headless shell needs ~120-250 MiB; the cap protects the host if a page misbehaves
+    mem_limit: ${JSRENDER_MEM_LIMIT:-1g}
+    cpus: ${JSRENDER_CPUS:-1.0}
+    restart: "no"
+
+  # Optional: PDF reports (app/report_pdf). A small parent waits for the database (LISTEN, no polling); Chromium and the
+  # report code run in a child only while reports are made and leave the memory two minutes after the last one.
+  #   docker compose --profile report up -d report
+  report:
+    profiles: ["report"]
+    env_file: [{ path: .env, required: false }]
+    build: { context: ., dockerfile: docker/jsrender.Dockerfile }
+    image: opencompanyfacts-jsrender:dev      # the same image as jsrender: no second browser on disk
+    command: ["python", "-m", "app.report_pdf", "serve"]
+    environment:
+      <<: *api-env
+      REPORT_IDLE_S: ${REPORT_IDLE_S:-120}
+    volumes:
+      - ${DATA_DIR:-./data}:/srv/app/data
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/db/5432"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    mem_limit: ${REPORT_MEM_LIMIT:-1g}
+    cpus: ${REPORT_CPUS:-2.0}
+    restart: unless-stopped
+
+  web:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        # the API address as the browser sees it (baked into the client bundle)
+        VITE_API_URL: ${PUBLIC_API_URL:-http://localhost:${API_PORT:-8765}}
+    image: opencompanyfacts-web:dev
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  dbdata:

@@ -1,0 +1,29 @@
+{
+ "id": "aroundtown-sa-2025",
+ "company": "Aroundtown SA",
+ "slug": "aroundtown-sa",
+ "country": "LU",
+ "report_fy": 2025,
+ "layout": "pdf-text-en",
+ "source": {
+  "filing_url": "https://www.aroundtown.de/aroundtown.de/Data_Objects/Downloads/Financial_Reports/FY_2025_Financials/AT_FY_2025_Report.pdf",
+  "text_storage_key": "markdown/pdf/e99e0a7f99768d76950de4cf415ecad96da610084b686ac0a9497db34d4a6bf4-v0.2.md",
+  "converter": "pdfium-text",
+  "text_sha256": "cc28aee82844edc20c409870f93c343d4a9935b1ad86905e643fae757917d69b",
+  "pages": {
+   "IS": [
+    206
+   ],
+   "BS": [
+    208,
+    209
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "206": "The accompanying notes form an integral part of these consolidated financial statements 205AROUNDTOWN SA Consolidated Financial Statements\nYear ended December 31,\nNote\n2025 2024\nin € millions\nRevenue 6 1,543.1 1,542.3\nProperty revaluations and capital gains (losses) 7 385.6 (125.4)\nShare of profit (loss) from investment in equity-accounted investees 16 15.1 (42.5)\nProperty operating expenses 8 (549.0) (550.2)\nAdministrative and other expenses 9 (65.4) (65.7)\nOperating profit 1,329.4 758.5\nImpairment of goodwill 14 (239.0) (46.0)\nFinance expenses 10 (243.0) (235.2)\nOther financial results 10 (49.1) (31.0)\nProfit before tax 798.3 446.3\nCurrent tax expenses 11.2 (129.1) (124.5)\nDeferred tax income (expenses) 11.4 458.7 (12.5)\nProfit for the year 1,127.9 309.3\nProfit attributable to:\nOwners of the Company 665.0 52.9\nPerpetual notes investors 206.5 203.4\nNon-controlling interests 256.4 53.0\nProfit for the year 1,127.9 309.3\nNet earnings per share attributable to the owners of the Company (in €)\nBasic earnings per share 12.1 0.61 0.05\nDiluted earnings per share 12.2 0.61 0.05\nConsolidated statement of profit or loss",
+  "208": "The accompanying notes form an integral part of these consolidated financial statements 207AROUNDTOWN SA Consolidated Financial Statements\nAs at December 31,\n2025 2024\nNote in € millions\nASSETS\nInvestment property 13 24,916.0 24,375.3\nGoodwill and intangible assets 14 879.9 1,119.6\nInvestment in equity-accounted investees 16 1,035.9 925.7\nProperty and equipment 15 171.1 209.3\nAdvance payments and deposits 87.8 85.9\nDerivative financial assets 25.4.1 72.3 82.0\nLong term financial investments and other assets 17 870.4 1,161.8\nDeferred tax assets 11.4 51.7 60.6\nNon-current assets 28,085.1 28,020.2\nCash and cash equivalents 25.3.2 3,617.6 3,128.4\nShort-term deposits 60.5 81.2\nFinancial assets at fair value through profit or loss 25.1 351.5 431.3\nTrade and other receivables 18 848.6 1,035.1\nDerivative financial assets 25.4.1 50.9 220.3\nAssets held for sale 13.2.2 676.4 703.4\nCurrent assets 5,605.5 5,599.7\nTotal assets 33,690.6 33,619.9\nConsolidated statement of financial position",
+  "209": "The accompanying notes form an integral part of these consolidated financial statements 208AROUNDTOWN SA Consolidated Financial Statements\nAs at December 31,\n2025 2024\nNote in € millions\nEQUITY\nShare capital 19.1.1 15.4 15.4\nTreasury shares 19.1.2 (2,889.0) (2,891.0)\nRetained earnings and other reserves 10,878.7 10,505.8\nEquity attributable to the owners of the Company 8,005.1 7,630.2\nEquity attributable to perpetual notes investors 19.2.1 3,946.5 4,540.6\nEquity attributable to the owners of the Company and perpetual notes investors 11,951.6 12,170.8\nNon-controlling interests 19.3.1 3,070.2 2,838.9\nTotal equity 15,021.8 15,009.7\nLIABILITIES\nStraight bonds 21.3 10,819.3 10,629.0\nLoans and borrowings 21.1 2,351.0 2,134.1\nDerivative financial liabilities 25.4.1 411.3 256.9\nLong term financial liabilities and other payables 22 523.1 543.9\nDeferred tax liabilities 11.4 1,577.3 2,098.0\nNon-current liabilities 15,682.0 15,661.9\nCurrent portion of straight bonds 21.3 1,602.7 1,381.9\nCurrent portion of loans and borrowings and loan redemptions 21.1 178.2 310.5\nTrade and other payables 24 790.1 689.4\nTax payable 99.9 98.0\nProvisions for other liabilities and accrued expenses 217.6 234.4\nDerivative financial liabilities 25.4.1 56.3 142.1\nLiabilities associated with assets held for sale 13.2.2 42.0 92.0\nCurrent liabilities 2,986.8 2,948.3\nTotal liabilities 18,668.8 18,610.2\nTotal equity and liabilities 33,690.6 33,619.9\nThe Board of Directors of Aroundtown SA authorized these consolidated financial statements for issuance on March 4, 2026\nFrank Roseen\nExecutive Director\nJelena Afxentiou\nExecutive Director\nConsolidated statement of financial position (continued)"
+ }
+}

@@ -1,0 +1,257 @@
+sic_prefix,oics_code,note
+0100,CE.EG.FOD.AGR,"Agricultural production, crops"
+01,CE.EG.FOD.AGR,Agricultural production
+02,CE.EG.FOD.AGR,Livestock
+08,MA.PK.FOR.WOD,Forestry
+09,CE.EG.FOD.AGR,Fishing
+1000,MA.MM.IMT.NMM,Metal mining (unspecified metal): industrial minerals as nearest class
+1040,MA.MM.PRE.GLD,Gold and silver ores
+1090,MA.MM.IMT.BAT,Misc. metal ores
+1220,EN.OG.FUE.COA,Coal mining
+122,EN.OG.FUE.COA,Bituminous coal
+12,EN.OG.FUE.COA,Coal mining
+1311,EN.OG.OGP.EXP,Crude petroleum & natural gas
+1381,EN.OS.OFS.DRL,Drilling oil & gas wells
+1382,EN.OS.OFS.WSE,Oil & gas field exploration services
+1389,EN.OS.OFS.WSE,Oil & gas field services NEC
+13,EN.OG.OGP.EXP,Oil and gas extraction
+14,MA.MM.IMT.NMM,Mining & quarrying of non-metallic minerals
+1520,RE.DS.DEV.RSD,"General building contractors, residential"
+1531,RE.DS.DEV.RSD,Operative builders (homebuilders)
+15,IN.EQ.BLD.ENG,Building construction
+16,IN.EQ.BLD.ENG,Heavy construction
+17,IN.EQ.BLD.ENG,Construction special trade contractors
+2011,CE.EG.FOD.PKG,Meat packing
+2015,CE.EG.FOD.PKG,Poultry processing
+2080,CE.EG.BEV.SFT,Beverages (unspecified): non-alcoholic as default
+2082,CE.EG.BEV.ALC,Malt beverages
+2084,CE.EG.BEV.ALC,"Wines, brandy"
+2085,CE.EG.BEV.ALC,Distilled spirits
+2086,CE.EG.BEV.SFT,Soft drinks
+20,CE.EG.FOD.PKG,Food and kindred products
+21,CE.EG.TOB.TBN,Tobacco products
+22,CL.GD.APR.TEX,Textile mill products
+2273,CL.GD.HOM.AHF,Carpets & rugs
+23,CL.GD.APR.AFW,Apparel
+24,MA.PK.FOR.WOD,Lumber and wood products
+25,CL.GD.HOM.AHF,Furniture and fixtures
+2650,MA.PK.PCK.PCK,Paperboard containers & boxes
+2670,MA.PK.PCK.PCK,Converted paper & paperboard products
+26,MA.PK.FOR.PAP,Paper and allied products
+2711,CM.MC.MED.PBL,Newspapers
+27,CM.MC.MED.PBL,Printing and publishing
+2810,MA.CH.SAC.IGS,Industrial inorganic chemicals (incl. industrial gases)
+2813,MA.CH.SAC.IGS,Industrial gases
+2820,MA.CH.BLK.BLK,Plastics materials & resins
+2821,MA.CH.BLK.BLK,"Plastic materials, synthetic resins"
+2834,HC.PH.PHA.RXB,Pharmaceutical preparations
+2835,HC.MT.MDV.DIA,In vitro diagnostics
+2836,HC.PH.BIO.CMB,Biological products
+283,HC.PH.PHA.RXB,Drugs
+2840,CE.EG.HPP.HOU,"Soap, detergents, cleaning preparations"
+2844,CE.EG.HPP.PCR,"Perfumes, cosmetics"
+2851,MA.CH.SAC.PFC,Paints & coatings
+2860,MA.CH.BLK.BLK,Industrial organic chemicals
+2870,MA.CH.SAC.FER,Agricultural chemicals
+28,MA.CH.SAC.PFC,Chemicals and allied products
+2911,EN.OG.PAR.REF,Petroleum refining
+29,EN.OG.PAR.REF,Petroleum refining and related
+3011,CL.GD.AUT.APT,Tires
+3021,CL.GD.APR.AFW,Rubber & plastics footwear
+30,MA.CH.SAC.PFC,Rubber and misc. plastics products
+31,CL.GD.APR.AFW,Leather and leather products
+3241,MA.CN.CEM.CEM,Cement
+32,MA.CN.CEM.CEM,"Stone, clay, glass and concrete products"
+3312,MA.MM.STL.STL,Steel works
+331,MA.MM.STL.STL,Steel
+3334,MA.MM.IMT.ALU,Primary aluminum
+3341,MA.MM.IMT.ALU,Secondary smelting nonferrous
+3350,MA.MM.IMT.ALU,"Rolling, drawing nonferrous metals"
+3357,IN.EQ.ELE.ELP,Drawing & insulating of nonferrous wire
+33,MA.MM.STL.STL,Primary metal industries
+3411,MA.PK.PCK.PCK,Metal cans
+3420,CL.GD.HOM.AHF,"Cutlery, handtools, hardware"
+3430,IN.EQ.BLD.BCP,Heating equipment and plumbing fixtures
+34,IN.EQ.MCH.IMC,Fabricated metal products
+3510,IN.EQ.ELE.PWR,Engines & turbines
+3523,IN.EQ.MCH.HVY,Farm machinery
+3530,IN.EQ.MCH.HVY,"Construction, mining & materials handling machinery"
+3531,IN.EQ.MCH.HVY,Construction machinery
+3533,EN.OS.OFS.WSE,Oil & gas field machinery
+3559,IN.EQ.MCH.IMC,Special industry machinery NEC
+3560,IN.EQ.MCH.IMC,General industrial machinery
+3561,IN.EQ.MCH.IMC,Pumps
+3570,TC.HW.DVC.PCS,Computer & office equipment
+3571,TC.HW.DVC.PCS,Electronic computers
+3572,TC.HW.DVC.PCS,Computer storage devices
+3576,TC.HW.DVC.NTE,Computer communications equipment
+3577,TC.HW.DVC.PCS,Computer peripheral equipment
+3585,IN.EQ.BLD.BCP,Air-conditioning & refrigeration equipment
+3590,IN.EQ.MCH.IMC,Misc. industrial machinery
+35,IN.EQ.MCH.IMC,Industrial machinery and equipment
+3600,IN.EQ.ELE.ELP,Electronic & other electrical equipment
+3630,CL.GD.HOM.AHF,Household appliances
+3663,TC.HW.DVC.NTE,Radio & TV broadcasting & communications equipment
+3672,TC.HW.ELC.ECP,Printed circuit boards
+3674,TC.SC.SEM.CHP,Semiconductors & related devices
+3678,TC.HW.ELC.ECP,Electronic connectors
+3679,TC.HW.ELC.ECP,Electronic components NEC
+36,IN.EQ.ELE.ELP,Electronic and electrical equipment
+3711,CL.GD.AUT.OEM,Motor vehicles
+3714,CL.GD.AUT.APT,Motor vehicle parts
+3716,CL.GD.AUT.OEM,Motor homes
+3720,IN.EQ.AER.ACS,Aircraft & parts
+3721,IN.EQ.AER.ACS,Aircraft
+3724,IN.EQ.AER.ACS,Aircraft engines
+3728,IN.EQ.AER.ACS,Aircraft parts
+3730,IN.EQ.MCH.HVY,Ship & boat building
+3743,IN.EQ.MCH.HVY,Railroad equipment
+3760,IN.EQ.AER.DEF,Guided missiles & space vehicles
+37,CL.GD.AUT.OEM,Transportation equipment
+3812,IN.EQ.AER.DEF,"Search, detection, navigation, guidance systems"
+3822,IN.EQ.BLD.BCP,Environmental controls
+3823,TC.HW.ELC.EIN,Industrial instruments
+3827,TC.HW.ELC.EIN,Optical instruments
+3829,TC.HW.ELC.EIN,Measuring & controlling devices
+382,TC.HW.ELC.EIN,Measuring instruments
+3841,HC.MT.MDV.MEQ,Surgical & medical instruments
+3842,HC.MT.MDV.MSD,"Orthopedic, prosthetic & surgical supplies"
+3844,HC.MT.MDV.MEQ,X-ray apparatus
+3845,HC.MT.MDV.MEQ,Electromedical apparatus
+384,HC.MT.MDV.MEQ,Medical instruments
+38,TC.HW.ELC.EIN,Instruments and related products
+39,CL.GD.HOM.LEI,Misc. manufacturing
+4011,IN.TP.LOG.LND,Railroads
+40,IN.TP.LOG.LND,Railroad transportation
+41,IN.TP.LOG.PAX,Local and suburban transit
+4210,IN.TP.LOG.LND,Trucking & courier (no air)
+42,IN.TP.LOG.LND,Motor freight
+4400,IN.TP.SHP.CNT,Water transportation
+44,IN.TP.SHP.CNT,Water transportation
+4512,IN.TP.AIR.AIR,Scheduled air transportation
+4513,IN.TP.LOG.FWD,Air courier services
+45,IN.TP.AIR.AIR,Air transportation
+4610,EN.OG.PAR.PIP,Pipelines (no natural gas)
+46,EN.OG.PAR.PIP,Pipelines
+4700,IN.TP.LOG.FWD,Transportation services
+4731,IN.TP.LOG.FWD,Freight forwarding
+47,IN.TP.LOG.FWD,Transportation services
+4812,CM.TL.TEL.MOB,Radiotelephone communications
+4813,CM.TL.TEL.FXB,Telephone communications
+4832,CM.MC.MED.BCT,Radio broadcasting
+4833,CM.MC.MED.BCT,Television broadcasting
+4841,CM.MC.MED.BCT,Cable & pay television
+4899,CM.TL.TEL.FXB,Communications services NEC
+48,CM.TL.TEL.FXB,Communications
+4911,UT.UT.ELY.PGS,Electric services
+4922,EN.OG.PAR.PIP,Natural gas transmission
+4923,EN.OG.PAR.PIP,Natural gas transmission & distribution
+4924,UT.UT.GAS.GHN,Natural gas distribution
+4931,UT.UT.GAS.MSU,Electric & other services combined
+4932,UT.UT.GAS.MSU,Gas & other services combined
+4941,UT.UT.WAT.WAT,Water supply
+4953,IN.BS.OPS.ENV,Refuse systems
+4991,UT.UT.ELY.REN,Cogeneration & small power producers
+49,UT.UT.ELY.PGS,"Electric, gas and sanitary services"
+5000,IN.EQ.DST.IDS,Wholesale durable goods
+5010,CL.GD.AUT.APT,Wholesale motor vehicle parts
+5013,CL.GD.AUT.APT,Wholesale motor vehicle supplies
+5045,TC.HW.ELC.TDS,Wholesale computers & software
+5047,HC.CR.HSV.HDS,Wholesale medical equipment
+5051,IN.EQ.DST.IDS,Metals service centers
+5063,IN.EQ.DST.IDS,Wholesale electrical apparatus
+5065,TC.HW.ELC.TDS,Wholesale electronic parts
+5070,IN.EQ.DST.IDS,Wholesale hardware & plumbing
+5094,CL.GD.APR.LXG,Wholesale jewelry & watches
+5122,HC.CR.HSV.HDS,Wholesale drugs
+5140,CE.EV.EVR.WHS,Wholesale groceries
+5141,CE.EV.EVR.WHS,"Wholesale groceries, general line"
+5150,IN.EQ.DST.CMT,Wholesale farm product raw materials
+5171,EN.OG.PAR.REF,Petroleum bulk stations
+5172,EN.OG.PAR.REF,Petroleum products wholesale
+50,IN.EQ.DST.IDS,"Wholesale, durable goods"
+51,CE.EV.EVR.WHS,"Wholesale, non-durable goods"
+5200,CL.RT.STR.SPS,Building materials & garden retail
+5211,CL.RT.STR.SPS,Lumber & building materials dealers
+5311,CL.RT.STR.DPT,Department stores
+5331,CL.RT.STR.DPT,Variety stores
+5411,CE.EV.EVR.GRO,Grocery stores
+5500,CL.RT.STR.DLR,Auto dealers & gasoline stations
+5531,CL.RT.STR.SPS,Auto & home supply stores
+5651,CL.RT.STR.SPS,Family clothing stores
+5700,CL.RT.STR.SPS,Home furniture stores
+5731,CL.RT.STR.SPS,Consumer electronics stores
+5810,CL.SV.HSP.RST,Eating & drinking places
+5812,CL.SV.HSP.RST,Eating places
+5912,CL.RT.STR.SPS,Drug stores
+5940,CL.RT.STR.SPS,Misc. shopping goods stores
+5961,CL.RT.MKP.MKP,Catalog & mail-order houses (e-commerce)
+5990,CL.RT.STR.SPS,Retail stores NEC
+52,CL.RT.STR.SPS,Building materials retail
+53,CL.RT.STR.DPT,General merchandise stores
+54,CE.EV.EVR.GRO,Food stores
+55,CL.RT.STR.DLR,Automotive dealers
+56,CL.RT.STR.SPS,Apparel stores
+57,CL.RT.STR.SPS,Home furniture stores
+58,CL.SV.HSP.RST,Eating and drinking places
+59,CL.RT.STR.SPS,Misc. retail
+6021,FI.BK.BNK.UNV,National commercial banks
+6022,FI.BK.BNK.REG,State commercial banks
+6029,FI.BK.BNK.UNV,Commercial banks NEC
+60,FI.BK.BNK.UNV,Depository institutions
+6141,FI.BK.NBL.CSL,Personal credit institutions
+6153,FI.BK.NBL.CSL,Short-term business credit
+6162,FI.BK.NBL.MTG,Mortgage bankers
+6199,FI.BK.NBL.LEA,Finance services
+61,FI.BK.NBL.CSL,Non-depository credit institutions
+6200,FI.MK.BKR.BKR,"Security & commodity brokers, exchanges"
+6211,FI.MK.BKR.BKR,Security brokers & dealers
+6282,FI.MK.AMG.AMG,Investment advice
+62,FI.MK.BKR.BKR,Security and commodity brokers
+6311,FI.IS.INS.LIF,Life insurance
+6321,FI.IS.INS.HMC,Accident & health insurance
+6324,FI.IS.INS.HMC,Hospital & medical service plans
+6331,FI.IS.INS.NLF,"Fire, marine & casualty insurance"
+6351,FI.IS.INS.NLF,Surety insurance
+6361,FI.IS.INS.NLF,Title insurance
+6399,FI.IS.INS.NLF,Insurance carriers NEC
+63,FI.IS.INS.NLF,Insurance carriers
+6411,FI.IS.INS.BRK,"Insurance agents, brokers & service"
+64,FI.IS.INS.BRK,Insurance agents and brokers
+6500,RE.DS.SVC.SVC,Real estate
+6531,RE.DS.SVC.SVC,Real estate agents & managers
+65,RE.DS.SVC.SVC,Real estate
+6798,RE.PO.SPC.OSP,Real estate investment trusts (property type unknown)
+7011,CL.SV.HSP.HOT,Hotels & motels
+70,CL.SV.HSP.HOT,Hotels
+72,CL.SV.PSV.PSC,Personal services
+7311,CM.MC.MED.ADV,Advertising agencies
+7320,IN.BS.OPS.BPO,"Consumer credit reporting, collection agencies"
+7340,IN.BS.OPS.SUP,Services to dwellings & buildings
+7359,IN.TP.LSR.LSR,Equipment rental & leasing
+7363,IN.BS.APS.HRS,Help supply services
+7370,CM.OL.OLP.OLP,"Computer programming, data processing: at the SEC the code of internet platforms and ad technology (Alphabet, Meta, Pinterest, Trade Desk), not of IT service firms (those file 7371/7373)"
+7371,TC.IT.ITS.ITC,Computer programming services
+7372,TC.SW.APP.BUS,Prepackaged software
+7373,TC.IT.ITS.ITC,Computer integrated systems design
+7374,TC.IT.ITS.CLD,Computer processing & data preparation
+7380,IN.BS.OPS.SUP,Misc. business services
+7389,IN.BS.OPS.SUP,Business services NEC
+73,IN.BS.OPS.SUP,Business services
+7510,CL.SV.HSP.LTS,Auto rental & leasing
+75,CL.SV.PSV.PSC,"Auto repair, services and parking"
+7841,CM.MC.ENT.FLM,Video tape rental
+78,CM.MC.ENT.FLM,Motion pictures
+7900,CL.SV.HSP.LTS,Amusement & recreation services
+7990,CL.SV.HSP.LTS,Misc. amusement & recreation
+79,CL.SV.HSP.LTS,Amusement and recreation services
+8062,HC.CR.HSV.FAC,General medical & surgical hospitals
+8071,HC.MT.MDV.DIA,Medical laboratories
+8082,HC.CR.HSV.CLS,Home health care services
+8090,HC.CR.HSV.CLS,Misc. health & allied services
+80,HC.CR.HSV.CLS,Health services
+82,CL.SV.PSV.EDU,Educational services
+8711,IN.BS.APS.CNS,Engineering services
+8731,HC.PH.LSC.CRO,Commercial physical & biological research
+8742,IN.BS.APS.CNS,Management consulting
+87,IN.BS.APS.CNS,"Engineering, accounting, research, management"

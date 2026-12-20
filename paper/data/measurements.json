@@ -1,0 +1,143 @@
+{
+  "measured_at": "2026-11-08T19:21:26+00:00",
+  "coverage": {
+    "companies_total": 13387,
+    "companies_with_filings": 13287,
+    "filings_total": 884495,
+    "filings_by_source": {
+      "sec_edgar": 856673,
+      "xbrl_org_esef": 27626,
+      "de_issuer_ir": 191,
+      "eu_issuer_ir": 5
+    },
+    "countries_with_filings": 77,
+    "filings_with_text": 3210,
+    "text_chunks": 730081,
+    "chunks_with_embedding": 499098,
+    "xbrl_facts": 7762795,
+    "financial_values_current": 5493857,
+    "financial_values_companies": 9318,
+    "financial_values_line_items": 1440,
+    "financial_values_superseded": 36882,
+    "financial_values_by_method": {
+      "xbrl": 4568166,
+      "derived": 901927,
+      "xbrl_anchor": 20704,
+      "pdf_table": 3207,
+      "xbrl_calc": 18
+    },
+    "fiscal_years": {
+      "2017": 10,
+      "2018": 2585,
+      "2019": 3378,
+      "2020": 3649,
+      "2021": 4229,
+      "2022": 4824,
+      "2023": 7111,
+      "2024": 8050,
+      "2025": 7094,
+      "2026": 4712
+    },
+    "doc_tables": 15651,
+    "kpi_values": 1093
+  },
+  "quality": {
+    "balance_check": {
+      "passed": 108277,
+      "unbalanced": 96,
+      "unchecked": 2494,
+      "total": 113737
+    },
+    "qc_status_all_current": {
+      "passed": 5348798,
+      "unchecked": 134297,
+      "flagged": 11124
+    },
+    "qc_flags_top": {
+      "yoy_jump": 10991,
+      "bs_not_balanced": 96,
+      "negative_not_expected": 34,
+      "gross_gt_revenue": 16
+    },
+    "balance_check_by_method": {
+      "pdf_table": {
+        "passed": 121,
+        "total": 121
+      },
+      "xbrl": {
+        "passed": 108156,
+        "total": 113614
+      },
+      "xbrl_anchor": {
+        "passed": 0,
+        "total": 2
+      }
+    },
+    "pdf_page_maps": {
+      "auto_total": 53,
+      "auto_accepted": 40,
+      "auto_rejected": 13,
+      "manual": 27
+    },
+    "pdf_reports_with_values": 63,
+    "pdf_companies_with_values": 58,
+    "known_from_vs_release": {
+      "sec_edgar": {
+        "n": 48209,
+        "at_release": 58
+      },
+      "xbrl_org_esef": {
+        "n": 5511,
+        "at_release": 5343
+      },
+      "de_issuer_ir": {
+        "n": 41,
+        "at_release": 4
+      }
+    }
+  },
+  "latency": {
+    "company profile": {
+      "path": "/v1/companies/sap-se",
+      "status": 200,
+      "n": 40,
+      "p50_ms": 20.3,
+      "p95_ms": 28.7
+    },
+    "standardised financials": {
+      "path": "/v1/companies/sap-se/financials",
+      "status": 200,
+      "n": 40,
+      "p50_ms": 19.3,
+      "p95_ms": 20.7
+    },
+    "ratios": {
+      "path": "/v1/companies/sap-se/ratios",
+      "status": 200,
+      "n": 40,
+      "p50_ms": 17.8,
+      "p95_ms": 20.1
+    },
+    "full-text search": {
+      "path": "/v1/search?q=share%20buyback&limit=10",
+      "status": 200,
+      "n": 40,
+      "p50_ms": 397.7,
+      "p95_ms": 452.3
+    },
+    "company autocomplete": {
+      "path": "/v1/companies/autocomplete?q=sie",
+      "status": 200,
+      "n": 40,
+      "p50_ms": 71.6,
+      "p95_ms": 76.4
+    },
+    "DCF valuation": {
+      "path": "/v1/companies/sap-se/analysis/dcf",
+      "status": 200,
+      "n": 40,
+      "p50_ms": 26.5,
+      "p95_ms": 28.2
+    }
+  }
+}

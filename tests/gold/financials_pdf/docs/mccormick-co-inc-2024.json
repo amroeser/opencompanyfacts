@@ -1,0 +1,23 @@
+{
+ "id": "mccormick-co-inc-2024",
+ "company": "MCCORMICK & CO INC",
+ "slug": "mccormick-co-inc",
+ "country": "US",
+ "report_fy": 2024,
+ "layout": "sec-10k-markdown",
+ "source": {
+  "filing_url": "https://www.sec.gov/Archives/edgar/data/63754/000006375425000005/0000063754-25-000005-index.htm",
+  "text_storage_key": "markdown/sec/0000063754-25-000005.md",
+  "converter": "edgar-html-markdownify",
+  "text_sha256": "512603a5a32cbf3f5906791f26fee9b32c8feff7c497c87c5347bf9042d9a7e3",
+  "pages": {
+   "BS": [
+    2
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "2": "CONSOLIDATED BALANCE SHEETS\n\n|  |  |  |  |  |  |  |  |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| at November 30 (millions) | | | 2024 | | | 2023 | | |\n| Assets | | |  | | |  | | |\n| Cash and cash equivalents | | | $ | 186.1 |  | $ | 166.6 |  |\n| Trade accounts receivable, net of allowances | | | 587.4 | |  | 587.5 | |  |\n| Inventories | | | 1,239.9 | |  | 1,126.5 | |  |\n| Prepaid expenses and other current assets | | | 125.6 | |  | 121.0 | |  |\n| Total current assets | | | 2,139.0 | |  | 2,001.6 | |  |\n| Property, plant and equipment, net | | | 1,413.0 | |  | 1,324.7 | |  |\n| Goodwill | | | 5,227.5 | |  | 5,260.1 | |  |\n| Intangible assets, net | | | 3,318.9 | |  | 3,356.7 | |  |\n| Other long-term assets | | | 971.9 | |  | 919.2 | |  |\n| Total assets | | | $ | 13,070.3 |  | $ | 12,862.3 |  |\n| Liabilities | | |  | | |  | | |\n| Short-term borrowings | | | $ | 483.1 |  | $ | 272.2 |  |\n| Current portion of long-term debt | | | 265.2 | |  | 799.3 | |  |\n| Trade accounts payable | | | 1,238.1 | |  | 1,119.3 | |  |\n| Other accrued liabilities | | | 896.4 | |  | 908.1 | |  |\n| Total current liabilities | | | 2,882.8 | |  | 3,098.9 | |  |\n| Long-term debt | | | 3,593.6 | |  | 3,339.9 | |  |\n| Deferred taxes | | | 840.5 | |  | 861.2 | |  |\n| Other long-term liabilities | | | 436.6 | |  | 478.8 | |  |\n| Total liabilities | | | 7,753.5 | |  | 7,778.8 | |  |\n| Shareholders’ equity | | |  | | |  | | |\n| Common stock; 640.0 shares authorized; 15.7 and 16.8 shares issued and outstanding, respectively | | | 587.6 | |  | 597.1 | |  |\n| Common stock non-voting; 640.0 shares authorized; 252.3 and 251.3 shares issued and outstanding, respectively | | | 1,649.6 | |  | 1,602.5 | |  |\n| Retained earnings | | | 3,545.0 | |  | 3,249.7 | |  |\n| Accumulated other comprehensive loss | | | (491.2) | |  | (388.6) | |  |\n| Total McCormick shareholders’ equity | | | 5,291.0 | |  | 5,060.7 | |  |\n| Non-controlling interests | | | 25.8 | |  | 22.8 | |  |\n| Total shareholders’ equity | | | 5,316.8 | |  | 5,083.5 | |  |\n| Total liabilities and shareholders’ equity | | | $ | 13,070.3 |  | $ | 12,862.3 |  |"
+ }
+}

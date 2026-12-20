@@ -1,0 +1,976 @@
+{
+  "_about": "Publisher families and source tiers for news stories (app/news_scoring.py), written for Open Company Facts. A family groups outlets of one owner or one newsroom, so that a story they all carry counts as one publisher. Tier: 1 = the issuer itself, a mandatory disclosure (ad hoc) or an official body; 2 = news agency or major business press; 3 = other press and specialist financial media; 4 = aggregator, blog or an outlet not listed here (the default). Matched by the article's host (the domain or any subdomain) and, for a credit at the end of a headline ('... - Reuters'), by name. Issuer channels (source_key issuer_rss, issuer_press) and release distributors are tier 1 and count as the issuer's own family. Edit this file to add an outlet; no code change needed.",
+  "tier_scores": {
+    "1": 100,
+    "2": 80,
+    "3": 55,
+    "4": 30
+  },
+  "issuer_source_keys": [
+    "issuer_rss",
+    "issuer_press"
+  ],
+  "release_distributors": {
+    "_about": "Services that publish the issuer's own releases word for word: tier 1, family of the issuer (company)",
+    "domains": [
+      "businesswire.com",
+      "prnewswire.com",
+      "prnewswire.co.uk",
+      "globenewswire.com",
+      "eqs-news.com",
+      "dgap.de",
+      "newsfile.corp",
+      "newsfilecorp.com",
+      "accessnewswire.com",
+      "accesswire.com",
+      "pressebox.de",
+      "irw-press.com",
+      "cision.com",
+      "news.cision.com",
+      "mfn.se",
+      "ots.at",
+      "presseportal.de"
+    ]
+  },
+  "official": {
+    "_about": "Regulators, exchanges, courts and statistics offices: tier 1, one family each",
+    "domains": [
+      "sec.gov",
+      "bafin.de",
+      "esma.europa.eu",
+      "ecb.europa.eu",
+      "europa.eu",
+      "bundesanzeiger.de",
+      "unternehmensregister.de",
+      "bundeskartellamt.de",
+      "fca.org.uk",
+      "amf-france.org",
+      "consob.it",
+      "cnmv.es",
+      "afm.nl",
+      "finanstilsynet.dk",
+      "fi.se",
+      "finma.ch",
+      "six-group.com",
+      "deutsche-boerse.com",
+      "boerse-frankfurt.de",
+      "londonstockexchange.com",
+      "euronext.com",
+      "nasdaq.com",
+      "nyse.com",
+      "federalreserve.gov",
+      "bundesbank.de",
+      "destatis.de",
+      "justice.gov",
+      "ftc.gov",
+      "fda.gov",
+      "ema.europa.eu"
+    ]
+  },
+  "families": {
+    "reuters": {
+      "tier": 2,
+      "domains": [
+        "reuters.com"
+      ],
+      "names": [
+        "Reuters",
+        "Thomson Reuters"
+      ]
+    },
+    "bloomberg": {
+      "tier": 2,
+      "domains": [
+        "bloomberg.com",
+        "bnnbloomberg.ca"
+      ],
+      "names": [
+        "Bloomberg",
+        "Bloomberg News",
+        "BNN Bloomberg"
+      ]
+    },
+    "associated-press": {
+      "tier": 2,
+      "domains": [
+        "apnews.com",
+        "ap.org"
+      ],
+      "names": [
+        "AP",
+        "Associated Press",
+        "AP News"
+      ]
+    },
+    "afp": {
+      "tier": 2,
+      "domains": [
+        "afp.com"
+      ],
+      "names": [
+        "AFP",
+        "Agence France-Presse"
+      ]
+    },
+    "dpa": {
+      "tier": 2,
+      "domains": [
+        "dpa.com",
+        "dpa-afx.de"
+      ],
+      "names": [
+        "dpa",
+        "dpa-AFX",
+        "dpa-AFX Analyser"
+      ]
+    },
+    "dow-jones": {
+      "tier": 2,
+      "domains": [
+        "wsj.com",
+        "marketwatch.com",
+        "barrons.com",
+        "dowjones.com",
+        "fnlondon.com",
+        "mansionglobal.com"
+      ],
+      "names": [
+        "Wall Street Journal",
+        "WSJ",
+        "MarketWatch",
+        "Barron's",
+        "Dow Jones",
+        "Dow Jones Newswires"
+      ]
+    },
+    "financial-times": {
+      "tier": 2,
+      "domains": [
+        "ft.com"
+      ],
+      "names": [
+        "Financial Times",
+        "FT"
+      ]
+    },
+    "nikkei": {
+      "tier": 2,
+      "domains": [
+        "nikkei.com",
+        "asia.nikkei.com"
+      ],
+      "names": [
+        "Nikkei",
+        "Nikkei Asia"
+      ]
+    },
+    "cnbc": {
+      "tier": 2,
+      "domains": [
+        "cnbc.com"
+      ],
+      "names": [
+        "CNBC"
+      ]
+    },
+    "economist": {
+      "tier": 2,
+      "domains": [
+        "economist.com"
+      ],
+      "names": [
+        "The Economist"
+      ]
+    },
+    "handelsblatt": {
+      "tier": 2,
+      "domains": [
+        "handelsblatt.com",
+        "wiwo.de",
+        "tagesspiegel.de"
+      ],
+      "names": [
+        "Handelsblatt",
+        "WirtschaftsWoche",
+        "WiWo",
+        "Tagesspiegel"
+      ]
+    },
+    "faz": {
+      "tier": 2,
+      "domains": [
+        "faz.net",
+        "fnp.de"
+      ],
+      "names": [
+        "FAZ",
+        "Frankfurter Allgemeine",
+        "F.A.Z."
+      ]
+    },
+    "boersen-zeitung": {
+      "tier": 2,
+      "domains": [
+        "boersen-zeitung.de"
+      ],
+      "names": [
+        "Börsen-Zeitung"
+      ]
+    },
+    "sueddeutsche": {
+      "tier": 2,
+      "domains": [
+        "sueddeutsche.de"
+      ],
+      "names": [
+        "Süddeutsche Zeitung",
+        "SZ"
+      ]
+    },
+    "les-echos": {
+      "tier": 2,
+      "domains": [
+        "lesechos.fr",
+        "investir.lesechos.fr"
+      ],
+      "names": [
+        "Les Echos"
+      ]
+    },
+    "il-sole-24-ore": {
+      "tier": 2,
+      "domains": [
+        "ilsole24ore.com"
+      ],
+      "names": [
+        "Il Sole 24 Ore"
+      ]
+    },
+    "expansion": {
+      "tier": 2,
+      "domains": [
+        "expansion.com"
+      ],
+      "names": [
+        "Expansión"
+      ]
+    },
+    "nzz": {
+      "tier": 2,
+      "domains": [
+        "nzz.ch"
+      ],
+      "names": [
+        "NZZ",
+        "Neue Zürcher Zeitung"
+      ]
+    },
+    "fd": {
+      "tier": 2,
+      "domains": [
+        "fd.nl"
+      ],
+      "names": [
+        "Het Financieele Dagblad",
+        "FD"
+      ]
+    },
+    "dagens-industri": {
+      "tier": 2,
+      "domains": [
+        "di.se"
+      ],
+      "names": [
+        "Dagens Industri"
+      ]
+    },
+    "spiegel": {
+      "tier": 3,
+      "domains": [
+        "spiegel.de",
+        "manager-magazin.de"
+      ],
+      "names": [
+        "Der Spiegel",
+        "Spiegel",
+        "manager magazin"
+      ]
+    },
+    "axel-springer": {
+      "tier": 3,
+      "domains": [
+        "welt.de",
+        "bild.de",
+        "businessinsider.de",
+        "politico.eu",
+        "politico.com"
+      ],
+      "names": [
+        "Welt",
+        "Bild",
+        "Business Insider Deutschland",
+        "Politico"
+      ]
+    },
+    "zeit": {
+      "tier": 3,
+      "domains": [
+        "zeit.de"
+      ],
+      "names": [
+        "Zeit Online",
+        "DIE ZEIT"
+      ]
+    },
+    "ard-zdf": {
+      "tier": 3,
+      "domains": [
+        "tagesschau.de",
+        "zdf.de",
+        "br.de",
+        "ndr.de",
+        "wdr.de",
+        "swr.de",
+        "mdr.de",
+        "hr.de",
+        "deutschlandfunk.de"
+      ],
+      "names": [
+        "tagesschau",
+        "ZDF",
+        "Deutschlandfunk"
+      ]
+    },
+    "n-tv-rtl": {
+      "tier": 3,
+      "domains": [
+        "n-tv.de",
+        "rtl.de",
+        "stern.de",
+        "capital.de"
+      ],
+      "names": [
+        "n-tv",
+        "ntv",
+        "Stern",
+        "Capital"
+      ]
+    },
+    "focus-burda": {
+      "tier": 3,
+      "domains": [
+        "focus.de",
+        "chip.de"
+      ],
+      "names": [
+        "FOCUS online",
+        "Focus"
+      ]
+    },
+    "ippen": {
+      "tier": 3,
+      "domains": [
+        "merkur.de",
+        "tz.de",
+        "fr.de",
+        "hna.de",
+        "kreiszeitung.de",
+        "ingame.de",
+        "24vita.de"
+      ],
+      "names": [
+        "Merkur",
+        "Frankfurter Rundschau"
+      ]
+    },
+    "funke": {
+      "tier": 3,
+      "domains": [
+        "waz.de",
+        "morgenpost.de",
+        "abendblatt.de",
+        "nrz.de",
+        "thueringer-allgemeine.de"
+      ],
+      "names": [
+        "WAZ",
+        "Berliner Morgenpost",
+        "Hamburger Abendblatt"
+      ]
+    },
+    "madsack": {
+      "tier": 3,
+      "domains": [
+        "rnd.de",
+        "haz.de",
+        "lvz.de",
+        "maz-online.de",
+        "ostsee-zeitung.de"
+      ],
+      "names": [
+        "RND",
+        "RedaktionsNetzwerk Deutschland"
+      ]
+    },
+    "guardian": {
+      "tier": 3,
+      "domains": [
+        "theguardian.com",
+        "guardian.co.uk"
+      ],
+      "names": [
+        "The Guardian",
+        "Guardian"
+      ]
+    },
+    "bbc": {
+      "tier": 3,
+      "domains": [
+        "bbc.com",
+        "bbc.co.uk"
+      ],
+      "names": [
+        "BBC",
+        "BBC News"
+      ]
+    },
+    "nytimes": {
+      "tier": 3,
+      "domains": [
+        "nytimes.com"
+      ],
+      "names": [
+        "New York Times",
+        "NYT"
+      ]
+    },
+    "washington-post": {
+      "tier": 3,
+      "domains": [
+        "washingtonpost.com"
+      ],
+      "names": [
+        "Washington Post"
+      ]
+    },
+    "fortune": {
+      "tier": 3,
+      "domains": [
+        "fortune.com"
+      ],
+      "names": [
+        "Fortune"
+      ]
+    },
+    "forbes": {
+      "tier": 3,
+      "domains": [
+        "forbes.com"
+      ],
+      "names": [
+        "Forbes"
+      ]
+    },
+    "yahoo": {
+      "tier": 4,
+      "domains": [
+        "yahoo.com",
+        "finance.yahoo.com",
+        "de.finance.yahoo.com",
+        "uk.finance.yahoo.com"
+      ],
+      "names": [
+        "Yahoo Finance",
+        "Yahoo"
+      ]
+    },
+    "msn": {
+      "tier": 4,
+      "domains": [
+        "msn.com"
+      ],
+      "names": [
+        "MSN"
+      ]
+    },
+    "finanzen-net": {
+      "tier": 3,
+      "domains": [
+        "finanzen.net",
+        "finanzen.ch",
+        "finanzen.at",
+        "markets.businessinsider.com"
+      ],
+      "names": [
+        "finanzen.net",
+        "finanzen.ch"
+      ]
+    },
+    "boerse-online": {
+      "tier": 3,
+      "domains": [
+        "boerse-online.de",
+        "deraktionaer.de",
+        "4investors.de"
+      ],
+      "names": [
+        "Börse Online",
+        "Der Aktionär"
+      ]
+    },
+    "onvista": {
+      "tier": 3,
+      "domains": [
+        "onvista.de",
+        "comdirect.de"
+      ],
+      "names": [
+        "onvista",
+        "comdirect"
+      ]
+    },
+    "ariva": {
+      "tier": 4,
+      "domains": [
+        "ariva.de"
+      ],
+      "names": [
+        "ARIVA.DE"
+      ]
+    },
+    "wallstreet-online": {
+      "tier": 3,
+      "domains": [
+        "wallstreet-online.de",
+        "boerse.de",
+        "boerse-express.com"
+      ],
+      "names": [
+        "wallstreet-online",
+        "boerse.de"
+      ]
+    },
+    "finanznachrichten": {
+      "tier": 4,
+      "domains": [
+        "finanznachrichten.de",
+        "finanztreff.de"
+      ],
+      "names": [
+        "FinanzNachrichten.de"
+      ]
+    },
+    "investing-com": {
+      "tier": 3,
+      "domains": [
+        "investing.com",
+        "de.investing.com",
+        "uk.investing.com"
+      ],
+      "names": [
+        "Investing.com"
+      ]
+    },
+    "marketscreener": {
+      "tier": 3,
+      "domains": [
+        "marketscreener.com",
+        "zonebourse.com"
+      ],
+      "names": [
+        "MarketScreener",
+        "Zonebourse"
+      ]
+    },
+    "seeking-alpha": {
+      "tier": 3,
+      "domains": [
+        "seekingalpha.com"
+      ],
+      "names": [
+        "Seeking Alpha"
+      ]
+    },
+    "benzinga": {
+      "tier": 3,
+      "domains": [
+        "benzinga.com"
+      ],
+      "names": [
+        "Benzinga"
+      ]
+    },
+    "rttnews": {
+      "tier": 3,
+      "domains": [
+        "rttnews.com"
+      ],
+      "names": [
+        "RTTNews"
+      ]
+    },
+    "investors-business-daily": {
+      "tier": 3,
+      "domains": [
+        "investors.com"
+      ],
+      "names": [
+        "Investor's Business Daily",
+        "IBD"
+      ]
+    },
+    "motley-fool": {
+      "tier": 4,
+      "domains": [
+        "fool.com",
+        "fool.co.uk",
+        "fool.de",
+        "fool.ca"
+      ],
+      "names": [
+        "The Motley Fool",
+        "Motley Fool"
+      ]
+    },
+    "zacks": {
+      "tier": 4,
+      "domains": [
+        "zacks.com"
+      ],
+      "names": [
+        "Zacks",
+        "Zacks Investment Research"
+      ]
+    },
+    "tipranks": {
+      "tier": 4,
+      "domains": [
+        "tipranks.com"
+      ],
+      "names": [
+        "TipRanks"
+      ]
+    },
+    "simply-wall-st": {
+      "tier": 4,
+      "domains": [
+        "simplywall.st"
+      ],
+      "names": [
+        "Simply Wall St"
+      ]
+    },
+    "gurufocus": {
+      "tier": 4,
+      "domains": [
+        "gurufocus.com"
+      ],
+      "names": [
+        "GuruFocus"
+      ]
+    },
+    "marketbeat": {
+      "tier": 4,
+      "domains": [
+        "marketbeat.com",
+        "americanbankingnews.com",
+        "tickerreport.com",
+        "thelincolnianonline.com",
+        "etfdailynews.com",
+        "dailypolitical.com",
+        "thecerbatgem.com",
+        "themarketsdaily.com",
+        "modernreaders.com",
+        "wkrb13.com",
+        "theenterpriseleader.com",
+        "zolmax.com",
+        "com-unik.info",
+        "weekherald.com",
+        "baseballnewssource.com",
+        "transcriptdaily.com"
+      ],
+      "names": [
+        "MarketBeat"
+      ]
+    },
+    "investing-news-network": {
+      "tier": 4,
+      "domains": [
+        "investingnews.com"
+      ],
+      "names": [
+        "Investing News Network"
+      ]
+    },
+    "proactive": {
+      "tier": 3,
+      "domains": [
+        "proactiveinvestors.com",
+        "proactiveinvestors.de",
+        "proactiveinvestors.co.uk"
+      ],
+      "names": [
+        "Proactive Investors",
+        "Proactive"
+      ]
+    },
+    "trading-economics": {
+      "tier": 4,
+      "domains": [
+        "tradingeconomics.com"
+      ],
+      "names": [
+        "Trading Economics"
+      ]
+    },
+    "techcrunch": {
+      "tier": 3,
+      "domains": [
+        "techcrunch.com"
+      ],
+      "names": [
+        "TechCrunch"
+      ]
+    },
+    "heise": {
+      "tier": 3,
+      "domains": [
+        "heise.de"
+      ],
+      "names": [
+        "heise online",
+        "heise"
+      ]
+    },
+    "golem": {
+      "tier": 3,
+      "domains": [
+        "golem.de"
+      ],
+      "names": [
+        "Golem.de"
+      ]
+    },
+    "automobilwoche": {
+      "tier": 3,
+      "domains": [
+        "automobilwoche.de",
+        "automotivenews.com",
+        "automotive-news.com"
+      ],
+      "names": [
+        "Automobilwoche",
+        "Automotive News"
+      ]
+    },
+    "lebensmittelzeitung": {
+      "tier": 3,
+      "domains": [
+        "lebensmittelzeitung.net"
+      ],
+      "names": [
+        "Lebensmittel Zeitung"
+      ]
+    },
+    "vdi": {
+      "tier": 3,
+      "domains": [
+        "vdi-nachrichten.com"
+      ],
+      "names": [
+        "VDI nachrichten"
+      ]
+    },
+    "derstandard": {
+      "tier": 3,
+      "domains": [
+        "derstandard.at"
+      ],
+      "names": [
+        "Der Standard"
+      ]
+    },
+    "diepresse": {
+      "tier": 3,
+      "domains": [
+        "diepresse.com"
+      ],
+      "names": [
+        "Die Presse"
+      ]
+    },
+    "orf": {
+      "tier": 3,
+      "domains": [
+        "orf.at"
+      ],
+      "names": [
+        "ORF"
+      ]
+    },
+    "srf": {
+      "tier": 3,
+      "domains": [
+        "srf.ch"
+      ],
+      "names": [
+        "SRF"
+      ]
+    },
+    "cash-ch": {
+      "tier": 3,
+      "domains": [
+        "cash.ch",
+        "handelszeitung.ch",
+        "blick.ch"
+      ],
+      "names": [
+        "cash.ch",
+        "Handelszeitung"
+      ]
+    },
+    "le-monde": {
+      "tier": 3,
+      "domains": [
+        "lemonde.fr"
+      ],
+      "names": [
+        "Le Monde"
+      ]
+    },
+    "le-figaro": {
+      "tier": 3,
+      "domains": [
+        "lefigaro.fr"
+      ],
+      "names": [
+        "Le Figaro"
+      ]
+    },
+    "boursorama": {
+      "tier": 4,
+      "domains": [
+        "boursorama.com"
+      ],
+      "names": [
+        "Boursorama"
+      ]
+    },
+    "corriere": {
+      "tier": 3,
+      "domains": [
+        "corriere.it"
+      ],
+      "names": [
+        "Corriere della Sera"
+      ]
+    },
+    "repubblica": {
+      "tier": 3,
+      "domains": [
+        "repubblica.it"
+      ],
+      "names": [
+        "la Repubblica"
+      ]
+    },
+    "el-pais": {
+      "tier": 3,
+      "domains": [
+        "elpais.com",
+        "cincodias.elpais.com"
+      ],
+      "names": [
+        "El País",
+        "Cinco Días"
+      ]
+    },
+    "cnn": {
+      "tier": 3,
+      "domains": [
+        "cnn.com"
+      ],
+      "names": [
+        "CNN"
+      ]
+    },
+    "fox-business": {
+      "tier": 3,
+      "domains": [
+        "foxbusiness.com",
+        "foxnews.com"
+      ],
+      "names": [
+        "Fox Business"
+      ]
+    },
+    "the-times": {
+      "tier": 3,
+      "domains": [
+        "thetimes.co.uk",
+        "thesun.co.uk"
+      ],
+      "names": [
+        "The Times"
+      ]
+    },
+    "telegraph": {
+      "tier": 3,
+      "domains": [
+        "telegraph.co.uk"
+      ],
+      "names": [
+        "The Telegraph"
+      ]
+    },
+    "independent": {
+      "tier": 3,
+      "domains": [
+        "independent.co.uk",
+        "standard.co.uk"
+      ],
+      "names": [
+        "The Independent"
+      ]
+    },
+    "this-is-money": {
+      "tier": 3,
+      "domains": [
+        "thisismoney.co.uk",
+        "dailymail.co.uk"
+      ],
+      "names": [
+        "This is Money",
+        "Daily Mail"
+      ]
+    },
+    "sharecast": {
+      "tier": 3,
+      "domains": [
+        "sharecast.com",
+        "lse.co.uk"
+      ],
+      "names": [
+        "Sharecast"
+      ]
+    },
+    "argus-media": {
+      "tier": 3,
+      "domains": [
+        "argusmedia.com"
+      ],
+      "names": [
+        "Argus Media"
+      ]
+    },
+    "sp-global": {
+      "tier": 3,
+      "domains": [
+        "spglobal.com"
+      ],
+      "names": [
+        "S&P Global"
+      ]
+    }
+  }
+}

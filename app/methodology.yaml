@@ -1,0 +1,901 @@
+# Method notes of the computed metrics and the global known limitations (app/methodology.py; API /v1/methods,
+# /v1/known-limitations; web /methods). Written for Open Company Facts (own wording). Every text in English and German.
+# The formulas of ratios and derived items come from the code (app/financials/ratios.py, app/financials/template.py);
+# the notes here explain them. Notes of the KPIs as reported: app/kpis/catalog.yaml, section "methods".
+
+# ───────────────────────── global known limitations ─────────────────────────
+# id, title, affects (selectors: "*", kind:<kind>, cat:<category>, code:<metric>, family:<unit family>, ai),
+# cause (why), signature (how to notice it in the data), handling (what we do, or why it stays), status, since
+limitations:
+- id: point-in-time-dates
+  since: 2026-12-13
+  status: documented
+  affects: ["*"]
+  title: {en: "What \"known from\" means differs by source", de: "Was „bekannt seit“ bedeutet, hängt von der Quelle ab"}
+  cause:
+    en: "Every standardised value keeps known_from and known_to. For values from ESEF/XBRL filings and from the registers of other markets, known_from is the publication date of the filing. For values read from PDF reports, report text and share-capital notes, known_from is the moment Open Company Facts read the value, which can be days or years after publication. known_to is always the moment a value was replaced."
+    de: "Jeder standardisierte Wert hat known_from und known_to. Bei Werten aus ESEF-/XBRL-Meldungen und aus Registern anderer Märkte ist known_from das Veröffentlichungsdatum des Dokuments. Bei Werten aus PDF-Berichten, Berichtstext und Grundkapital-Angaben ist known_from der Zeitpunkt, zu dem Open Company Facts den Wert gelesen hat, also Tage oder Jahre nach der Veröffentlichung. known_to ist immer der Zeitpunkt, zu dem ein Wert ersetzt wurde."
+  signature:
+    en: "A value whose known_from lies long after the release date of its source filing; as_of queries before the first load of a company return nothing although the report existed."
+    de: "Ein Wert, dessen known_from lange nach dem Veröffentlichungsdatum seines Quelldokuments liegt; as_of-Abfragen vor dem ersten Laden eines Unternehmens liefern nichts, obwohl der Bericht existierte."
+  handling:
+    en: "For backtests, take the publication date from the source filing (released_at, shown with every value) instead of known_from. Corrections are never backdated: as_of returns what Open Company Facts actually held at that moment."
+    de: "Für Backtests das Veröffentlichungsdatum aus dem Quelldokument nehmen (released_at, bei jedem Wert angegeben), nicht known_from. Korrekturen werden nie rückdatiert: as_of liefert, was Open Company Facts zu diesem Zeitpunkt tatsächlich hatte."
+- id: not-point-in-time
+  since: 2026-12-13
+  status: documented
+  affects: ["kind:reported", "kind:score", "kind:market"]
+  title: {en: "Reported KPIs, scores and market metrics have no history of earlier readings", de: "Berichtete Kennzahlen, Scores und Marktkennzahlen haben keine Historie früherer Auslesungen"}
+  cause:
+    en: "KPIs as reported (kpi_values) are rebuilt from the tables when the table reader runs again; scores are recomputed from the current standardised values; market metrics use the latest stored close. None of them keeps the value it had before."
+    de: "Berichtete Kennzahlen (kpi_values) werden neu aufgebaut, wenn der Tabellenleser erneut läuft; Scores werden aus den aktuellen standardisierten Werten neu berechnet; Marktkennzahlen nutzen den letzten gespeicherten Schlusskurs. Keiner davon behält den vorherigen Wert."
+  signature:
+    en: "A score or reported KPI for a past year changes without an entry in the correction log."
+    de: "Ein Score oder eine berichtete Kennzahl für ein vergangenes Jahr ändert sich ohne Eintrag im Korrekturlog."
+  handling:
+    en: "The correction log covers the standardised values these metrics are built from. Recompute scores from an as_of query when you need the state of a past date."
+    de: "Das Korrekturlog erfasst die standardisierten Werte, aus denen diese Kennzahlen gebildet werden. Für den Stand eines vergangenen Datums die Scores aus einer as_of-Abfrage neu berechnen."
+- id: comparability-reported
+  since: 2026-12-13
+  status: by-design
+  affects: ["kind:reported"]
+  title: {en: "KPIs as reported follow each company's own definition", de: "Berichtete Kennzahlen folgen der Definition des jeweiligen Unternehmens"}
+  cause:
+    en: "Management KPIs (adjusted EBITDA, free cash flow, order intake, net debt, ROCE ...) are not defined by IFRS. Each company chooses what to adjust, include or average, and may change it between years."
+    de: "Steuerungskennzahlen (bereinigtes EBITDA, Free Cashflow, Auftragseingang, Nettoverschuldung, ROCE ...) sind nicht durch IFRS definiert. Jedes Unternehmen legt fest, was es bereinigt, einbezieht oder mittelt, und kann das von Jahr zu Jahr ändern."
+  signature:
+    en: "Two companies of one industry with very different values of the same KPI; a jump in a company's series in the year it changed its definition."
+    de: "Zwei Unternehmen einer Branche mit sehr unterschiedlichen Werten derselben Kennzahl; ein Sprung in der Reihe eines Unternehmens im Jahr der Definitionsänderung."
+  handling:
+    en: "Values are shown exactly as printed, with the row label and page. For comparisons across companies use the standardised line items and ratios, which apply one formula to all."
+    de: "Werte werden genau wie gedruckt gezeigt, mit Zeilenbezeichnung und Seite. Für Vergleiche zwischen Unternehmen die standardisierten Posten und Quoten nutzen, die eine Formel für alle anwenden."
+- id: label-matching
+  since: 2026-12-13
+  status: documented
+  affects: ["kind:reported"]
+  title: {en: "Reported KPIs are found by the label of a table row", de: "Berichtete Kennzahlen werden über die Bezeichnung einer Tabellenzeile gefunden"}
+  cause:
+    en: "The catalog matches row labels with English and German patterns, only in group-level full-year tables with exactly one column for the filing's fiscal year. KPIs given only in running text, in charts, in other languages or under unusual labels are not found; a row with a similar label can be taken for the KPI."
+    de: "Der Katalog vergleicht Zeilenbezeichnungen mit englischen und deutschen Mustern, nur in Konzern-Gesamtjahrestabellen mit genau einer Spalte für das Geschäftsjahr des Berichts. Kennzahlen, die nur im Fließtext, in Grafiken, in anderen Sprachen oder unter ungewöhnlichen Bezeichnungen stehen, werden nicht gefunden; eine Zeile mit ähnlicher Bezeichnung kann für die Kennzahl gehalten werden."
+  signature:
+    en: "A KPI the company clearly reports is missing; the row label shown with a value names something narrower or wider than the KPI."
+    de: "Eine Kennzahl, die das Unternehmen offensichtlich berichtet, fehlt; die angezeigte Zeilenbezeichnung meint etwas Engeres oder Weiteres als die Kennzahl."
+  handling:
+    en: "Exclusion patterns, plausible ranges and a confidence below which nothing is stored (0.6; 0.6-0.79 shown as \"check source\"). Gaps are closed by new patterns in the catalog, never by entering single values."
+    de: "Ausschlussmuster, plausible Wertebereiche und eine Konfidenz, unter der nichts gespeichert wird (0,6; 0,6-0,79 mit „Quelle prüfen“). Lücken werden durch neue Muster im Katalog geschlossen, nie durch das Eintragen einzelner Werte."
+- id: scale-and-units
+  since: 2026-12-13
+  status: documented
+  affects: ["kind:line_item", "kind:reported", "kind:ratio"]
+  title: {en: "Scale and unit of PDF tables can be misread", de: "Skalierung und Einheit von PDF-Tabellen können falsch gelesen werden"}
+  cause:
+    en: "A PDF table states its scale once (\"in EUR million\", \"Tsd. €\") in a caption, header or footnote. When it is missed or taken from the wrong place, a value is off by a factor of 1,000 or 1,000,000; decimal commas and points can be confused in mixed-language reports."
+    de: "Eine PDF-Tabelle nennt ihre Skalierung einmal („in Mio. €“, „Tsd. €“) in Überschrift, Kopfzeile oder Fußnote. Wird sie übersehen oder an der falschen Stelle gelesen, liegt ein Wert um den Faktor 1.000 oder 1.000.000 daneben; Dezimalkomma und -punkt können in gemischtsprachigen Berichten verwechselt werden."
+  signature:
+    en: "A value 1,000 times larger or smaller than the year before; corrections of the kind \"reading corrected\" with a change near 999x or -99.9 %."
+    de: "Ein Wert, der 1.000-mal größer oder kleiner ist als im Vorjahr; Korrekturen der Art „Auslesung korrigiert“ mit einer Änderung um 999-fach oder -99,9 %."
+  handling:
+    en: "Plausibility checks (year-over-year jumps, balance sheet totals, ratio to revenue) flag or withdraw such values; tagged XBRL values are preferred where they exist. Every withdrawal and corrected reading is in the correction log."
+    de: "Plausibilitätsprüfungen (Sprünge zum Vorjahr, Bilanzsummen, Verhältnis zum Umsatz) markieren oder entfernen solche Werte; getaggte XBRL-Werte haben Vorrang, wo es sie gibt. Jede Entfernung und korrigierte Auslesung steht im Korrekturlog."
+- id: fiscal-years
+  since: 2026-12-13
+  status: by-design
+  affects: ["*"]
+  title: {en: "Fiscal years are not calendar years", de: "Geschäftsjahre sind keine Kalenderjahre"}
+  cause:
+    en: "A fiscal year is labelled by the calendar year in which it ends (a year ending 30 June 2025 is FY2025). Split years such as 2024/25 count for the year they end. Comparing companies of one fiscal year therefore mixes periods up to eleven months apart."
+    de: "Ein Geschäftsjahr wird nach dem Kalenderjahr benannt, in dem es endet (ein Jahr bis 30. Juni 2025 ist GJ 2025). Gebrochene Jahre wie 2024/25 zählen für das Jahr, in dem sie enden. Ein Vergleich von Unternehmen in einem Geschäftsjahr mischt daher Zeiträume, die bis zu elf Monate auseinanderliegen."
+  signature:
+    en: "period_end differs between companies of the same fiscal_year."
+    de: "period_end unterscheidet sich zwischen Unternehmen desselben fiscal_year."
+  handling:
+    en: "period_end is given with every value; use it when timing matters (macro cycles, prices)."
+    de: "period_end ist bei jedem Wert angegeben; nutzen, wenn der Zeitpunkt wichtig ist (Konjunktur, Kurse)."
+- id: no-fx
+  since: 2026-12-13
+  status: by-design
+  affects: ["kind:line_item", "kind:reported", "kind:market", "family:money", "family:currency"]
+  title: {en: "Amounts are in the reporting currency, without conversion", de: "Beträge stehen in der Berichtswährung, ohne Umrechnung"}
+  cause:
+    en: "Each value keeps the currency of its report. Amounts of companies with different currencies, and of one company that changed its reporting currency, are not comparable without exchange rates."
+    de: "Jeder Wert behält die Währung seines Berichts. Beträge von Unternehmen mit unterschiedlichen Währungen und eines Unternehmens, das seine Berichtswährung gewechselt hat, sind ohne Wechselkurse nicht vergleichbar."
+  signature:
+    en: "Screener sorted by revenue lists companies reporting in JPY or KRW first."
+    de: "Ein nach Umsatz sortierter Screener zeigt Unternehmen mit Berichtswährung JPY oder KRW zuerst."
+  handling:
+    en: "Ratios, scores and growth rates are currency-neutral and comparable. For amounts, convert with the rates of /v1/rates/fx if needed; a change of currency in a series is logged as a correction."
+    de: "Quoten, Scores und Wachstumsraten sind währungsneutral und vergleichbar. Beträge bei Bedarf mit den Kursen aus /v1/rates/fx umrechnen; ein Währungswechsel in einer Reihe wird als Korrektur protokolliert."
+- id: coverage-bias
+  since: 2026-12-13
+  status: documented
+  affects: ["*"]
+  title: {en: "Coverage is uneven: listed, larger, European and US companies first", de: "Die Abdeckung ist ungleich: börsennotierte, größere, europäische und US-Unternehmen zuerst"}
+  cause:
+    en: "Values exist where machine-readable filings (ESEF, SEC XBRL) or readable PDF reports exist. Smaller companies, delisted companies and some markets have fewer years or none. A missing value is null, never zero."
+    de: "Werte gibt es, wo maschinenlesbare Meldungen (ESEF, SEC-XBRL) oder lesbare PDF-Berichte existieren. Kleinere, nicht mehr notierte Unternehmen und manche Märkte haben weniger oder keine Jahre. Ein fehlender Wert ist leer (null), nie 0."
+  signature:
+    en: "Averages and screener results over an industry are dominated by the companies with data; delisted companies drop out of later years (survivorship)."
+    de: "Durchschnitte und Screener-Ergebnisse einer Branche werden von den Unternehmen mit Daten bestimmt; nicht mehr notierte Unternehmen fehlen in späteren Jahren (Survivorship)."
+  handling:
+    en: "Coverage is published (/v1/stats, /data, the load status of each company at /v1/companies/{key}/load). Missing filings are loaded by the pipelines on their own; asking for a company that lacks data starts a load."
+    de: "Die Abdeckung wird veröffentlicht (/v1/stats, /data, der Ladestand jedes Unternehmens unter /v1/companies/{key}/load). Fehlende Berichte laden die Pipelines selbst; die Anfrage nach einem Unternehmen ohne Daten startet einen Ladevorgang."
+- id: restated-comparatives
+  since: 2026-12-13
+  status: by-design
+  affects: ["kind:ratio", "kind:score", "kind:line_item"]
+  title: {en: "Prior years show the latest known (possibly restated) value", de: "Vorjahre zeigen den zuletzt bekannten (ggf. angepassten) Wert"}
+  cause:
+    en: "When a later report restates a prior year, the restated value replaces the original. Growth rates, averages and score signals of a year then use the restated prior year, not the figure that was published at the time."
+    de: "Passt ein späterer Bericht ein Vorjahr an, ersetzt der angepasste Wert den ursprünglichen. Wachstumsraten, Durchschnitte und Score-Signale eines Jahres nutzen dann das angepasste Vorjahr, nicht die damals veröffentlichte Zahl."
+  signature:
+    en: "Revenue growth differs from the growth stated in the old report; a \"restated\" entry in the correction log for that company and year."
+    de: "Das Umsatzwachstum weicht vom Wachstum im alten Bericht ab; ein Eintrag „Vom Emittenten angepasst“ im Korrekturlog für dieses Unternehmen und Jahr."
+  handling:
+    en: "Every restatement is in the correction log with both values and both filings; as_of returns the values as known at a date."
+    de: "Jede Anpassung steht im Korrekturlog mit beiden Werten und beiden Dokumenten; as_of liefert die Werte, wie sie zu einem Datum bekannt waren."
+- id: year-end-balances
+  since: 2026-12-13
+  status: by-design
+  affects: ["code:roe", "code:roa", "code:asset_turnover", "code:inventory_turnover", "code:receivable_days", "code:payable_days", "code:quality_score"]
+  title: {en: "Averages fall back to year-end balances in the first year", de: "Durchschnitte nutzen im ersten Jahr den Jahresendbestand"}
+  cause:
+    en: "Ratios that divide a flow by a balance use the average of the current and prior year-end. When the prior year is missing (first year of coverage, gap), the current year-end balance is used instead."
+    de: "Quoten, die eine Stromgröße durch einen Bestand teilen, nutzen den Durchschnitt aus aktuellem und vorherigem Jahresende. Fehlt das Vorjahr (erstes Jahr der Abdeckung, Lücke), wird der aktuelle Jahresendbestand genommen."
+  signature:
+    en: "null_reason \"year_end_balance\" next to the value; a jump in the first year of a series after an acquisition or capital increase."
+    de: "null_reason „year_end_balance“ beim Wert; ein Sprung im ersten Jahr einer Reihe nach einer Übernahme oder Kapitalerhöhung."
+  handling:
+    en: "Flagged with every value it affects; the explain popover names the inputs used."
+    de: "Bei jedem betroffenen Wert gekennzeichnet; das Erklär-Popover nennt die verwendeten Eingangswerte."
+- id: derived-definitions
+  since: 2026-12-13
+  status: by-design
+  affects: ["code:ebitda", "code:ebit", "code:free_cash_flow", "code:net_debt", "code:total_debt", "code:capex_total", "code:working_capital", "code:liabilities_derived", "code:net_debt_to_ebitda", "code:gearing", "code:fcf_margin", "code:ebitda_margin", "code:mkt_ev", "code:mkt_ev_ebitda", "code:mkt_fcf_yield"]
+  title: {en: "Derived items follow one formula for all, not the company's own", de: "Abgeleitete Posten folgen einer Formel für alle, nicht der des Unternehmens"}
+  cause:
+    en: "EBITDA, free cash flow, net debt and similar items are computed from standardised line items with one formula. Companies define their own versions differently (leases, pensions, short-term investments, special items), so the standardised value can differ from the company's figure."
+    de: "EBITDA, Free Cashflow, Nettoverschuldung und ähnliche Posten werden mit einer Formel aus standardisierten Posten berechnet. Unternehmen definieren ihre eigenen Fassungen anders (Leasing, Pensionen, kurzfristige Anlagen, Sondereffekte), daher kann der standardisierte Wert von der Unternehmenszahl abweichen."
+  signature:
+    en: "The standardised value differs from the KPI as reported (shown side by side where both exist)."
+    de: "Der standardisierte Wert weicht von der berichteten Kennzahl ab (nebeneinander gezeigt, wo beide existieren)."
+  handling:
+    en: "The formula is published with every derived item (this page); the reported KPI is kept separately with its own label."
+    de: "Die Formel steht bei jedem abgeleiteten Posten (diese Seite); die berichtete Kennzahl wird getrennt mit eigener Bezeichnung geführt."
+- id: financial-sector
+  since: 2026-12-13
+  status: by-design
+  affects: ["code:gross_margin", "code:operating_margin", "code:ebitda_margin", "code:current_ratio", "code:quick_ratio", "code:cash_ratio", "code:inventory_turnover", "code:net_debt_to_ebitda", "code:gearing", "code:interest_coverage", "code:debt_to_equity", "code:fcf_margin", "code:altman_z", "code:beneish_m", "code:quality_score", "code:ebitda", "code:net_debt", "code:free_cash_flow", "code:mkt_ev", "code:mkt_ev_ebitda"]
+  title: {en: "Industrial metrics do not fit banks and insurers", de: "Industrie-Kennzahlen passen nicht zu Banken und Versicherern"}
+  cause:
+    en: "The standardised template is built for industrial and service companies. Banks and insurers have no revenue, gross profit or current assets in that sense; debt is their raw material. Margins, liquidity ratios, net debt and EBITDA say little or mislead."
+    de: "Die standardisierte Vorlage ist für Industrie- und Dienstleistungsunternehmen gebaut. Banken und Versicherer haben keinen Umsatz, kein Bruttoergebnis und kein Umlaufvermögen in diesem Sinn; Fremdkapital ist ihr Rohstoff. Margen, Liquiditätsquoten, Nettoverschuldung und EBITDA sagen wenig oder führen in die Irre."
+  signature:
+    en: "Extreme or empty values for a bank or insurer; Altman and Beneish marked not applicable."
+    de: "Extreme oder leere Werte bei einer Bank oder Versicherung; Altman und Beneish als nicht anwendbar markiert."
+  handling:
+    en: "Scores mark financials as not applicable. Use the bank and insurer KPIs as reported (CET1, NPL ratio, combined ratio, Solvency II ratio) and the supervisory data (/banks)."
+    de: "Scores kennzeichnen Finanzunternehmen als nicht anwendbar. Die berichteten Bank- und Versicherungskennzahlen (CET1, NPL-Quote, Combined Ratio, Solvency-II-Quote) und die Aufsichtsdaten (/banks) nutzen."
+- id: annual-only
+  since: 2026-12-13
+  status: by-design
+  affects: ["kind:ratio", "kind:score"]
+  title: {en: "Ratios and scores are annual", de: "Quoten und Scores sind jährlich"}
+  cause:
+    en: "Ratios and scores are computed per fiscal year (period FY). Quarterly and half-year values exist for some companies but are not turned into ratios; trailing-twelve-month figures are computed separately for SEC filers."
+    de: "Quoten und Scores werden je Geschäftsjahr (Periode FY) berechnet. Quartals- und Halbjahreswerte gibt es für manche Unternehmen, sie werden aber nicht zu Quoten verrechnet; Werte der letzten zwölf Monate werden für SEC-Melder getrennt berechnet."
+  signature:
+    en: "The latest ratio is up to a year older than the latest interim report."
+    de: "Die neueste Quote ist bis zu ein Jahr älter als der neueste Zwischenbericht."
+  handling:
+    en: "The fiscal year is shown with every ratio; interim values are in the financials with period H1, Q1 ..."
+    de: "Das Geschäftsjahr steht bei jeder Quote; Zwischenwerte stehen in den Finanzdaten mit Periode H1, Q1 ..."
+- id: sign-conventions
+  since: 2026-12-13
+  status: documented
+  affects: ["kind:line_item", "kind:ratio"]
+  title: {en: "Expenses and outflows can carry either sign", de: "Aufwendungen und Abflüsse können beide Vorzeichen tragen"}
+  cause:
+    en: "Filings tag cost of sales, finance costs, capital expenditure or dividends paid as positive amounts or as negative ones, depending on taxonomy and preparer. Ratios that need a magnitude use the absolute value (inventory turnover, interest coverage, payout ratio)."
+    de: "Meldungen taggen Umsatzkosten, Finanzaufwand, Investitionsauszahlungen oder gezahlte Dividenden je nach Taxonomie und Ersteller als positive oder negative Beträge. Quoten, die einen Betrag brauchen, nehmen den Absolutwert (Lagerumschlag, Zinsdeckung, Ausschüttungsquote)."
+  signature:
+    en: "An expense line with a different sign than in another company's statements."
+    de: "Eine Aufwandszeile mit anderem Vorzeichen als in den Abschlüssen eines anderen Unternehmens."
+  handling:
+    en: "Read the sign together with the line item; formulas that depend on it say so (abs())."
+    de: "Das Vorzeichen zusammen mit dem Posten lesen; Formeln, die davon abhängen, sagen es (abs())."
+- id: market-data
+  since: 2026-12-13
+  status: by-design
+  affects: ["kind:market"]
+  title: {en: "Market metrics use the latest close and the latest annual figures", de: "Marktkennzahlen nutzen den letzten Schlusskurs und die letzten Jahreszahlen"}
+  cause:
+    en: "Prices come from optional providers the operator configures; they are not redistributed. Each market metric combines the latest stored close with the latest annual fundamentals and the share count of the latest report, so buybacks, capital increases and splits after that report are not reflected."
+    de: "Kurse kommen von optionalen Anbietern, die der Betreiber einrichtet; sie werden nicht weitergegeben. Jede Marktkennzahl verbindet den letzten gespeicherten Schlusskurs mit den letzten Jahreszahlen und der Aktienzahl des letzten Berichts; Rückkäufe, Kapitalerhöhungen und Splits danach sind nicht berücksichtigt."
+  signature:
+    en: "Market cap differs from exchange data after a buyback or split; the price card shows \"out of date\" when the close is older than two trading days."
+    de: "Die Marktkapitalisierung weicht nach einem Rückkauf oder Split von Börsendaten ab; die Kurskarte zeigt „veraltet“, wenn der Schlusskurs älter als zwei Handelstage ist."
+  handling:
+    en: "Shown only on instances with a price provider, never exported, marked stale by the exchange calendar."
+    de: "Nur auf Instanzen mit Kursanbieter angezeigt, nie exportiert, nach dem Börsenkalender als veraltet markiert."
+- id: esg-boundaries
+  since: 2026-12-13
+  status: by-design
+  affects: ["cat:esg_climate", "cat:esg_energy", "cat:esg_water", "cat:esg_waste", "cat:esg_social", "cat:taxonomy", "cat:workforce"]
+  title: {en: "Sustainability figures depend on boundaries and methods the company chooses", de: "Nachhaltigkeitszahlen hängen von Grenzen und Methoden ab, die das Unternehmen wählt"}
+  cause:
+    en: "Emissions, energy, water, waste and workforce figures depend on the reporting boundary (operational or financial control, sites covered), emission factors, estimation methods and the assurance level. Before the ESRS (reports from 2024/25), definitions differed widely; companies often restate base years."
+    de: "Emissions-, Energie-, Wasser-, Abfall- und Personalzahlen hängen von der Berichtsgrenze (operative oder finanzielle Kontrolle, erfasste Standorte), Emissionsfaktoren, Schätzverfahren und dem Prüfungsgrad ab. Vor den ESRS (Berichte ab 2024/25) unterschieden sich die Definitionen stark; Basisjahre werden oft angepasst."
+  signature:
+    en: "Large jumps between years without an operational reason; Scope 3 totals that cover a different set of categories each year."
+    de: "Große Sprünge zwischen Jahren ohne betrieblichen Grund; Scope-3-Summen, die jedes Jahr andere Kategorien umfassen."
+  handling:
+    en: "Values are kept as reported with label and page. ESRS datapoints tagged in XBRL are preferred where available (esg mapping)."
+    de: "Werte bleiben wie berichtet, mit Bezeichnung und Seite. In XBRL getaggte ESRS-Datenpunkte haben Vorrang, wo vorhanden (ESG-Zuordnung)."
+- id: segments-not-matched
+  since: 2026-12-13
+  status: open
+  affects: ["cat:segment"]
+  title: {en: "Segment KPIs are catalogued but not matched", de: "Segmentkennzahlen sind katalogisiert, werden aber nicht zugeordnet"}
+  cause:
+    en: "A segment value needs the segment's name as a dimension. The table matcher reads group-level tables only, so segment revenue and segment profit in the catalog are not filled from tables; segment revenue breakdowns come from a separate reader of the report text."
+    de: "Ein Segmentwert braucht den Segmentnamen als Dimension. Der Tabellenabgleich liest nur Konzerntabellen, daher werden Segmentumsatz und Segmentergebnis des Katalogs nicht aus Tabellen gefüllt; Umsatzaufteilungen nach Segmenten kommen aus einem eigenen Leser des Berichtstexts."
+  signature:
+    en: "No values for segment_revenue or segment_ebit under KPIs as reported."
+    de: "Keine Werte für segment_revenue oder segment_ebit unter den berichteten Kennzahlen."
+  handling:
+    en: "Use the segment breakdown of the financials (segments)."
+    de: "Die Segmentaufteilung der Finanzdaten nutzen (Segmente)."
+- id: ai-citation-gate
+  since: 2026-12-13
+  status: documented
+  affects: ["ai"]
+  title: {en: "AI answers: the citation check tests presence, not meaning", de: "KI-Antworten: die Zitatprüfung prüft Vorhandensein, nicht Bedeutung"}
+  cause:
+    en: "Every sentence of an AI answer with a number or a quotation must be backed by the block it cites: the number (in German or English notation, at the precision written) or the quoted words must appear there. A number that is in the cited block but stands for something else passes; a correct number computed in a way other than a share or change of two cited values is removed."
+    de: "Jeder Satz einer KI-Antwort mit einer Zahl oder einem Zitat muss durch den zitierten Block belegt sein: die Zahl (in deutscher oder englischer Schreibweise, in der geschriebenen Genauigkeit) oder die zitierten Wörter müssen dort stehen. Eine Zahl, die im zitierten Block steht, aber etwas anderes meint, besteht; eine richtige Zahl, die anders als als Anteil oder Veränderung zweier zitierter Werte berechnet wurde, wird entfernt."
+  signature:
+    en: "Removed and marked sentences are listed with every answer (check.removed_sentences, check.marked_sentences)."
+    de: "Entfernte und markierte Sätze stehen bei jeder Antwort (check.removed_sentences, check.marked_sentences)."
+  handling:
+    en: "AI runs only after a click; read every AI text against the cited source."
+    de: "KI läuft nur nach einem Klick; jeden KI-Text an der zitierten Quelle prüfen."
+
+# ───────────────────────── standardised line items ─────────────────────────
+line_items:
+  mapped_formula:
+    en: "Taken from the filing as tagged or printed. IFRS/ESEF XBRL: first concept the company reports, in this order: {ifrs}. US-GAAP (SEC): {us}. PDF reports: the statement row whose label matches this item, in the table's scale and currency."
+    de: "Aus dem Bericht übernommen, wie getaggt oder gedruckt. IFRS/ESEF-XBRL: das erste Konzept, das das Unternehmen meldet, in dieser Reihenfolge: {ifrs}. US-GAAP (SEC): {us}. PDF-Berichte: die Abschlusszeile, deren Bezeichnung zu diesem Posten passt, in Skalierung und Währung der Tabelle."
+  sources:
+    - en: "Annual and interim reports in ESEF/iXBRL (filings.xbrl.org, issuer websites) and SEC XBRL company facts"
+      de: "Jahres- und Zwischenberichte in ESEF/iXBRL (filings.xbrl.org, Websites der Emittenten) und SEC-XBRL-Company-Facts"
+    - en: "Statement tables and key-figure text of PDF annual reports where no tagged data exist (page given with each value)"
+      de: "Abschlusstabellen und Kennzahlentext von PDF-Geschäftsberichten, wo keine getaggten Daten existieren (Seite bei jedem Wert)"
+    - en: "Registers of other markets (EDINET, OpenDART and others) with their own mapping"
+      de: "Register anderer Märkte (EDINET, OpenDART und weitere) mit eigener Zuordnung"
+  derived_sources:
+    - en: "Computed from the standardised items named in the formula, for the same company, year and period"
+      de: "Berechnet aus den in der Formel genannten standardisierten Posten, für dasselbe Unternehmen, Jahr und dieselbe Periode"
+  pit:
+    en: "Point in time: every value keeps known_from and known_to; ?as_of=YYYY-MM-DD on the financials returns what was known then. known_from is the filing's publication date for XBRL and register data, and the reading date for PDF values. A replaced value stays in the history and its change is in the correction log."
+    de: "Zeitpunktgenau: Jeder Wert hat known_from und known_to; ?as_of=JJJJ-MM-TT bei den Finanzdaten liefert den damaligen Stand. known_from ist bei XBRL- und Registerdaten das Veröffentlichungsdatum, bei PDF-Werten das Lesedatum. Ein ersetzter Wert bleibt in der Historie, seine Änderung steht im Korrekturlog."
+  limits:
+    - en: "Consolidated group figures; a parent-only statement is not used for these items."
+      de: "Konsolidierte Konzernzahlen; ein Einzelabschluss der Muttergesellschaft wird für diese Posten nicht verwendet."
+    - en: "Where a company reports neither a mapped concept nor a matching PDF row, the item is empty, not zero."
+      de: "Meldet ein Unternehmen weder ein zugeordnetes Konzept noch eine passende PDF-Zeile, bleibt der Posten leer, nicht 0."
+  derived_limits:
+    - en: "Missing optional inputs count as 0 where the formula says first_available(x, 0); a missing required input leaves the item empty."
+      de: "Fehlende optionale Eingangswerte zählen als 0, wo die Formel first_available(x, 0) sagt; ein fehlender Pflicht-Eingangswert lässt den Posten leer."
+  auto_definition:
+    en: "An IFRS concept reported without dimensions that is not one of the curated items: it is kept as its own line item under the IFRS standard label, so nothing a company tags is hidden or renamed."
+    de: "Ein IFRS-Konzept ohne Dimensionen, das keiner der kuratierten Posten ist: Es bleibt ein eigener Posten unter dem IFRS-Standardlabel, damit nichts, was ein Unternehmen taggt, verborgen oder umbenannt wird."
+  auto_formula: {en: "Value of the IFRS concept x_<concept> as tagged (code = snake_case of the concept name).", de: "Wert des IFRS-Konzepts x_<konzept> wie getaggt (Code = snake_case des Konzeptnamens)."}
+  auto_limits:
+    - en: "Only companies that tag this exact concept have a value; company-specific extension concepts are not merged into it."
+      de: "Nur Unternehmen, die genau dieses Konzept taggen, haben einen Wert; unternehmenseigene Erweiterungskonzepte werden nicht damit zusammengeführt."
+  statements:
+    IS:
+      definition: {en: "Income statement item of the fiscal year (a flow over the period).", de: "Posten der Gewinn- und Verlustrechnung des Geschäftsjahres (Stromgröße über den Zeitraum)."}
+      limits:
+        - en: "Presentation by function (cost of sales method) or by nature (total cost method) decides which expense lines exist; a company reports one of them."
+          de: "Die Gliederung nach Funktionen (Umsatzkostenverfahren) oder nach Arten (Gesamtkostenverfahren) bestimmt, welche Aufwandszeilen existieren; ein Unternehmen berichtet eine davon."
+    CI:
+      definition: {en: "Item of the statement of comprehensive income (results not recognised in profit or loss, e.g. currency translation, pension remeasurement).", de: "Posten der Gesamtergebnisrechnung (nicht erfolgswirksame Ergebnisse, z. B. Währungsumrechnung, Neubewertung von Pensionen)."}
+      limits:
+        - en: "Only tagged in XBRL filings; PDF readings rarely contain it."
+          de: "Nur in XBRL-Meldungen getaggt; PDF-Auslesungen enthalten ihn selten."
+    BS:
+      definition: {en: "Balance sheet item at the end of the fiscal year (a stock at the reporting date).", de: "Bilanzposten zum Ende des Geschäftsjahres (Bestandsgröße am Stichtag)."}
+      limits:
+        - en: "A balance at one date: seasonal businesses can look very different a few months later."
+          de: "Ein Bestand zu einem Stichtag: Saisongeschäfte können wenige Monate später ganz anders aussehen."
+    CF:
+      definition: {en: "Cash flow statement item of the fiscal year.", de: "Posten der Kapitalflussrechnung des Geschäftsjahres."}
+      limits:
+        - en: "IFRS lets companies show interest and dividends paid or received in operating, investing or financing activities; operating cash flow is therefore not fully comparable between companies."
+          de: "IFRS erlaubt, gezahlte und erhaltene Zinsen und Dividenden im operativen, Investitions- oder Finanzierungsbereich zu zeigen; der operative Cashflow ist daher zwischen Unternehmen nicht voll vergleichbar."
+    SUP:
+      definition: {en: "Supplementary figure reported with the statements (per-share and share data).", de: "Ergänzende Angabe zu den Abschlüssen (Je-Aktie- und Aktiendaten)."}
+      limits:
+        - en: "Share counts are adjusted for splits only from the report that shows the split on; earlier years keep the count as reported."
+          de: "Aktienzahlen sind erst ab dem Bericht, der den Split zeigt, angepasst; frühere Jahre behalten die berichtete Zahl."
+  items:
+    revenue:
+      definition: {en: "Revenue from the company's ordinary activities (IFRS 15 revenue from contracts with customers, plus other revenue where the company reports total revenue).", de: "Erlöse aus der gewöhnlichen Geschäftstätigkeit (Umsatzerlöse aus Verträgen mit Kunden nach IFRS 15, plus sonstige Erlöse, wo das Unternehmen Gesamterlöse berichtet)."}
+      limits:
+        - en: "Gross or net presentation (agent versus principal) and excise duties included or not change revenue without changing the business."
+          de: "Brutto- oder Nettoausweis (Agent oder Prinzipal) und ein- oder ausgeschlossene Verbrauchsteuern verändern den Umsatz, ohne das Geschäft zu verändern."
+        - en: "Banks and insurers have no revenue in this sense; the item may hold interest income or premiums."
+          de: "Banken und Versicherer haben keinen Umsatz in diesem Sinn; der Posten kann Zinserträge oder Prämien enthalten."
+    operating_income:
+      definition: {en: "Operating profit as presented by the company (IFRS has no defined subtotal for it).", de: "Operatives Ergebnis, wie vom Unternehmen ausgewiesen (IFRS definiert diese Zwischensumme nicht)."}
+      limits:
+        - en: "Whether results of associates, impairments or restructuring are inside operating profit differs between companies (IFRS 18 will define the subtotal from 2027)."
+          de: "Ob Ergebnisse aus assoziierten Unternehmen, Wertminderungen oder Restrukturierung im operativen Ergebnis stehen, unterscheidet sich (IFRS 18 definiert die Zwischensumme ab 2027)."
+    net_income:
+      definition: {en: "Profit or loss for the year including the share of non-controlling interests.", de: "Jahresergebnis einschließlich des Anteils nicht beherrschender Gesellschafter."}
+      limits:
+        - en: "Includes discontinued operations and one-off gains; per-share and return figures use the part attributable to owners."
+          de: "Enthält aufgegebene Geschäftsbereiche und einmalige Gewinne; Je-Aktie- und Renditekennzahlen nutzen den Eigentümern zurechenbaren Teil."
+    net_income_parent:
+      definition: {en: "Part of net income attributable to the owners of the parent company.", de: "Den Eigentümern des Mutterunternehmens zurechenbarer Teil des Jahresergebnisses."}
+      limits:
+        - en: "US-GAAP NetIncomeLoss is used for it; for companies without non-controlling interests it equals net income."
+          de: "Bei US-GAAP wird NetIncomeLoss verwendet; ohne nicht beherrschende Anteile entspricht er dem Jahresergebnis."
+    eps_basic:
+      definition: {en: "Earnings per share: profit attributable to ordinary shareholders divided by the weighted average number of shares (IAS 33).", de: "Ergebnis je Aktie: den Stammaktionären zurechenbarer Gewinn geteilt durch die gewichtete durchschnittliche Aktienzahl (IAS 33)."}
+      limits:
+        - en: "In the currency and per share class the company reports; several share classes (ordinary and preference) can have different EPS."
+          de: "In der Währung und je Aktiengattung, wie berichtet; mehrere Gattungen (Stamm- und Vorzugsaktien) können verschiedene Ergebnisse je Aktie haben."
+    eps_diluted:
+      definition: {en: "Earnings per share after the dilution from options, convertibles and share plans (IAS 33).", de: "Ergebnis je Aktie nach Verwässerung durch Optionen, Wandelanleihen und Aktienpläne (IAS 33)."}
+      limits:
+        - en: "When a company reports no dilution it may tag only basic EPS; diluted EPS is then empty."
+          de: "Meldet ein Unternehmen keine Verwässerung, taggt es oft nur das unverwässerte Ergebnis; das verwässerte bleibt dann leer."
+    cash:
+      definition: {en: "Cash and cash equivalents at the balance sheet date.", de: "Zahlungsmittel und Zahlungsmitteläquivalente am Bilanzstichtag."}
+      limits:
+        - en: "Short-term investments and securities that are not cash equivalents are not included, although companies often count them in their own net debt."
+          de: "Kurzfristige Anlagen und Wertpapiere, die keine Zahlungsmitteläquivalente sind, sind nicht enthalten, obwohl Unternehmen sie oft in ihre eigene Nettoverschuldung einrechnen."
+    total_equity:
+      definition: {en: "Equity including non-controlling interests.", de: "Eigenkapital einschließlich nicht beherrschender Anteile."}
+      limits:
+        - en: "Can be negative after large buybacks or losses; ratios with equity in the denominator then change sign."
+          de: "Kann nach großen Rückkäufen oder Verlusten negativ sein; Quoten mit Eigenkapital im Nenner wechseln dann das Vorzeichen."
+    equity_parent:
+      definition: {en: "Equity attributable to the owners of the parent (total equity minus non-controlling interests).", de: "Den Eigentümern des Mutterunternehmens zurechenbares Eigenkapital (Eigenkapital ohne nicht beherrschende Anteile)."}
+      limits:
+        - en: "Not all companies tag it separately; return on equity then falls back to total equity."
+          de: "Nicht alle Unternehmen taggen es gesondert; die Eigenkapitalrendite nutzt dann das gesamte Eigenkapital."
+    operating_cash_flow:
+      definition: {en: "Net cash from operating activities.", de: "Mittelzufluss aus laufender Geschäftstätigkeit."}
+      limits:
+        - en: "Under IFRS 16 lease payments sit in financing activities, so operating cash flow of lessees is higher than under the former rules."
+          de: "Nach IFRS 16 stehen Leasingzahlungen im Finanzierungsbereich, daher ist der operative Cashflow von Leasingnehmern höher als nach früheren Regeln."
+    capex:
+      definition: {en: "Cash paid for property, plant and equipment.", de: "Auszahlungen für Sachanlagen."}
+      limits:
+        - en: "Assets acquired through leases or acquisitions are not included."
+          de: "Über Leasing oder Übernahmen erworbene Vermögenswerte sind nicht enthalten."
+    dividends_paid:
+      definition: {en: "Dividends paid in cash during the year (to owners of the parent, and to non-controlling interests where reported together).", de: "Im Jahr bar gezahlte Dividenden (an die Eigentümer des Mutterunternehmens und an nicht beherrschende Anteile, wo zusammen berichtet)."}
+      limits:
+        - en: "Paid in the year, not proposed for it: the dividend for fiscal year N is usually paid in N+1."
+          de: "Im Jahr gezahlt, nicht dafür vorgeschlagen: Die Dividende für das Geschäftsjahr N wird meist in N+1 gezahlt."
+    shares_outstanding:
+      definition: {en: "Number of shares outstanding at the reporting date (issued shares minus treasury shares where reported so).", de: "Anzahl ausstehender Aktien am Stichtag (ausgegebene Aktien abzüglich eigener Aktien, wo so berichtet)."}
+      limits:
+        - en: "Some reports give issued shares including treasury shares; counts tagged in thousands or millions are corrected by a separate rule (share units)."
+          de: "Manche Berichte nennen ausgegebene Aktien einschließlich eigener Aktien; in Tausend oder Millionen getaggte Zahlen korrigiert eine eigene Regel (share units)."
+    pension_liabilities:
+      definition: {en: "Net defined benefit liability (pension obligations minus plan assets).", de: "Nettoschuld aus leistungsorientierten Plänen (Pensionsverpflichtungen abzüglich Planvermögen)."}
+      limits:
+        - en: "Not part of total debt or net debt here, although analysts often add it; its size depends on the discount rate."
+          de: "Hier nicht Teil der Finanzschulden oder Nettoverschuldung, obwohl Analysten sie oft hinzurechnen; die Höhe hängt vom Abzinsungssatz ab."
+    depreciation_amortisation:
+      definition: {en: "Depreciation and amortisation expense of the year.", de: "Abschreibungen des Jahres."}
+      limits:
+        - en: "Some companies report it only together with impairments; EBITDA then adds impairments back as well."
+          de: "Manche Unternehmen berichten sie nur zusammen mit Wertminderungen; das EBITDA rechnet dann auch diese wieder hinzu."
+    finance_costs:
+      definition: {en: "Finance costs (interest and similar expenses).", de: "Finanzaufwendungen (Zinsen und ähnliche Aufwendungen)."}
+      limits:
+        - en: "Can include interest on lease liabilities and pensions, foreign exchange losses and fair value changes, depending on the company."
+          de: "Kann je nach Unternehmen Zinsen auf Leasingverbindlichkeiten und Pensionen, Wechselkursverluste und Zeitwertänderungen enthalten."
+    income_tax:
+      definition: {en: "Income tax expense (current and deferred) of continuing operations.", de: "Ertragsteueraufwand (laufend und latent) der fortgeführten Geschäftsbereiche."}
+      limits:
+        - en: "An expense, not the tax paid in cash (that is income_taxes_paid in the cash flow statement)."
+          de: "Ein Aufwand, nicht die bar gezahlte Steuer (diese steht als income_taxes_paid in der Kapitalflussrechnung)."
+    trade_receivables:
+      definition: {en: "Trade and other receivables at the reporting date.", de: "Forderungen aus Lieferungen und Leistungen und sonstige Forderungen am Stichtag."}
+      limits:
+        - en: "Several companies tag trade and other receivables together; receivable days are then overstated."
+          de: "Viele Unternehmen taggen Forderungen aus Lieferungen und Leistungen und sonstige zusammen; die Forderungslaufzeit ist dann zu hoch."
+    inventories:
+      definition: {en: "Inventories at the reporting date.", de: "Vorräte am Stichtag."}
+      limits:
+        - en: "Valuation (FIFO, weighted average) and write-downs differ; service companies have none."
+          de: "Bewertung (FIFO, Durchschnitt) und Abwertungen unterscheiden sich; Dienstleister haben keine."
+    # derived items
+    ebitda:
+      label: {en: "EBITDA", de: "EBITDA"}
+      definition: {en: "Operating profit plus depreciation and amortisation: a rough measure of operating earnings before the cost of fixed assets.", de: "Operatives Ergebnis plus Abschreibungen: grobes Maß für das operative Ergebnis vor den Kosten des Anlagevermögens."}
+      limits:
+        - en: "Not the company's adjusted EBITDA: special items stay in; impairments are added back when the company reports them only together with depreciation."
+          de: "Nicht das bereinigte EBITDA des Unternehmens: Sondereffekte bleiben enthalten; Wertminderungen werden hinzugerechnet, wenn das Unternehmen sie nur zusammen mit Abschreibungen berichtet."
+        - en: "Under IFRS 16 lease costs become depreciation and interest, which raises EBITDA compared with US-GAAP companies with operating leases."
+          de: "Nach IFRS 16 werden Leasingkosten zu Abschreibung und Zins, was das EBITDA gegenüber US-GAAP-Unternehmen mit Operating Leases erhöht."
+    ebit:
+      label: {en: "EBIT", de: "EBIT"}
+      definition: {en: "Earnings before interest and taxes: operating profit, or profit before tax plus net finance costs when no operating profit is reported.", de: "Ergebnis vor Zinsen und Steuern: operatives Ergebnis, oder Ergebnis vor Steuern zuzüglich Finanzergebnis, wenn kein operatives Ergebnis berichtet wird."}
+      limits:
+        - en: "The fallback keeps the share of profit of associates and other non-operating items inside EBIT."
+          de: "Die Ersatzrechnung lässt den Ergebnisanteil assoziierter Unternehmen und andere nicht operative Posten im EBIT."
+    capex_total:
+      label: {en: "Capital expenditure (PP&E + intangibles)", de: "Investitionen (Sachanlagen + immaterielle Vermögenswerte)"}
+      definition: {en: "Cash paid for property, plant and equipment and for intangible assets.", de: "Auszahlungen für Sachanlagen und immaterielle Vermögenswerte."}
+      limits:
+        - en: "Acquisitions of businesses and right-of-use assets from leases are not included."
+          de: "Unternehmenserwerbe und Nutzungsrechte aus Leasing sind nicht enthalten."
+    free_cash_flow:
+      label: {en: "Free cash flow", de: "Free Cashflow"}
+      definition: {en: "Operating cash flow minus capital expenditure on property, plant and equipment and intangibles.", de: "Operativer Cashflow abzüglich Investitionen in Sachanlagen und immaterielle Vermögenswerte."}
+      limits:
+        - en: "Lease payments are not deducted (they are financing cash flows under IFRS 16), so free cash flow of lessees is higher than the companies' own figures that deduct them."
+          de: "Leasingzahlungen werden nicht abgezogen (nach IFRS 16 Finanzierungs-Cashflows), daher ist der Free Cashflow von Leasingnehmern höher als die eigenen Zahlen der Unternehmen, die sie abziehen."
+        - en: "Interest paid is deducted only when the company shows it in operating activities."
+          de: "Gezahlte Zinsen sind nur abgezogen, wenn das Unternehmen sie im operativen Bereich zeigt."
+    total_debt:
+      label: {en: "Total borrowings incl. leases", de: "Finanzschulden inkl. Leasing"}
+      definition: {en: "Non-current and current borrowings plus lease liabilities.", de: "Lang- und kurzfristige Finanzverbindlichkeiten zuzüglich Leasingverbindlichkeiten."}
+      limits:
+        - en: "Pensions, provisions and hybrid capital shown in equity are not included; lease liabilities are."
+          de: "Pensionen, Rückstellungen und im Eigenkapital gezeigtes Hybridkapital sind nicht enthalten; Leasingverbindlichkeiten schon."
+    net_debt:
+      label: {en: "Net debt", de: "Nettofinanzverschuldung"}
+      definition: {en: "Total borrowings including lease liabilities minus cash and cash equivalents. Negative means net cash.", de: "Finanzschulden einschließlich Leasingverbindlichkeiten abzüglich Zahlungsmittel. Negativ bedeutet Nettoliquidität."}
+      limits:
+        - en: "Short-term investments and securities are not deducted and leases are included, so the value is usually higher than the net debt companies report themselves."
+          de: "Kurzfristige Anlagen und Wertpapiere werden nicht abgezogen und Leasing ist enthalten, daher liegt der Wert meist über der Nettoverschuldung, die Unternehmen selbst berichten."
+    working_capital:
+      label: {en: "Working capital", de: "Working Capital"}
+      definition: {en: "Total current assets minus total current liabilities.", de: "Umlaufvermögen abzüglich kurzfristiger Verbindlichkeiten."}
+      limits:
+        - en: "Includes cash and short-term borrowings; operating (trade) working capital as companies report it excludes them."
+          de: "Enthält Zahlungsmittel und kurzfristige Finanzschulden; das operative Working Capital, wie Unternehmen es berichten, schließt sie aus."
+    liabilities_derived:
+      label: {en: "Total liabilities (assets - equity)", de: "Schulden gesamt (Vermögen - Eigenkapital)"}
+      definition: {en: "Total assets minus total equity, used when a company does not report total liabilities.", de: "Bilanzsumme abzüglich Eigenkapital, verwendet, wenn ein Unternehmen keine Summe der Schulden berichtet."}
+      limits:
+        - en: "Exact only when the balance sheet balances; mezzanine items between equity and liabilities end up here."
+          de: "Nur exakt, wenn die Bilanz aufgeht; Mezzanine-Posten zwischen Eigenkapital und Schulden landen hier."
+
+# ───────────────────────── ratios (app/financials/ratios.py) ─────────────────────────
+ratios:
+  sources:
+    - en: "Computed from the standardised line items of the same company and fiscal year (period FY), and of the prior year for averages and growth"
+      de: "Berechnet aus den standardisierten Posten desselben Unternehmens und Geschäftsjahres (Periode FY), für Durchschnitte und Wachstum auch des Vorjahres"
+  pit:
+    en: "Computed from the values current at the time of the request; with ?as_of= on /v1/companies/{key}/ratios from the values known at that date. The screener and KPI history use the current values."
+    de: "Aus den zum Abfragezeitpunkt aktuellen Werten berechnet; mit ?as_of= bei /v1/companies/{key}/ratios aus den an diesem Datum bekannten Werten. Screener und Kennzahlenverlauf nutzen die aktuellen Werte."
+  limits:
+    - en: "A missing input gives no value and a null_reason (missing_input, zero_denominator, no_prior_year); nothing is estimated."
+      de: "Ein fehlender Eingangswert ergibt keinen Wert und einen null_reason (missing_input, zero_denominator, no_prior_year); nichts wird geschätzt."
+  average_limits:
+    - en: "Uses the average of the current and prior year-end balance; without a prior year the year-end balance (flagged year_end_balance)."
+      de: "Nutzt den Durchschnitt aus aktuellem und vorherigem Jahresendbestand; ohne Vorjahr den Jahresendbestand (gekennzeichnet als year_end_balance)."
+  items:
+    gross_margin:
+      group: profitability
+      definition: {en: "Share of revenue left after the cost of goods and services sold.", de: "Anteil des Umsatzes, der nach den Kosten der verkauften Waren und Leistungen bleibt."}
+      limits:
+        - en: "Only for companies that present expenses by function (gross profit reported); under the nature-of-expense method there is no gross profit."
+          de: "Nur für Unternehmen mit Umsatzkostenverfahren (Bruttoergebnis berichtet); beim Gesamtkostenverfahren gibt es kein Bruttoergebnis."
+    operating_margin:
+      group: profitability
+      definition: {en: "Operating profit as a share of revenue.", de: "Operatives Ergebnis im Verhältnis zum Umsatz."}
+      limits:
+        - en: "Inherits what each company puts into operating profit (associates, impairments, restructuring)."
+          de: "Übernimmt, was jedes Unternehmen ins operative Ergebnis aufnimmt (assoziierte Unternehmen, Wertminderungen, Restrukturierung)."
+    ebitda_margin:
+      group: profitability
+      definition: {en: "EBITDA (operating profit plus depreciation and amortisation) as a share of revenue.", de: "EBITDA (operatives Ergebnis plus Abschreibungen) im Verhältnis zum Umsatz."}
+      limits:
+        - en: "Uses the standardised EBITDA, not the company's adjusted EBITDA margin; IFRS 16 raises it for lessees."
+          de: "Nutzt das standardisierte EBITDA, nicht die bereinigte EBITDA-Marge des Unternehmens; IFRS 16 erhöht sie bei Leasingnehmern."
+    pretax_margin:
+      group: profitability
+      definition: {en: "Profit before tax as a share of revenue; includes the financial result.", de: "Ergebnis vor Steuern im Verhältnis zum Umsatz; enthält das Finanzergebnis."}
+      limits:
+        - en: "One-off gains and losses and the financial result move it independently of operations."
+          de: "Einmalige Gewinne und Verluste sowie das Finanzergebnis bewegen sie unabhängig vom operativen Geschäft."
+    net_margin:
+      group: profitability
+      definition: {en: "Net income (including non-controlling interests) as a share of revenue.", de: "Jahresergebnis (einschließlich nicht beherrschender Anteile) im Verhältnis zum Umsatz."}
+      limits:
+        - en: "Includes discontinued operations: a disposal gain can make it exceed the operating margin."
+          de: "Enthält aufgegebene Geschäftsbereiche: Ein Veräußerungsgewinn kann sie über die operative Marge heben."
+    effective_tax_rate:
+      group: profitability
+      definition: {en: "Income tax expense divided by profit before tax.", de: "Ertragsteueraufwand geteilt durch das Ergebnis vor Steuern."}
+      limits:
+        - en: "Meaningless when profit before tax is near zero or negative; deferred taxes and tax-free income move it far from the statutory rate."
+          de: "Ohne Aussage, wenn das Ergebnis vor Steuern nahe null oder negativ ist; latente Steuern und steuerfreie Erträge entfernen sie weit vom Nominalsatz."
+    rnd_intensity:
+      group: profitability
+      definition: {en: "Research and development expense as a share of revenue.", de: "Forschungs- und Entwicklungsaufwand im Verhältnis zum Umsatz."}
+      limits:
+        - en: "Capitalised development costs (IAS 38) are not in the expense line, so companies that capitalise show lower intensity."
+          de: "Aktivierte Entwicklungskosten (IAS 38) stehen nicht im Aufwand; Unternehmen, die aktivieren, zeigen eine niedrigere Quote."
+    sga_ratio:
+      group: profitability
+      definition: {en: "Selling, general and administrative expense as a share of revenue.", de: "Vertriebs-, allgemeine und Verwaltungskosten im Verhältnis zum Umsatz."}
+      limits:
+        - en: "Only where the company tags SG&A as one line; companies reporting selling and administrative costs separately have no value here."
+          de: "Nur wo das Unternehmen diese Kosten in einer Zeile taggt; wer Vertriebs- und Verwaltungskosten getrennt berichtet, hat hier keinen Wert."
+    roe:
+      group: returns
+      definition: {en: "Net income attributable to owners divided by average equity attributable to owners.", de: "Den Eigentümern zurechenbares Jahresergebnis geteilt durch das durchschnittliche den Eigentümern zurechenbare Eigenkapital."}
+      limits:
+        - en: "Falls back to net income and total equity when the parent-only figures are missing; negative or tiny equity makes it meaningless."
+          de: "Nutzt Jahresergebnis und gesamtes Eigenkapital, wenn die Werte für die Eigentümer fehlen; negatives oder sehr kleines Eigenkapital macht sie aussagelos."
+    roa:
+      group: returns
+      definition: {en: "Net income divided by average total assets.", de: "Jahresergebnis geteilt durch die durchschnittliche Bilanzsumme."}
+      limits:
+        - en: "Not comparable between asset-heavy and asset-light businesses; for banks a fraction of a percent is normal."
+          de: "Zwischen anlageintensiven und anlagearmen Geschäften nicht vergleichbar; bei Banken ist ein Bruchteil eines Prozents normal."
+    roce:
+      group: returns
+      definition: {en: "Operating profit divided by capital employed, approximated as total assets minus current liabilities at year end.", de: "Operatives Ergebnis geteilt durch das eingesetzte Kapital, angenähert als Bilanzsumme abzüglich kurzfristiger Verbindlichkeiten zum Jahresende."}
+      limits:
+        - en: "An approximation: cash and goodwill stay in capital employed and no average is used; companies' own ROCE usually differs."
+          de: "Eine Näherung: Zahlungsmittel und Geschäftswert bleiben im eingesetzten Kapital, es wird kein Durchschnitt gebildet; die eigene ROCE der Unternehmen weicht meist ab."
+    asset_turnover:
+      group: efficiency
+      definition: {en: "Revenue divided by average total assets.", de: "Umsatz geteilt durch die durchschnittliche Bilanzsumme."}
+      limits:
+        - en: "Acquisitions late in the year inflate assets without a full year of revenue."
+          de: "Übernahmen spät im Jahr erhöhen das Vermögen ohne ein volles Jahr Umsatz."
+    equity_ratio:
+      group: balance_sheet
+      definition: {en: "Total equity divided by total assets.", de: "Eigenkapital geteilt durch die Bilanzsumme."}
+      limits:
+        - en: "Uses total equity including non-controlling interests; the company's own figure may exclude them or add hybrid capital."
+          de: "Nutzt das Eigenkapital einschließlich nicht beherrschender Anteile; die eigene Angabe des Unternehmens kann sie ausschließen oder Hybridkapital hinzurechnen."
+    debt_to_equity:
+      group: balance_sheet
+      definition: {en: "Total borrowings including leases divided by total equity.", de: "Finanzschulden einschließlich Leasing geteilt durch das Eigenkapital."}
+      limits:
+        - en: "Negative or tiny equity makes it meaningless; leases are included."
+          de: "Negatives oder sehr kleines Eigenkapital macht ihn aussagelos; Leasing ist enthalten."
+    net_debt_to_ebitda:
+      group: balance_sheet
+      definition: {en: "Net debt divided by EBITDA: roughly how many years of operating earnings repay the net debt.", de: "Nettofinanzverschuldung geteilt durch EBITDA: grob, wie viele Jahre operativer Ertrag die Nettoschulden tilgen."}
+      limits:
+        - en: "Built from the standardised net debt (leases in, short-term investments not deducted) and EBITDA; covenant definitions differ. Negative EBITDA gives a negative value that is not a low leverage."
+          de: "Aus der standardisierten Nettoverschuldung (Leasing enthalten, kurzfristige Anlagen nicht abgezogen) und dem EBITDA gebildet; Covenant-Definitionen weichen ab. Negatives EBITDA ergibt einen negativen Wert, der keine niedrige Verschuldung bedeutet."
+    gearing:
+      group: balance_sheet
+      definition: {en: "Net debt divided by total equity.", de: "Nettofinanzverschuldung geteilt durch das Eigenkapital."}
+      limits:
+        - en: "Negative values mean net cash; negative equity makes it meaningless."
+          de: "Negative Werte bedeuten Nettoliquidität; negatives Eigenkapital macht ihn aussagelos."
+    current_ratio:
+      group: liquidity
+      definition: {en: "Current assets divided by current liabilities.", de: "Umlaufvermögen geteilt durch kurzfristige Verbindlichkeiten."}
+      limits:
+        - en: "A balance at one date; inventories that are hard to sell count in full."
+          de: "Ein Stichtagswert; schwer verkäufliche Vorräte zählen voll."
+    quick_ratio:
+      group: liquidity
+      definition: {en: "Current assets without inventories divided by current liabilities.", de: "Umlaufvermögen ohne Vorräte geteilt durch kurzfristige Verbindlichkeiten."}
+      limits:
+        - en: "Missing inventories count as zero (no inventories), which is right for service companies and wrong when the line is just not reported."
+          de: "Fehlende Vorräte zählen als null (keine Vorräte); das stimmt bei Dienstleistern und ist falsch, wenn die Zeile nur nicht berichtet ist."
+    cash_ratio:
+      group: liquidity
+      definition: {en: "Cash and cash equivalents divided by current liabilities.", de: "Zahlungsmittel geteilt durch kurzfristige Verbindlichkeiten."}
+      limits:
+        - en: "Short-term investments are not counted as cash."
+          de: "Kurzfristige Anlagen zählen nicht als Zahlungsmittel."
+    interest_coverage:
+      group: liquidity
+      definition: {en: "Operating profit divided by finance costs (absolute value).", de: "Operatives Ergebnis geteilt durch den Finanzaufwand (Absolutbetrag)."}
+      limits:
+        - en: "Finance costs may include foreign exchange and fair value losses besides interest; with tiny finance costs the value explodes."
+          de: "Der Finanzaufwand kann neben Zinsen Wechselkurs- und Zeitwertverluste enthalten; bei sehr kleinem Finanzaufwand wird der Wert extrem."
+    cash_conversion:
+      group: cash_flow
+      definition: {en: "Operating cash flow divided by net income: how much of the profit arrives as cash.", de: "Operativer Cashflow geteilt durch das Jahresergebnis: wie viel des Gewinns als Geld ankommt."}
+      limits:
+        - en: "Not the company's cash conversion rate (often free cash flow / adjusted net income); meaningless with net income near zero or negative."
+          de: "Nicht die Cash-Conversion-Rate des Unternehmens (oft Free Cashflow / bereinigtes Ergebnis); ohne Aussage bei einem Ergebnis nahe null oder negativ."
+    fcf_margin:
+      group: cash_flow
+      definition: {en: "Free cash flow (operating cash flow minus capital expenditure) as a share of revenue.", de: "Free Cashflow (operativer Cashflow minus Investitionen) im Verhältnis zum Umsatz."}
+      limits:
+        - en: "Lease payments are not deducted from the standardised free cash flow."
+          de: "Leasingzahlungen sind im standardisierten Free Cashflow nicht abgezogen."
+    capex_to_revenue:
+      group: cash_flow
+      definition: {en: "Capital expenditure on property, plant and equipment and intangibles as a share of revenue.", de: "Investitionen in Sachanlagen und immaterielle Vermögenswerte im Verhältnis zum Umsatz."}
+      limits:
+        - en: "Missing intangible capex counts as zero; leased assets are not included."
+          de: "Fehlende Investitionen in immaterielle Werte zählen als null; geleaste Vermögenswerte sind nicht enthalten."
+    capex_to_ocf:
+      group: cash_flow
+      definition: {en: "Capital expenditure as a share of operating cash flow.", de: "Investitionen im Verhältnis zum operativen Cashflow."}
+      limits:
+        - en: "Negative operating cash flow gives a negative value without meaning."
+          de: "Negativer operativer Cashflow ergibt einen negativen Wert ohne Aussage."
+    inventory_turnover:
+      group: efficiency
+      definition: {en: "Cost of sales divided by average inventories.", de: "Umsatzkosten geteilt durch die durchschnittlichen Vorräte."}
+      limits:
+        - en: "Needs cost of sales, so only for companies presenting expenses by function."
+          de: "Braucht die Umsatzkosten, daher nur für Unternehmen mit Umsatzkostenverfahren."
+    receivable_days:
+      group: efficiency
+      definition: {en: "Average trade receivables divided by revenue, times 365 (days sales outstanding).", de: "Durchschnittliche Forderungen aus Lieferungen und Leistungen geteilt durch den Umsatz, mal 365 (Forderungslaufzeit)."}
+      limits:
+        - en: "Companies that tag trade and other receivables together, or sell receivables (factoring), distort it."
+          de: "Unternehmen, die Forderungen aus Lieferungen und Leistungen mit sonstigen zusammen taggen oder Forderungen verkaufen (Factoring), verzerren sie."
+    payable_days:
+      group: efficiency
+      definition: {en: "Average trade payables divided by cost of sales, times 365.", de: "Durchschnittliche Verbindlichkeiten aus Lieferungen und Leistungen geteilt durch die Umsatzkosten, mal 365."}
+      limits:
+        - en: "Trade payables often include other payables; needs cost of sales (function-of-expense method)."
+          de: "Verbindlichkeiten aus Lieferungen und Leistungen enthalten oft sonstige Verbindlichkeiten; braucht die Umsatzkosten (Umsatzkostenverfahren)."
+    payout_ratio:
+      group: shareholder
+      definition: {en: "Dividends paid in the year divided by net income attributable to owners.", de: "Im Jahr gezahlte Dividenden geteilt durch das den Eigentümern zurechenbare Ergebnis."}
+      limits:
+        - en: "Dividends paid in year N are usually those for year N-1, so the ratio mixes two years; the company's payout ratio relates the proposed dividend to the same year's earnings."
+          de: "Im Jahr N gezahlte Dividenden sind meist die für N-1, die Quote mischt also zwei Jahre; die Ausschüttungsquote des Unternehmens bezieht die vorgeschlagene Dividende auf das Ergebnis desselben Jahres."
+    shareholder_return_to_fcf:
+      group: shareholder
+      definition: {en: "Dividends paid plus share buybacks, divided by free cash flow.", de: "Gezahlte Dividenden plus Aktienrückkäufe geteilt durch den Free Cashflow."}
+      limits:
+        - en: "Above 100 % means distributions were financed from cash or debt; negative free cash flow gives a negative value."
+          de: "Über 100 % heißt, Ausschüttungen wurden aus Liquidität oder Schulden bezahlt; negativer Free Cashflow ergibt einen negativen Wert."
+    revenue_growth:
+      group: growth
+      definition: {en: "Change of revenue against the prior fiscal year, relative to the prior year's value.", de: "Veränderung des Umsatzes gegenüber dem vorherigen Geschäftsjahr, bezogen auf den Vorjahreswert."}
+      limits:
+        - en: "Includes acquisitions, disposals and currency effects (not organic growth); the prior year is its latest, possibly restated, value."
+          de: "Enthält Zukäufe, Verkäufe und Währungseffekte (kein organisches Wachstum); das Vorjahr ist sein letzter, ggf. angepasster Wert."
+    operating_income_growth:
+      group: growth
+      definition: {en: "Change of operating profit against the prior year, relative to the absolute prior-year value.", de: "Veränderung des operativen Ergebnisses gegenüber dem Vorjahr, bezogen auf den Absolutwert des Vorjahres."}
+      limits:
+        - en: "Dividing by the absolute prior value keeps the sign meaningful when the prior year was a loss, but the size is then hard to interpret."
+          de: "Die Division durch den Absolutwert hält das Vorzeichen sinnvoll, wenn das Vorjahr ein Verlust war, die Höhe ist dann aber schwer zu deuten."
+    net_income_growth:
+      group: growth
+      definition: {en: "Change of net income against the prior year, relative to the absolute prior-year value.", de: "Veränderung des Jahresergebnisses gegenüber dem Vorjahr, bezogen auf den Absolutwert des Vorjahres."}
+      limits:
+        - en: "One-off items in either year dominate it."
+          de: "Einmaleffekte in einem der beiden Jahre bestimmen sie."
+    eps_growth:
+      group: growth
+      definition: {en: "Change of basic earnings per share against the prior year.", de: "Veränderung des unverwässerten Ergebnisses je Aktie gegenüber dem Vorjahr."}
+      limits:
+        - en: "Share splits in the series without restated prior years distort it."
+          de: "Aktiensplits in der Reihe ohne angepasste Vorjahre verzerren sie."
+    book_value_per_share:
+      group: shareholder
+      definition: {en: "Equity attributable to owners divided by shares outstanding at year end.", de: "Den Eigentümern zurechenbares Eigenkapital geteilt durch die ausstehenden Aktien zum Jahresende."}
+      limits:
+        - en: "Several share classes are counted together; the share count may include treasury shares where the report gives only issued shares."
+          de: "Mehrere Aktiengattungen werden zusammen gezählt; die Aktienzahl kann eigene Aktien enthalten, wo der Bericht nur ausgegebene Aktien nennt."
+
+# ───────────────────────── scores (app/scores) ─────────────────────────
+scores:
+  sources:
+    - en: "Standardised line items and ratios of the company, current and prior fiscal year (Beneish also the year before)"
+      de: "Standardisierte Posten und Quoten des Unternehmens, aktuelles und vorheriges Geschäftsjahr (Beneish auch das Jahr davor)"
+  pit:
+    en: "Recomputed by the scores job from the values current at that time; earlier score values are not kept. The trace names the source filing."
+    de: "Vom Score-Job aus den dann aktuellen Werten neu berechnet; frühere Score-Werte werden nicht aufbewahrt. Die Herleitung nennt das Quelldokument."
+  limits:
+    - en: "Screening signals for teaching and research, not ratings or predictions for a single company."
+      de: "Screening-Signale für Lehre und Forschung, keine Ratings oder Prognosen für ein einzelnes Unternehmen."
+  items:
+    piotroski_f:
+      version: "Piotroski (2000)"
+      formula: {en: "One point for each of 9 tests passed: ROA > 0, operating cash flow > 0, ROA rising, operating cash flow / assets > ROA, leverage falling, current ratio rising, no new shares, gross margin rising, asset turnover rising.", de: "Ein Punkt je bestandenem der 9 Tests: ROA > 0, operativer Cashflow > 0, ROA steigend, operativer Cashflow / Vermögen > ROA, Verschuldung sinkend, Liquidität 3. Grades steigend, keine neuen Aktien, Bruttomarge steigend, Kapitalumschlag steigend."}
+      inputs: [net_income, total_assets, operating_cash_flow, noncurrent_borrowings, total_current_assets, total_current_liabilities, shares_weighted_basic, gross_profit, revenue]
+      limits:
+        - en: "Published only when at least 7 of the 9 signals are computable; the missing ones count as not passed. Built for value stocks; most informative for low price-to-book companies."
+          de: "Nur veröffentlicht, wenn mindestens 7 der 9 Signale berechenbar sind; fehlende zählen als nicht bestanden. Für Value-Aktien entwickelt; am aussagekräftigsten bei niedrigem Kurs-Buchwert-Verhältnis."
+    altman_z:
+      version: "Altman Z' / Z'' book-value variants"
+      formula: {en: "Manufacturing Z' = 0.717 X1 + 0.847 X2 + 3.107 X3 + 0.420 X4 + 0.998 X5; other companies Z'' = 6.56 X1 + 3.26 X2 + 6.72 X3 + 1.05 X4, with X1 working capital / assets, X2 retained earnings / assets, X3 EBIT / assets, X4 book equity / liabilities, X5 revenue / assets.", de: "Industrie Z' = 0,717 X1 + 0,847 X2 + 3,107 X3 + 0,420 X4 + 0,998 X5; andere Z'' = 6,56 X1 + 3,26 X2 + 6,72 X3 + 1,05 X4, mit X1 Working Capital / Vermögen, X2 Gewinnrücklagen / Vermögen, X3 EBIT / Vermögen, X4 Buch-Eigenkapital / Schulden, X5 Umsatz / Vermögen."}
+      inputs: [total_current_assets, total_current_liabilities, retained_earnings, ebit, total_equity, total_liabilities, revenue, total_assets]
+      limits:
+        - en: "Book-value variants (no market prices); calibrated on US companies decades ago. Not applicable to banks and insurers. Retained earnings are often missing for PDF readings."
+          de: "Buchwert-Varianten (keine Marktpreise); vor Jahrzehnten an US-Unternehmen kalibriert. Nicht anwendbar auf Banken und Versicherer. Gewinnrücklagen fehlen bei PDF-Auslesungen oft."
+    beneish_m:
+      version: "Beneish (1999), 8 variables"
+      formula: {en: "M = -4.84 + 0.920 DSRI + 0.528 GMI + 0.404 AQI + 0.892 SGI + 0.115 DEPI - 0.172 SGAI + 4.679 TATA - 0.327 LVGI; above -1.78 flagged as possible earnings manipulation.", de: "M = -4,84 + 0,920 DSRI + 0,528 GMI + 0,404 AQI + 0,892 SGI + 0,115 DEPI - 0,172 SGAI + 4,679 TATA - 0,327 LVGI; über -1,78 als mögliche Ergebnismanipulation markiert."}
+      inputs: [trade_receivables, revenue, gross_profit, total_current_assets, ppe, total_assets, depreciation_amortisation, selling_general_admin, net_income, operating_cash_flow, total_liabilities]
+      limits:
+        - en: "Shown only when all eight inputs exist for both years; a screening signal with many false positives (fast growers), never proof. Not for banks and insurers."
+          de: "Nur gezeigt, wenn alle acht Eingangswerte für beide Jahre vorliegen; ein Screening-Signal mit vielen Fehlalarmen (schnell wachsende Unternehmen), nie ein Beweis. Nicht für Banken und Versicherer."
+    quality_score:
+      version: "opencompanyfacts_quality_v1"
+      formula: {en: "Four pillars of 0-25 points (profitability: ROE / 20 %, operating margin / 20 %; stability: margin volatility, share of profitable years; balance sheet: equity ratio / 50 %, 1 - net debt/EBITDA / 4; cash conversion: OCF / net income, FCF margin / 15 %), each component clamped to 0-1.", de: "Vier Säulen zu 0-25 Punkten (Rentabilität: Eigenkapitalrendite / 20 %, operative Marge / 20 %; Stabilität: Schwankung der Marge, Anteil profitabler Jahre; Bilanz: Eigenkapitalquote / 50 %, 1 - Nettoverschuldung/EBITDA / 4; Cash-Conversion: operativer Cashflow / Ergebnis, FCF-Marge / 15 %), jede Komponente auf 0-1 begrenzt."}
+      inputs: [roe, operating_margin, net_income, equity_ratio, net_debt_to_ebitda, operating_cash_flow, fcf_margin]
+      limits:
+        - en: "Our own open formula, not validated against returns or defaults. Missing pillars are left out and the score is rescaled (flagged rescaled); at least 2 pillars are needed."
+          de: "Unsere eigene offene Formel, nicht an Renditen oder Ausfällen validiert. Fehlende Säulen bleiben weg und der Score wird hochskaliert (gekennzeichnet als rescaled); mindestens 2 Säulen sind nötig."
+
+# ───────────────────────── market metrics (app/prices/metrics.py) ─────────────────────────
+market:
+  sources:
+    - en: "Latest stored close from the price provider the operator configured (opt-in), and the latest annual standardised values"
+      de: "Letzter gespeicherter Schlusskurs vom Kursanbieter, den der Betreiber eingerichtet hat (optional), und die letzten standardisierten Jahreswerte"
+  pit:
+    en: "Not point in time: recomputed by the market_metrics job from the latest stored close; attached to the latest fiscal year. Never exported."
+    de: "Nicht zeitpunktgenau: vom Job market_metrics aus dem letzten gespeicherten Schlusskurs neu berechnet; dem letzten Geschäftsjahr zugeordnet. Nie exportiert."
+  limits:
+    - en: "Only on instances with a price provider; the close can be stale (badge \"out of date\" after two trading days of the home exchange)."
+      de: "Nur auf Instanzen mit Kursanbieter; der Schlusskurs kann veraltet sein (Hinweis „veraltet“ nach zwei Handelstagen der Heimatbörse)."
+  items:
+    market_cap:
+      definition: {en: "Market value of the equity.", de: "Börsenwert des Eigenkapitals."}
+      inputs: [close, shares_outstanding]
+      limits:
+        - en: "Share count from the latest annual report; several share classes priced with one line's close."
+          de: "Aktienzahl aus dem letzten Geschäftsbericht; mehrere Aktiengattungen mit dem Kurs einer Linie bewertet."
+    pe:
+      definition: {en: "Price-earnings ratio.", de: "Kurs-Gewinn-Verhältnis."}
+      inputs: [close, eps_diluted, net_income_parent]
+      limits:
+        - en: "Trailing: uses the last annual earnings, not forecasts; empty for losses."
+          de: "Historisch: nutzt das letzte Jahresergebnis, keine Prognosen; leer bei Verlusten."
+    pb:
+      definition: {en: "Price-to-book ratio.", de: "Kurs-Buchwert-Verhältnis."}
+      inputs: [close, shares_outstanding, equity_parent]
+      limits:
+        - en: "Empty for negative equity; intangible-heavy companies have structurally high values."
+          de: "Leer bei negativem Eigenkapital; Unternehmen mit viel immateriellem Vermögen haben strukturell hohe Werte."
+    ev:
+      definition: {en: "Enterprise value: market cap plus net debt.", de: "Unternehmenswert: Marktkapitalisierung plus Nettofinanzverschuldung."}
+      inputs: [market_cap, net_debt]
+      limits:
+        - en: "Uses the standardised net debt (leases in, pensions and minorities not added, short-term investments not deducted)."
+          de: "Nutzt die standardisierte Nettoverschuldung (Leasing enthalten, Pensionen und Minderheiten nicht addiert, kurzfristige Anlagen nicht abgezogen)."
+    ev_ebitda:
+      definition: {en: "Enterprise value divided by EBITDA.", de: "Unternehmenswert geteilt durch EBITDA."}
+      inputs: [ev, ebitda]
+      limits:
+        - en: "Empty when EBITDA is zero or negative; IFRS 16 raises EBITDA and EV together, so IFRS and US-GAAP values differ."
+          de: "Leer, wenn das EBITDA null oder negativ ist; IFRS 16 erhöht EBITDA und EV zugleich, daher weichen IFRS- und US-GAAP-Werte ab."
+    dividend_yield:
+      definition: {en: "Dividend per share of the last fiscal year divided by the close.", de: "Dividende je Aktie des letzten Geschäftsjahres geteilt durch den Schlusskurs."}
+      inputs: [dividends_per_share, close]
+      limits:
+        - en: "Backward-looking: a cut or special dividend after the last report is not reflected."
+          de: "Rückblickend: Eine Kürzung oder Sonderdividende nach dem letzten Bericht ist nicht berücksichtigt."
+    fcf_yield:
+      definition: {en: "Free cash flow divided by market cap.", de: "Free Cashflow geteilt durch die Marktkapitalisierung."}
+      inputs: [free_cash_flow, market_cap]
+      limits:
+        - en: "Uses the standardised free cash flow (lease payments not deducted)."
+          de: "Nutzt den standardisierten Free Cashflow (Leasingzahlungen nicht abgezogen)."
+
+# ───────────────────────── market-wide indices and analyses (round 2 and 3) ─────────────────────────
+# Each item: kind (market | score | ratio), category, unit, label, definition, formula, inputs, sources, pit, limits,
+# docs, api. Read by app/methodology.py (_analytics).
+analytics:
+  items:
+    market_sentiment_index:
+      kind: market
+      category: market_wide
+      unit: "0-100"
+      label: {en: "Market sentiment index", de: "Markt-Stimmungsindex"}
+      definition: {en: "OCF sentiment index per region (US, DE, EU) from 0 (very pessimistic) to 100 (very optimistic): the mean of up to seven component percentiles, each against its own last three years.", de: "OCF-Stimmungsindex je Region (US, DE, EU) von 0 (sehr pessimistisch) bis 100 (sehr optimistisch): Mittel von bis zu sieben Komponenten-Perzentilen, jedes gegen die eigenen letzten drei Jahre."}
+      formula: {en: "mean of the percentiles of breadth, new highs vs. lows, 125-day momentum, volatility (inverted), stocks vs. government bonds, news sentiment and CFTC futures positioning; at least 3 components", de: "Mittel der Perzentile von Marktbreite, neuen Hochs gegenüber Tiefs, 125-Tage-Momentum, Volatilität (umgekehrt), Aktien gegenüber Staatsanleihen, Nachrichtenstimmung und CFTC-Futures-Positionierung; mindestens 3 Komponenten"}
+      inputs: [market_breadth, index_levels, yield_curve_points, news_sentiment, cot_positions]
+      sources:
+        - {en: "Stored closes and index levels of the optional price provider, ECB/Bundesbank/US Treasury yield curves, headline sentiment, CFTC Commitments of Traders", de: "Gespeicherte Schlusskurse und Indexstände des optionalen Kursanbieters, Zinskurven von EZB/Bundesbank/US Treasury, Schlagzeilen-Stimmung, CFTC Commitments of Traders"}
+      pit: {en: "Recomputed daily after the prices for the whole history; earlier values can move when late bars arrive. Never exported.", de: "Täglich nach den Kursen für die ganze Historie neu berechnet; frühere Werte können sich bei nachgelieferten Kursen ändern. Nie exportiert."}
+      limits:
+        - {en: "Percentiles against three years: a long bull market makes 'normal' look pessimistic. Equal weights are a choice, not an estimate.", de: "Perzentile gegen drei Jahre: In einem langen Aufschwung wirkt 'normal' pessimistisch. Gleiche Gewichte sind eine Festlegung, keine Schätzung."}
+        - {en: "Members are today's index members (survivorship); news sentiment covers only headlines matched to companies.", de: "Mitglieder sind die heutigen Indexmitglieder (Survivorship); die Nachrichtenstimmung umfasst nur Unternehmen zugeordnete Schlagzeilen."}
+      docs: ["docs/methods/market-sentiment.md", "app/market_sentiment/__init__.py"]
+      api: ["/v1/market/sentiment", "/v1/market/sentiment/history"]
+    market_breadth:
+      kind: market
+      category: market_wide
+      unit: "%"
+      label: {en: "Market breadth", de: "Marktbreite"}
+      definition: {en: "Per index and trading day: advancers and decliners, members above their 50- and 200-day lines, new 52-week highs and lows.", de: "Je Index und Handelstag: steigende und fallende Werte, Mitglieder über ihrer 50- und 200-Tage-Linie, neue 52-Wochen-Hochs und -Tiefs."}
+      formula: {en: "above_50 / with_50 (members with 50 bars); (new_highs - new_lows) / with_52w; a member counts on a day only with a bar on that day", de: "above_50 / with_50 (Mitglieder mit 50 Kursen); (neue Hochs - neue Tiefs) / with_52w; ein Mitglied zählt an einem Tag nur mit Kurs an diesem Tag"}
+      inputs: [price_bars, index_members]
+      sources:
+        - {en: "Stored closes of the optional price provider", de: "Gespeicherte Schlusskurse des optionalen Kursanbieters"}
+      pit: {en: "Computed after the daily prices; the last 10 days are recomputed (late bars). Older rows keep the members of their day.", de: "Nach den Tageskursen berechnet; die letzten 10 Tage werden neu berechnet (nachgelieferte Kurse). Ältere Zeilen behalten die Mitglieder ihres Tages."}
+      limits:
+        - {en: "Closes, not intraday highs; members of several exchanges with different holidays make thin days, which are left out below half the members.", de: "Schlusskurse, keine Tageshochs; Mitglieder an Börsen mit verschiedenen Feiertagen ergeben dünne Tage, die unter der Hälfte der Mitglieder entfallen."}
+      docs: ["app/market_overview.py"]
+      api: ["/v1/market/breadth"]
+    sector_returns:
+      kind: market
+      category: market_wide
+      unit: "%"
+      label: {en: "Sector returns", de: "Sektorrenditen"}
+      definition: {en: "Return of each OICS sector within an index over 1 day, 1 week, 1 month, year to date and 1 year, equal-weighted and weighted by market cap at the start.", de: "Rendite jedes OICS-Sektors innerhalb eines Index über 1 Tag, 1 Woche, 1 Monat, seit Jahresbeginn und 1 Jahr, gleichgewichtet und nach Börsenwert zu Beginn gewichtet."}
+      formula: {en: "mean of the members' close-to-close returns from the base date; cap-weighted with the EUR market cap at the base date", de: "Mittel der Renditen der Mitglieder vom Basisdatum; kapitalgewichtet mit dem Börsenwert in EUR zum Basisdatum"}
+      inputs: [price_bars, market_cap, oics]
+      sources:
+        - {en: "Stored closes, share counts of the latest annual report, ECB reference rates", de: "Gespeicherte Schlusskurse, Aktienzahlen des letzten Geschäftsberichts, EZB-Referenzkurse"}
+      pit: {en: "Recomputed daily from the latest prices; not kept per day.", de: "Täglich aus den letzten Kursen neu berechnet; nicht je Tag gespeichert."}
+      limits:
+        - {en: "Price returns (no dividends); sectors with few members swing with one share; the share count is that of the last report.", de: "Kursrenditen (ohne Dividenden); Sektoren mit wenigen Mitgliedern schwanken mit einer Aktie; die Aktienzahl ist die des letzten Berichts."}
+      docs: ["app/market_overview.py"]
+      api: ["/v1/market/sectors"]
+    price_move_excess_return:
+      kind: market
+      category: price_moves
+      unit: "%"
+      label: {en: "Excess return, beta and lift of price moves", de: "Überrendite, Beta und Lift von Kursbewegungen"}
+      definition: {en: "A move is abnormal when the share's return minus beta times the benchmark return exceeds its threshold; the lift compares how often news follows such a move with the base rate on ordinary days.", de: "Eine Bewegung ist auffällig, wenn die Rendite der Aktie minus Beta mal Vergleichsindex-Rendite ihre Schwelle übersteigt; der Lift vergleicht, wie oft Nachrichten einer solchen Bewegung folgen, mit der Grundrate gewöhnlicher Tage."}
+      formula: {en: "excess = r - beta x r_index; beta from the previous 250 trading days (at least 60), shrunk towards 1; lift = share of moves with news / base rate of news days", de: "Überrendite = r - Beta x r_Index; Beta aus den vorherigen 250 Handelstagen (mindestens 60), Richtung 1 geschrumpft; Lift = Anteil der Bewegungen mit Nachricht / Grundrate der Nachrichtentage"}
+      inputs: [price_bars, index_levels, news_items]
+      sources:
+        - {en: "Stored closes and index levels of the optional price provider, matched headlines", de: "Gespeicherte Schlusskurse und Indexstände des optionalen Kursanbieters, zugeordnete Schlagzeilen"}
+      pit: {en: "Events are stored when detected (detected_at); the base rate and lift are recomputed. Never exported.", de: "Ereignisse werden bei Erkennung gespeichert (detected_at); Grundrate und Lift werden neu berechnet. Nie exportiert."}
+      limits:
+        - {en: "Benchmark: highest-ranked index of the company, else the main index of the listing country; routine news types never count as an explanation.", de: "Vergleichsindex: höchstrangiger Index des Unternehmens, sonst Hauptindex des Börsenlandes; Routine-Meldungen zählen nie als Erklärung."}
+        - {en: "'No news found' means no matched headline in the sources read, not that there was none.", de: "'Keine Nachricht gefunden' heißt: keine zugeordnete Schlagzeile in den gelesenen Quellen, nicht dass es keine gab."}
+      docs: ["app/price_moves.py"]
+      api: ["/v1/companies/{key}/price-moves", "/v1/market/moves/scorecard"]
+    accuracy_hit_rate:
+      kind: score
+      category: track_record
+      unit: "%"
+      label: {en: "Track record hit rate (Wilson interval)", de: "Trefferquote der Treffsicherheit (Wilson-Intervall)"}
+      definition: {en: "Share of resolved signals, guidance or consensus values that were right, with a 95 % Wilson score interval; shown only from 30 resolved cases.", de: "Anteil der aufgelösten Signale, Prognosen oder Konsenswerte, die zutrafen, mit 95-%-Wilson-Intervall; erst ab 30 aufgelösten Fällen gezeigt."}
+      formula: {en: "p = yes / (yes + no); Wilson: (p + z²/2n ± z·sqrt(p(1-p)/n + z²/4n²)) / (1 + z²/n), z = 1.96; void cases left out", de: "p = ja / (ja + nein); Wilson: (p + z²/2n ± z·sqrt(p(1-p)/n + z²/4n²)) / (1 + z²/n), z = 1,96; ungültige Fälle ausgelassen"}
+      inputs: [accuracy_signals, accuracy_guidance, accuracy_consensus]
+      sources:
+        - {en: "Own signals with rules fixed when recorded, company guidance and published consensus against the first published figures", de: "Eigene Signale mit bei Erfassung festgelegter Regel, Unternehmensprognosen und veröffentlichter Konsens gegen die zuerst veröffentlichten Zahlen"}
+      pit: {en: "A signal is recorded with its rule and resolved after 6 and 12 months; reconstructed (backtest) records are kept apart from live ones.", de: "Ein Signal wird mit seiner Regel erfasst und nach 6 und 12 Monaten aufgelöst; rekonstruierte (Backtest-)Einträge bleiben von Live-Einträgen getrennt."}
+      limits:
+        - {en: "Survivorship (only companies that still have prices), today's index membership as benchmark, overlapping horizons (cases are not independent).", de: "Survivorship (nur Unternehmen, die noch Kurse haben), heutige Indexmitgliedschaft als Vergleich, überlappende Horizonte (Fälle sind nicht unabhängig)."}
+      docs: ["docs/methods/accuracy.md", "app/accuracy"]
+      api: ["/v1/accuracy", "/v1/accuracy/breakdown", "/v1/companies/{key}/accuracy"]
+    crypto_mnav:
+      kind: market
+      category: crypto
+      unit: "x"
+      label: {en: "Crypto mNAV", de: "Krypto-mNAV"}
+      definition: {en: "Market cap of a company divided by the current value of the crypto it reports holding.", de: "Börsenwert eines Unternehmens geteilt durch den aktuellen Wert der Kryptowerte, die es als Bestand meldet."}
+      formula: {en: "market_cap / (units held x latest daily close); also the share of market cap and the effect of a 10 % move", de: "Börsenwert / (gehaltene Einheiten x letzter Tagesschlusskurs); dazu Anteil am Börsenwert und Wirkung einer 10-%-Bewegung"}
+      inputs: [company_crypto_holdings, crypto_prices, market_cap]
+      sources:
+        - {en: "Holdings from SEC XBRL frames and holding sentences in report text; daily closes from CoinPaprika (attribution)", de: "Bestände aus SEC-XBRL-Frames und Bestandssätzen im Berichtstext; Tagesschlusskurse von CoinPaprika (Quellenangabe)"}
+      pit: {en: "Holdings are dated by the balance-sheet date or the date the sentence states; the value uses today's close. Prices never exported.", de: "Bestände sind auf den Bilanzstichtag oder das im Satz genannte Datum datiert; der Wert nutzt den heutigen Kurs. Kurse nie exportiert."}
+      limits:
+        - {en: "Holdings can be months old; debt and other assets are ignored, so mNAV is not a valuation. Spot crypto funds are left out of the ranking by default.", de: "Bestände können Monate alt sein; Schulden und andere Vermögenswerte bleiben unberücksichtigt, mNAV ist also keine Bewertung. Krypto-Spotfonds sind standardmäßig nicht in der Rangliste."}
+      docs: ["docs/methods/market-sentiment.md", "app/crypto"]
+      api: ["/v1/crypto/holders", "/v1/companies/{key}/crypto-holdings"]
+    procurement_revenue_share:
+      kind: ratio
+      category: procurement
+      unit: "%"
+      label: {en: "Public contracts as a share of revenue", de: "Anteil öffentlicher Aufträge am Umsatz"}
+      definition: {en: "Awarded value of linked US federal contracts and EU award notices per year, divided by the company's revenue of that year; indicative only.", de: "Vergebener Wert verknüpfter US-Bundesaufträge und EU-Zuschläge je Jahr, geteilt durch den Umsatz des Unternehmens in diesem Jahr; nur ein Anhaltspunkt."}
+      formula: {en: "sum of award values in the calendar year (EUR, ECB rates) / revenue of the fiscal year ending in it", de: "Summe der Auftragswerte im Kalenderjahr (EUR, EZB-Kurse) / Umsatz des Geschäftsjahres, das darin endet"}
+      inputs: [procurement_awards, revenue]
+      sources:
+        - {en: "USAspending (US public domain) and TED (EU, reuse with acknowledgement); links only by unambiguous keys", de: "USAspending (US-gemeinfrei) und TED (EU, Weiterverwendung mit Quellenangabe); Verknüpfung nur über eindeutige Schlüssel"}
+      pit: {en: "Awards keep their award date; the share uses the latest revenue value of the year.", de: "Aufträge behalten ihr Vergabedatum; der Anteil nutzt den letzten Umsatzwert des Jahres."}
+      limits:
+        - {en: "An award value is the ceiling over several years, not the revenue of one year; frameworks and options inflate it. Suppliers that could not be linked are missing.", de: "Ein Auftragswert ist die Obergrenze über mehrere Jahre, nicht der Umsatz eines Jahres; Rahmenverträge und Optionen blähen ihn auf. Nicht verknüpfbare Lieferanten fehlen."}
+      docs: ["app/procurement"]
+      api: ["/v1/companies/{key}/procurement"]

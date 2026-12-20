@@ -1,0 +1,70 @@
+{
+  "measured_at": "2026-11-08T19:54:35.439Z",
+  "csp": "sandbox; default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'",
+  "vectors": [
+    "inline-script",
+    "external-script",
+    "image",
+    "css-import",
+    "form-submit",
+    "meta-refresh",
+    "top-navigation",
+    "read-parent"
+  ],
+  "setups": {
+    "control": {
+      "reached": [
+        "inline-script",
+        "external-script",
+        "image",
+        "css-import",
+        "form-submit",
+        "meta-refresh"
+      ],
+      "blocked": [
+        "top-navigation",
+        "read-parent"
+      ]
+    },
+    "csp": {
+      "reached": [],
+      "blocked": [
+        "inline-script",
+        "external-script",
+        "image",
+        "css-import",
+        "form-submit",
+        "meta-refresh",
+        "top-navigation",
+        "read-parent"
+      ]
+    },
+    "iframe": {
+      "reached": [
+        "external-script",
+        "image",
+        "css-import"
+      ],
+      "blocked": [
+        "inline-script",
+        "form-submit",
+        "meta-refresh",
+        "top-navigation",
+        "read-parent"
+      ]
+    },
+    "both": {
+      "reached": [],
+      "blocked": [
+        "inline-script",
+        "external-script",
+        "image",
+        "css-import",
+        "form-submit",
+        "meta-refresh",
+        "top-navigation",
+        "read-parent"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+wikidata_label,oics_code,tsquery,min_share,note,tsquery_simple
+Financial services,FI.BK.BNK.UNV,(deposit | lending) & bank,0.06,"deposits and lending throughout the report: a bank (6 %: German bank reports print half their passages in each language; exchanges and insurers reach 3 %)",(einlage:* | kundeneinlage:* | kreditgeschäft:* | kreditvergabe:*) & bank:*
+"Financial service activities, except insurance and pension funding",FI.BK.BNK.UNV,(deposit | lending) & bank,0.06,"deposits and lending throughout the report: a bank (6 %: German bank reports print half their passages in each language; exchanges and insurers reach 3 %)",(einlage:* | kundeneinlage:* | kreditgeschäft:* | kreditvergabe:*) & bank:*
+Finance,FI.BK.BNK.UNV,(deposit | lending) & bank,0.06,"deposits and lending throughout the report: a bank (6 %: German bank reports print half their passages in each language; exchanges and insurers reach 3 %)",(einlage:* | kundeneinlage:* | kreditgeschäft:* | kreditvergabe:*) & bank:*
+Financial services,FI.IS.INS.REI,reinsurance,0.1,"reinsurance throughout the report: a reinsurer",rückversicherung:*
+Financial services,FI.IS.INS,insurance & (premium | policyholder),0.1,"premiums and policyholders throughout the report: an insurer",versicherung:* & (prämie:* | versicherungsnehmer:*)
+Finance,FI.IS.INS,insurance & (premium | policyholder),0.1,"premiums and policyholders throughout the report: an insurer",versicherung:* & (prämie:* | versicherungsnehmer:*)
+Financial services,FI.MK.MKI.EXC,exchange & (clearing | trading <-> venue),0.03,"exchange, clearing and trading venues: market infrastructure",börse:* & (clearing | handelsplatz:*)
+Financial services,FI.MK.AMG.AMG,(asset | wealth) <-> management,0.08,"asset or wealth management throughout the report",vermögensverwaltung:*
+Finance,FI.MK.AMG.AMG,(asset | wealth) <-> management,0.08,"asset or wealth management throughout the report",vermögensverwaltung:*
+Financial services,FI.BK.NBL.LEA,lessee | (leasing <-> business),0.15,"leases to lessees throughout the report: commercial finance (a leasing company with a bank licence has more leasing than deposit passages)",leasingnehmer:* | leasinggeschäft:* | leasingverträge:*
+Energy sector,UT.UT.ELY.PGS,(electricity | strom | power | energie) & (grid | network | netz | netze | verteilnetz),0.1,"power grids and electricity supply throughout the report",(strom:* | energie:*) & (netz:* | verteilnetz:*)
+Energy sector,EN.OG.OGP,(oil | gas) & (exploration | production | upstream),0.1,"oil and gas production throughout the report",(erdöl:* | erdgas:*) & (förderung:* | exploration)
+Holding company,CL.GD.AUT,vehicle | fahrzeug | automotive,0.1,"a holding whose report is mostly about vehicles (an automotive holding)",fahrzeug:* | automobil:*

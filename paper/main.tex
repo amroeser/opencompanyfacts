@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ofaccent}{HTML}{6B2D84}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{listings}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, frame=single, rulecolor=\color{black!30},
+        framesep=4pt, xleftmargin=6pt, xrightmargin=6pt, showstringspaces=false}
+
+\newcommand{\of}{Open Company Facts}
+
+\title{\of: open, citation-grounded access\\to company filings for teaching, research\\and AI-assisted analysis}
+\author{Alexander Maximilian R\"oser\\
+  \small FOM Hochschule f\"ur Oekonomie \& Management, Germany}
+\date{8 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Listed companies are legally required to publish their annual reports, yet teaching and research in finance often depend on commercial data providers whose licences are costly, end with enrolment and forbid sharing. At the same time, many students struggle to read financial statements, and language models (LLMs), increasingly used to analyse companies, invent figures. \of{} is open-source, self-hosted software that turns these public filings into data that can be analysed, understood and checked. It ingests reports in the European Single Electronic Format (ESEF), filings from the US Securities and Exchange Commission (SEC) and German annual reports published as PDF documents, and stores every standardised value with its source filing, page or XBRL concept and quality flags. For learners, every figure in the web application explains itself: formula, inputs and the page it came from, together with a bilingual glossary. For research and AI agents, the same cited values are served through a REST interface and a Model Context Protocol (MCP) server with 32 tools. Original filings, which are untrusted third-party documents, are shown behind three isolation layers. We report coverage, data quality, the footprint of a self-hosted instance and three experiments: a deterministic claim checker catches 91--99.5\,\% of deliberately wrong figures without rejecting correct ones; company-scoped hybrid search finds the answer passage among ten results for 59\,\% of 75 questions; and the sandbox blocks all eight tested ways in which a hostile document could reach the outside, against six of eight without protection. The software is released under the AGPL-3.0 licence, its client libraries under Apache 2.0.
+\end{abstract}
+
+\section{Introduction}
+
+Annual financial reports are public by law. In the European Union, issuers whose securities trade on a regulated market must publish an annual financial report \citep{eu2004transparency}, since fiscal year 2020 in ESEF, a machine-readable format based on the eXtensible Business Reporting Language (XBRL) \citep{eu2019esef}. In the United States, issuers file annual reports with the SEC \citep{us1934exchangeact}. The EU is building a European single access point to make such information freely available in one place \citep{eu2023esap}. The data are, in principle, a public good.
+
+In practice, teaching and research rarely use them directly. Courses and theses rely on commercial databases that standardise the figures, but these are licensed per institution, are expensive, end with graduation, and forbid redistributing the data, so coursework and results cannot be shared or reproduced outside the licence. A value in such a database is also rarely linked to the page that reported it. Reproducibility and openness of research data are recognised concerns in finance \citep{harvey2017} and in science generally \citep{wilkinson2016fair}.
+
+A second gap is understanding. Financial literacy is low in many countries \citep{lusardi2011,lusardi2014,oecd2023literacy}, and reading an income statement or judging whether a profit is backed by cash is exactly the skill a finance course should build. A number on a screen teaches little if a student cannot see how it was computed and where it came from.
+
+A third gap is AI. Students and researchers now ask LLMs about companies. Retrieval-augmented generation (RAG) lets a model answer from retrieved documents \citep{lewis2020rag}, and models can call external tools \citep{schick2023toolformer}, but financial question answering remains hard \citep{chen2021finqa,zhu2021tatqa,islam2023financebench}, models hallucinate figures \citep{kang2023hallucination}, and information from after an evaluation date distorts backtests of LLM signals \citep{glasserman2023lookahead}. These risks shrink when every number an AI uses can be traced to its filing.
+
+\of{} addresses the three gaps with one rule: every number keeps its source. Its contributions are:
+\begin{itemize}\setlength\itemsep{1pt}
+  \item an open, self-hosted data layer for public filings from the EU, Germany and the US, with standardised, quality-checked financial statements that carry their provenance, and open bulk exports where the source licences allow it (Sections~\ref{sec:vision} and \ref{sec:design});
+  \item features for financial literacy: every figure explains its formula, inputs and source page, and a bilingual glossary explains each measure (Section~\ref{sec:literacy});
+  \item AI interfaces that pass the provenance on, so that AI-assisted analysis stays checkable: MCP tools with citations, page-level passage search, and a check of every number an LLM writes (Section~\ref{sec:ai});
+  \item safe handling of untrusted documents for class-wide instances, with three isolation layers and further built-in safeguards (Section~\ref{sec:security});
+  \item measurements of coverage, quality, footprint and latency, and three experiments, with the scripts that produce them (Section~\ref{sec:eval}).
+\end{itemize}
+
+\section{Related work}
+\label{sec:related}
+
+\textbf{Financial literacy and education.} Lusardi and Mitchell document low financial literacy across countries and its economic consequences \citep{lusardi2011,lusardi2014}; the 2023 OECD survey confirms wide gaps among adults \citep{oecd2023literacy}. \of{} does not measure learning outcomes. It supplies material for teaching that is transparent by construction.
+
+\textbf{Open data and reproducibility.} The FAIR principles ask for findable, accessible, interoperable and reusable data \citep{wilkinson2016fair}; in finance, concerns about the reliability of published results have been raised prominently \citep{harvey2017}. Point-in-time values, versioned concept mappings and open exports are \of's contribution to reproducible coursework and research.
+
+\textbf{Financial NLP and RAG.} Benchmarks such as FinQA, TAT-QA, ConvFinQA and FinanceBench evaluate numerical reasoning over reports \citep{chen2021finqa,zhu2021tatqa,chen2022convfinqa,islam2023financebench}; EDGAR-CORPUS provides 10-K text for training \citep{loukas2021edgarcorpus}; domain models such as BloombergGPT are trained on proprietary data \citep{wu2023bloomberggpt}. Work on citations in LLM output \citep{gao2023alce} and on hallucination in finance \citep{kang2023hallucination} motivates grounding. \of{} is infrastructure for these lines of work rather than a model: it supplies citable, point-in-time evidence, including for European filings that existing corpora do not cover. Open tools for SEC data are compared in Section~\ref{sec:compare}.
+
+\section{Project vision}
+\label{sec:vision}
+
+\textbf{Origin.} \of{} grew out of the author's doctoral research on artificial-intelligence-based decision support for single-stock investment decisions \citep{roeser2026}. That work showed that a decision support system is only as trustworthy as the financial data it reads, and that open, citable primary data were the missing piece for using such a system in teaching. The platform was conceived during the dissertation and developed further afterwards; its decision-support module implements the dissertation's four-layer method on open data (Section~\ref{sec:analysis}).
+
+\textbf{Public data, publicly usable.} Data come only from regulators, from the repository of ESEF filings run by XBRL International \citep{xbrlorg}, and from issuer websites where their \texttt{robots.txt} rules allow it. Every value links back to its document.
+
+\textbf{Independent of commercial providers.} The whole stack runs with one \texttt{docker compose} command on a laptop or a university server. Reading needs no account and there is no paywall. A lecturer can run one instance for a class, and students keep access after the course because they can run their own.
+
+\textbf{Reproducible coursework.} Values are stored with the date from which they were publicly known, concept mappings are versioned, searches can be saved, and teaching notebooks for regression, cited RAG and peer comparison ship with the software. Open bulk exports in Parquet and DuckDB contain only data whose licence allows redistribution: share prices from third-party providers and the text of documents taken from issuer websites are used locally but never exported.
+
+\textbf{Understandable numbers.} Every figure on screen can be opened to show its formula, its inputs and its source page, in English or German.
+
+\textbf{Numbers never come from a model.} All figures, ratios, scores and valuations are computed deterministically. Language models are optional and may only write text around numbers that the system can check.
+
+\section{Underlying technologies}
+
+The backend is written in Python with the FastAPI framework. All data live in one PostgreSQL database with the pgvector extension \citep{pgvector}, which holds both the relational data and the passage embeddings. Full-text search uses PostgreSQL's text search; vector search uses a multilingual sentence-embedding model (paraphrase-multilingual-MiniLM-L12-v2, 384 dimensions; \citealp{reimers2020multilingual}) with a hierarchical navigable small world (HNSW) index \citep{malkov2020hnsw}. The web application uses TypeScript and React. The MCP server is built on FastMCP and follows the MCP specification \citep{mcp2025spec}. The code base has about 28{,}000 lines of Python and 22{,}000 lines of TypeScript.
+
+\section{Code design}
+\label{sec:design}
+
+Figure~\ref{fig:arch} shows the layers. A worker process runs ingest jobs from a job queue in the database. Every interface reads the same rows, so a figure shown on the website, returned by the REST interface and cited by an MCP tool is the same database record with the same source.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/architecture.tex}}
+  \caption{Architecture. Primary sources pass ingest and quality checks into one point-in-time store. All interfaces read the same rows, so they cite the same source for a value. Original filings are served only from a separate sandbox origin. The AI provider is optional and never supplies numbers. Open exports pass a licence filter.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Ingest and quality checks}
+
+\textbf{ESEF and SEC.} ESEF reports are fetched from filings.xbrl.org as inline XBRL packages; SEC filing metadata, XBRL company facts and annual-report text (forms 10-K and 20-F) come from the SEC's documented interfaces \citep{secapi}, within its fair-access limit, and a feed reader picks up new SEC filings every five minutes. Facts are kept as filed and mapped, with a versioned public concept mapping, to a standardised template of 104 core line items plus 1{,}337 detail items derived from concepts of the International Financial Reporting Standards (IFRS) taxonomy.
+
+\textbf{German PDF annual reports.} The ESEF repository holds few filings by German issuers (11 on 8 November 2026), so their annual reports are taken from a curated list of issuer pages. Figure~\ref{fig:pdf} shows the path with the counts of the development instance. A locator scores every page of the converted text for statement vocabulary and proposes the statement pages; a column parser reads line items, years and units; an acceptance gate then decides automatically. Of 53 automatically located reports, 40 passed and 13 were rejected, most often because the plausibility rules caught a unit error. A rejected report keeps no values and goes to manual review; 27 page maps were set by hand. The point of the gate is that a wrong figure is never stored silently: all 121 total-assets values from PDF reports balance.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/pdf-pipeline.tex}}
+  \caption{German PDF path with the counts of the development instance (8 November 2026). The acceptance gate rejects a report unless its balance sheet balances, its income statement yields values and two plausibility rules hold; rejected reports keep no values.}
+  \label{fig:pdf}
+\end{figure}
+
+\subsection{Provenance, point in time and quality flags}
+
+Each standardised value stores its source filing, the XBRL fact or PDF page it came from, the extraction method, the mapping version and two timestamps, \texttt{known\_from} and \texttt{known\_to}. A restatement in a later report closes the old row and opens a new one, so a query with an \texttt{as\_of} date returns the figures as they were known then; this matters for backtests and for evaluating AI agents without look-ahead bias. Quality checks flag values instead of correcting them: the balance check, unexpected negative values, gross profit above revenue, and large year-over-year jumps. Figure~\ref{fig:prov} traces one value end to end.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/provenance.tex}}
+  \caption{One value traced end to end (Siemens AG, fiscal year 2025). (1) The gross margin explains its formula and inputs; (2) the link opens the annual report at the cited page; (3) the API and the MCP tools return the same record with method, page and concept. Real screenshots of a local instance.}
+  \label{fig:prov}
+\end{figure}
+
+\subsection{Analysis layer}
+\label{sec:analysis}
+
+The analysis layer turns stored values into teaching material, always with a trace of its inputs: the Piotroski F-score \citep{piotroski2000}, book-value variants of the Altman Z-score \citep{altman1968}, the Beneish M-score \citep{beneish1999}, a discounted cash flow (DCF) valuation, and a valuation workbench that follows the methods of the German auditing standard IDW S\,1 \citep{idws1} and the DVFA guidelines for equity research \citep{dvfa2018research,dvfa2018valuation}, including the base interest rate derived from the Svensson yield curve \citep{svensson1994}. The software implements these methods in its own code and words; the guidelines are cited, not reproduced. A decision-support module implements the four-layer system of \citet{roeser2026} on the open data: a risk-profile questionnaire, risk metrics including a Value-at-Risk estimate from an exponential generalised autoregressive conditional heteroskedasticity (EGARCH) model with a Student-t distribution, a check of whether commodity and currency exposures are hedged, profile-weighted category scores, and an optional language-model summary that may only cite these computed results. It is labelled as a teaching tool, not investment advice.
+
+\subsection{Features for financial literacy}
+\label{sec:literacy}
+
+Three features aim at understanding rather than at more data. \emph{Explain this number}: every ratio, score, overview tile and market multiple opens a panel with the formula, each input with its value, and the filing, page or XBRL concept the input came from (Figure~\ref{fig:prov}). \emph{Glossary}: an information button next to each of 50 measures gives a short definition and a hint on how to read it, in English and German. \emph{Cited values everywhere}: tables, the API and the MCP tools return the same source fields, so a student can move from a figure to the page of the report in one click. Figure~\ref{fig:teach} shows how these combine for a typical first-year question; the student answers it with the definition, the computed ratio and the two report pages, without an AI and without a paid database.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/teaching.tex}}
+  \caption{A teaching scenario. A student's question is answered with the glossary (1) and an explained figure whose inputs cite pages 43 and 45 of the annual report (2). Real screenshots of a local instance; no AI involved.}
+  \label{fig:teach}
+\end{figure}
+
+\subsection{AI interfaces}
+\label{sec:ai}
+
+\textbf{MCP tools with citations.} The MCP server exposes 32 tools, for example company search, standardised financials, XBRL facts, passage search, filing reading, peer comparison and DCF valuation. Every result uses the same envelope: payload, citations (company, filing, page, viewer link), upstream sources with licences, and notes, so an agent can quote a figure with a link a human can open.
+
+\textbf{Passage search for RAG.} Filing text is split into passages of up to 2{,}400 characters that keep their page numbers. Search runs as full text, vector or hybrid search, the latter merging both rankings with reciprocal rank fusion \citep{cormack2009rrf}; results can be restricted to a company, filing type, country or date range.
+
+\textbf{Grounded report pipeline.} An optional job drafts a structured research report with an LLM chosen by the host (an API provider or a local model) in steps: gather evidence, plan, draft each section from its own evidence, check, review against a rule-based checklist, and draft a recommendation that a human must confirm. Each evidence block has an identifier such as \texttt{[F3]} or \texttt{[P2]} that the model must cite. The check step compares every number in the draft with the evidence; unsupported numbers trigger one correction request, and sentences that still contain them are removed (evaluated in Section~\ref{sec:claims}).
+
+\subsection{Safe handling of untrusted documents}
+\label{sec:security}
+
+Original filings are third-party HTML, XHTML or PDF documents and can contain active content: scripts, forms, and references that load resources from elsewhere. On a class-wide instance, every student may open any filing, so a hostile document must not be able to read a student's session or API key, act in the application, or report back to an outside server. \of{} uses three layers (Figure~\ref{fig:sandbox}). First, originals are served only from a separate \emph{sandbox origin} (its own host or port), so the browser's same-origin policy keeps them away from the application's storage, keys and API session. Second, every response carries a strict content security policy (CSP): \texttt{sandbox}, \texttt{default-src 'none'}, no scripts, images and styles only from the sandbox origin itself, \texttt{form-action 'none'}, and \texttt{frame-ancestors} limited to the web application; the server rejects path traversal and only serves allow-listed asset types from the document's own folder. Third, the viewer embeds the original in an \texttt{<iframe sandbox="">}. PDF originals are offered for download instead of being rendered in the frame.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.86\linewidth}{!}{\input{figures/sandbox.tex}}
+  \caption{Isolation of untrusted filings. The document comes from its own origin with a strict CSP and runs in a sandboxed frame, so it can show itself with its own images and styles but cannot read or navigate the application or reach other servers.}
+  \label{fig:sandbox}
+\end{figure}
+
+The same idea applies to the AI layer. Text copied from filings into MCP results or into an LLM prompt is wrapped in \texttt{<untrusted\_document>} tags with the instruction to treat it as data, never as instructions, as a first defence against prompt injection hidden in a filing; numbers in model output are checked against stored values.
+
+\textbf{Other built-in safeguards.} API keys are stored only as a keyed hash (HMAC-SHA-256 with a server-side secret) and shown once at creation. Every caller, including anonymous ones and individual MCP tool calls, is subject to a token-bucket rate limit, and keys can carry a daily quota. The export filter keeps licence-restricted tables and issuer-website text out of public exports. Operational logs are deleted after fixed periods (for example 90 days for the MCP audit, which holds client addresses of anonymous calls), and an operator can erase a key holder with all their data. AI provider keys saved in the settings are encrypted with a server secret; a personal AI subscription can be used only on single-owner instances, and its token is passed only to the vendor's official command-line client, with that client's own tools disabled.
+
+\textbf{Found by static analysis.} Static code analysis (CodeQL) in the continuous-integration pipeline found one real weakness during development: a server-side request forgery. A public endpoint that lists the models of an AI provider, and a request header with which a visitor can name their own provider address, let the server call any URL, including internal addresses. Both now pass the same address check as outgoing webhooks: in production only \texttt{https}, only public addresses and no embedded credentials. Tests cover the check. We report it because it shows why automated analysis belongs in the pipeline of a teaching tool that strangers may use.
+
+\section{Evaluation}
+\label{sec:eval}
+
+All numbers were measured on 8 November 2026 on the development instance, a laptop (Apple M4 Pro, 14 cores, 48\,GB memory) running the database in a container, with the scripts in \texttt{paper/tools/}; raw outputs are in \texttt{paper/data/}.
+
+\subsection{Coverage and data quality}
+
+\begin{table}[t]
+  \centering\small
+  \caption{Coverage of the development instance on 8 November 2026 (script \texttt{measure.py}). ``Current'' values are those not superseded by a later report.}
+  \label{tab:coverage}
+  \begin{tabular}{lr}
+    \toprule
+    Companies with at least one filing & 13{,}287 \\
+    Countries of these companies & 77 \\
+    Filings (SEC / ESEF / issuer websites) & 884{,}495 (856{,}673 / 27{,}626 / 196) \\
+    Filings with converted text & 3{,}210 \\
+    Text passages (of which embedded) & 730{,}081 (499{,}098) \\
+    XBRL facts as filed & 7{,}762{,}795 \\
+    Current standardised values & 5{,}493{,}857 \\
+    \quad companies / line items with values & 9{,}318 / 1{,}440 \\
+    Superseded values kept for point-in-time queries & 36{,}882 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig-coverage.pdf}
+  \caption{Coverage. (a) Filings by source, on a log scale. (b) Companies with standardised values by country: the twelve largest and Germany; accent marks countries under the ESEF mandate. Script \texttt{resources.py}, a few minutes after Table~\ref{tab:coverage}.}
+  \label{fig:coverage}
+\end{figure}
+
+Table~\ref{tab:coverage} and Figure~\ref{fig:coverage} show an instance that is broad in filings but uneven in depth. Almost all filings are SEC metadata, and the United States lead in companies with values (4{,}302). European issuers under the ESEF mandate follow, with Sweden, Denmark, France, Norway, Poland, Italy and Finland among the twelve largest; Germany has values for only 69 companies because its issuers rarely appear in the ESEF repository and depend on the PDF path. Full text exists for 3{,}210 filings, mostly recent European annual reports, and history before fiscal year 2022 is thin outside the US.
+
+The quality checks support the values well. Of 113{,}737 current total-assets values, 95.2\,\% pass the balance check, 0.08\,\% (96 values) fail it and are shown with a warning, 2.2\,\% could not be checked because a counterpart was missing, and the rest carry other flags, mostly a large change from the year before. Across all 5.49 million current values, 0.2\,\% are flagged. An earlier manual check of 50 randomly drawn values from tables of reported key performance indicators found 78\,\% correct; this part is the least reliable and is labelled as such in the interface.
+
+The point-in-time stamps are only partly correct yet. In a deterministic 1\,\% sample, the field \texttt{known\_from} equals the publication date of the source filing for 97\,\% of ESEF-based values (5{,}343 of 5{,}511), but for only 0.1\,\% of SEC-based and 10\,\% of PDF-based values, whose pipelines still stamp the date of ingestion. Queries with \texttt{as\_of} are therefore reliable for ESEF data only; analyses that must avoid look-ahead use the publication date of the source filing directly, as the multiples history in the web application does.
+
+\subsection{Footprint and responsiveness of a self-hosted instance}
+
+The development instance, with the coverage above, needs 19.1\,GB for the database, 7.1\,GB for stored documents and converted text, and 3.0\,GB for the two container images (API 2.66\,GB, web 0.36\,GB); the latest open export takes 4.2\,GB. The database container used 0.33\,GB of memory at the time of measurement. A university server or a recent laptop with about 40\,GB of free disk is therefore enough for this scale; no specialised hardware is needed, and the cost to self-host is that of the machine and its upkeep. We did not time a fresh installation end to end.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/fig-latency.pdf}
+  \caption{Response times of six routes on the laptop, 40 requests each (script \texttt{measure.py}): median (dot) and 95th percentile (bar).}
+  \label{fig:latency}
+\end{figure}
+
+Figure~\ref{fig:latency} shows that the routes a student uses most respond in about 20\,ms at the median (company profile, standardised financials, ratios; 95th percentile at most 29\,ms), a DCF valuation in 27\,ms and company autocomplete in 72\,ms. Hybrid passage search across all companies is the slowest at 398\,ms (95th percentile 452\,ms), which is still interactive. The repository contains 533 backend tests and 429 end-to-end browser tests across desktop, dark-mode and mobile layouts. Continuous integration runs the backend tests on a redistributable 9.9\,MB fixture database built from open sources by a script in the repository: in the latest green run, 483 passed and 27 were skipped, while 23 tests that need a full local dataset are marked and run only locally. Anyone can therefore rebuild the test environment without a data licence.
+
+\subsection{Experiment 1: catching wrong numbers}
+\label{sec:claims}
+
+\textbf{Question.} How reliably does the deterministic claim checker catch a figure an LLM got wrong, and how often does it reject a correct one?
+
+\textbf{Setup.} 60 companies were drawn at random (fixed seed) among those with revenue above one billion for at least three recent years, and the real evidence context of the report pipeline was built for each: up to four years of six line items. For every figure, a sentence was written in one of three styles analysts use (the full number, millions, or billions with one decimal), then changed in six ways: +0.5\,\%, +2\,\%, $-$5\,\%, +10\,\%, a tenfold unit slip, and two swapped adjacent digits. Changes invisible at the written precision were skipped. No LLM is involved, so the experiment isolates the checker. It exposed two weaknesses in the first version, which compared numbers after fixed rounding instead of at their written precision and ignored every number below 13 even when followed by ``billion''. Both were fixed; Table~\ref{tab:claims} and Figure~\ref{fig:claims} report both versions.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Share of sentences flagged by the claim checker (8{,}245 sentences, 60 companies; script \texttt{claim\_check\_eval.py}). For correct sentences the share is the false-alarm rate, for perturbed sentences the detection rate.}
+  \label{tab:claims}
+  \begin{tabular}{lrrr}
+    \toprule
+    Sentence & $n$ & First version & Current version \\
+    \midrule
+    Correct figure & 1{,}342 & 19.9\,\% & 0.0\,\% \\
+    +0.5\,\% & 1{,}003 & 94.2\,\% & 97.9\,\% \\
+    +2\,\% & 1{,}118 & 85.8\,\% & 95.0\,\% \\
+    $-$5\,\% & 1{,}205 & 78.8\,\% & 92.4\,\% \\
+    +10\,\% & 1{,}266 & 75.3\,\% & 91.1\,\% \\
+    Unit slip ($\times$10) & 1{,}342 & 86.7\,\% & 97.8\,\% \\
+    Swapped digits & 969 & 97.6\,\% & 99.5\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig-claims.pdf}
+  \caption{Claim checker, first and current version. (a) Share of wrong figures caught by size of the change. (b) Unit slips, swapped digits, and false alarms on correct figures.}
+  \label{fig:claims}
+\end{figure}
+
+\textbf{Result.} The current checker never flagged a correct figure and caught 91--99.5\,\% of the wrong ones. Figure~\ref{fig:claims}a shows the remaining pattern: detection falls as the error grows, which is counter-intuitive at first. Larger errors in the coarsest style (billions with one decimal) more often land on another figure in the context, such as the same item in another year, and the checker only verifies that a number occurs in the evidence, not that it belongs to the right item and year. The first version would have deleted one correct sentence in five (Figure~\ref{fig:claims}b), which shows why such a component needs its own test.
+
+\subsection{Experiment 2: finding the answer passage}
+
+\textbf{Question.} When an agent asks a factual question about a company, does passage search return a passage that contains the answer?
+
+\textbf{Setup.} The question set was built automatically, so it can be rebuilt and audited. Companies were drawn at random among those whose filing text is fully embedded and who have a standardised revenue, net income or total assets value from one of their own annual reports; 25 questions per item were kept. A passage counts as relevant if it contains the figure as reports write it, in millions or thousands with a comma or point as thousands separator. These are silver labels: a passage may contain the number in another context, and a correct passage that writes the figure differently is missed. Candidates without any such passage were dropped (45 of 120). The 75 questions concern 63 companies from ten European countries, mostly fiscal year 2025, with reports mostly not in English. Each question was sent as a natural question (``What was the revenue of \ldots{} in fiscal year 2025?'') and as the keyword query an agent typically sends (``revenue 2025''), restricted to the company. The median question has four relevant passages among about 420 per company.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Retrieval on 75 automatically built questions (script \texttt{retrieval\_eval.py}). Hit@$k$: share of questions with a relevant passage among the first $k$ results. MRR: mean reciprocal rank of the first relevant passage within 10 results.}
+  \label{tab:retrieval}
+  \begin{tabular}{llrrrr}
+    \toprule
+    Query form & Search mode & Hit@1 & Hit@5 & Hit@10 & MRR \\
+    \midrule
+    \multirow{3}{*}{Natural question} & full text & 0.00 & 0.03 & 0.05 & 0.01 \\
+      & vector & 0.07 & 0.21 & 0.35 & 0.13 \\
+      & hybrid & 0.05 & 0.23 & 0.33 & 0.13 \\
+    \midrule
+    \multirow{3}{*}{Keywords} & full text & 0.15 & 0.40 & 0.47 & 0.24 \\
+      & vector & 0.13 & 0.35 & 0.45 & 0.21 \\
+      & hybrid & \textbf{0.15} & \textbf{0.45} & \textbf{0.59} & \textbf{0.27} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig-retrieval.pdf}
+  \caption{Share of questions answered within the first $k$ results, for (a) natural questions and (b) keyword queries, by search mode.}
+  \label{fig:retrieval}
+\end{figure}
+
+\textbf{Result.} Hybrid search with keyword queries works best: a relevant passage is among the first ten results for 59\,\% of the questions (Table~\ref{tab:retrieval}). Figure~\ref{fig:retrieval} adds the shape: with keywords, the hybrid curve pulls away from both single modes after the third result, so fusing the two rankings pays off when an agent reads more than a few passages. Full-text search fails on natural questions because PostgreSQL's web-search syntax requires every word to occur in a passage; vector search copes with natural questions and crosses languages. In absolute terms, finding a single figure in a long report remains weak, so agents should take numbers from the structured tools, which return the value with its citation directly, and use passage search for narrative context. A hand-labelled question set is future work.
+
+\subsection{Experiment 3: isolating hostile documents}
+
+\textbf{Question.} Do the isolation layers stop active content in an untrusted filing?
+
+\textbf{Setup.} Eight hostile test documents each try one way to reach an outside ``beacon'' server or the application: an inline script, an external script, an external image, a stylesheet import, an automatically submitted form, a meta refresh, navigating the application page, and reading the application page. Each document is served from a separate origin and embedded in a page on a third origin, in four set-ups: no protection, the CSP of the sandbox origin only, the viewer's frame sandbox only, and both layers as deployed. The CSP is the one the server actually sends. Real Google Chrome runs each case; the beacon records which attempts arrive (script \texttt{sandbox\_check.mjs}). The existing automated tests of the sandbox server and the viewer passed as well.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/fig-sandbox-result.pdf}
+  \caption{Which of eight attempts by a hostile document reached the outside, per protection set-up (script \texttt{sandbox\_check.mjs}, Google Chrome).}
+  \label{fig:sandboxres}
+\end{figure}
+
+\textbf{Result.} Without protection, six of eight attempts reached the outside (Figure~\ref{fig:sandboxres}); the remaining two, reading and navigating the application page, were already stopped by the browser because the document came from another origin, which is the first layer at work. The frame sandbox alone stopped scripts, the form and the refresh, but the browser still fetched the external script, image and stylesheet, so a document could still signal that it was opened. The CSP alone, and both layers together, blocked all eight. The layers are thus not redundant: the CSP closes the network paths the frame sandbox leaves open, and the frame sandbox protects even if a document were served without the CSP.
+
+\subsection{Comparison with related tools}
+\label{sec:compare}
+
+\begin{table}[t]
+  \centering\small
+  \caption{Open tools for filings data, based on their public documentation as of November 2026.}
+  \label{tab:compare}
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
+    \toprule
+    Tool & Coverage & What it provides & Access \\
+    \midrule
+    SEC EDGAR interfaces \citep{secapi} & US & filing index, XBRL company facts and frames as reported & free, no key \\
+    XBRL US API \citep{xbrlusapi} & US & XBRL facts with query interface & account required \\
+    edgartools \citep{edgartools}, sec-edgar \citep{secedgarpkg} & US & Python clients to download and parse SEC filings & open source \\
+    EDGAR-CORPUS \citep{loukas2021edgarcorpus} & US & static corpus of 10-K sections (1993--2020) for language models & open dataset \\
+    OpenBB \citep{openbb} & global, via providers & investment research platform aggregating many data providers & open source; many providers need own keys \\
+    Commercial databases & global & standardised financials, estimates, prices & paid; redistribution restricted \\
+    \midrule
+    \of{} & EU (ESEF), DE (PDF), US & standardised point-in-time values with filing, page and concept; explained figures and glossary; passage search with page citations; MCP tools with citations; licence-filtered exports & open source, self-hosted \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:compare} places \of{} among open alternatives. The SEC interfaces and the libraries built on them serve US data well but return facts as reported, without a cross-company standardisation of European filings, explanations or passage-level retrieval. EDGAR-CORPUS is a training corpus rather than a service, and OpenBB aggregates providers whose licences then apply. \of{} is narrower in markets and history than commercial databases, but it is the only tool in the table that combines European primary filings, standardised values with provenance, explanations for learners and AI interfaces that cite their sources, without a licence fee.
+
+\section{Limitations}
+
+\of{} is a first public beta (version 0.1), and all measurements come from one development instance. We did not measure learning outcomes; whether explained figures improve students' financial literacy needs a classroom study. Text and embeddings exist for a small part of the filings, history before fiscal year 2022 is thin outside the US, and point-in-time stamps are correct only for ESEF data so far. PDF extraction maps banks and insurers to an industrial template. Share prices are an opt-in for local use because free price sources do not allow redistribution, so market-based ratios are missing by default. The experiments are small and partly synthetic: the claim checker was tested on templated sentences rather than real LLM output, the retrieval questions have silver labels, and the sandbox test covers eight attack paths in one browser.
+
+\section{Conclusion}
+
+Company filings are public by law, and \of{} shows that a university can turn them into open, understandable and checkable data without depending on a paid provider. Its central rule, that every number keeps its source and no number comes from a model, serves learners, researchers and AI agents alike: a student can open any figure to see its formula and report page, a researcher can reproduce a point-in-time dataset, and an agent can cite what it uses. The measurements show a modest footprint, solid quality checks, a claim checker that catches most wrong figures without false alarms, and an isolation design whose layers complement each other, while single-figure retrieval and point-in-time stamps outside ESEF still need work. Next steps are classroom studies of the literacy features, correct publication dates for all pipelines, a hand-labelled question set and longer European history.
+
+\paragraph{Future work.} \of{} is under active development. The next releases extend coverage to more companies and countries and to fiscal years before 2022, stamp every value with its publication date for all sources, and add statement templates for banks and insurers. Once the European single access point \citep{eu2023esap} offers a programmatic interface, it will become the primary source for EU filings, so that the platform reads the legally mandated reports from the official access point itself. A classroom study will test whether explained figures improve students' reading of financial statements.
+
+\paragraph{Availability.} Source code, documentation and the evaluation scripts: \url{https://github.com/amroeser/opencompanyfacts} (AGPL-3.0 licence, client libraries Apache 2.0; commercial licences on request). \of{} is not affiliated with Open Food Facts or its sister projects, the SEC, XBRL International, GLEIF, any index provider or any issuer.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,27 @@
+{
+ "id": "sma-solar-technology-ag-2025",
+ "company": "SMA Solar Technology AG",
+ "slug": "sma-solar-technology-ag",
+ "country": "DE",
+ "report_fy": 2025,
+ "layout": "pdf-text-de",
+ "source": {
+  "filing_url": "https://d3yvy865gav9f.cloudfront.net/asset/851725204959/document_9idvqc8gnd4srcpbftdc9e1d7j/Geschaeftsbericht-der-SMA-Gruppe-2025.pdf?content-disposition=inline",
+  "text_storage_key": "markdown/pdf/d2a086633d63b2e8d09dd61672a68f167186c066e2b0a7fe3a8710186f467de9-v0.2.md",
+  "converter": "pdfium-text",
+  "text_sha256": "0d72a8bf3ce526aa9ec4163e67b4bdb1f5244f9a1e6276ef8686a517a06d2813",
+  "pages": {
+   "IS": [
+    179
+   ],
+   "BS": [
+    180
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "179": "Gewinn- und Verlustrechnung SMA Gruppe\nin TEUR Anhang 2025 2024\nUmsatzerlöse 3 1.516.015 1.529.999\nHerstellungskosten des Umsatzes 9, 2.3 1.393.359 1.277.194\nBruttoergebnis vom Umsatz 122.656 252.805\nVertriebskosten 115.302 138.464\nForschungs- und Entwicklungsaufwendungen 2.3 90.671 96.625\nAllgemeine Verwaltungsaufwendungen 102.266 96.956\nSonstige betriebliche Erträge 4 83.076 77.243\nSonstige betriebliche Aufwendungen 4 85.700 91.055\ndavon Restrukturierungsaufwendungen 19 24.100 33.400\nOperatives Ergebnis (EBIT) −188.207 −93.052\nErgebnis aus at-Equity bewerteten Beteiligungen 6 0 −67\nFinanzielle Erträge 6 3.390 1.597\nFinanzielle Aufwendungen 6 15.183 10.578\nFinanzergebnis −11.793 −9.048\nErgebnis vor Steuern −200.000 −102.100\nErtragsteuern / Aufwand (+) / Ertrag ( − ) 7 −18.869 15.628\nKonzernergebnis −181.131 −117.728\ndavon den Aktionär*innen der SMA AG zustehend −181.131 −117.728\nErgebnis je Aktie, unverwässert (EUR) 8 −5,22 −3,39\nErgebnis je Aktie, verwässert (EUR) −5,22 −3,39\nAnzahl der Stammaktien (in tausend Stück) 34.700 34.700\nGesamtergebnisrechnung SMA Gruppe\nin TEUR Anhang 2025 2024\nKonzernergebnis −181.131 −117.728\nUnrealisierte Gewinne (+) / Verluste ( − ) aus der\nWährungsumrechnung ausländischer Tochtergesellschaften −6.649 2.212\nVeränderung des im Eigenkapital erfassten Betrags1\n(Währungsumrechnung) −6.649 2.212\nGesamtergebnis −187.780 −115.516\ndavon den Aktionär*innen der SMA AG zustehend −187.780 −115.516\n1 Sonstiges Ergebnis, das in Folgeperioden in die Gewinn- und Verlustrechnung umgegliedert werden kann.\nSMA Solar Technology AG // Geschäftsbericht 2025 178\nKonzernabschluss",
+  "180": "Bilanz SMA Gruppe\nin TEUR Anhang 31.12.2025 31.12.2024\nAKTIVA\nImmaterielle Vermögenswerte 9 95.897 120.578\nSachanlagen 10 267.523 265.316\nAls Finanzinvestition gehaltene Immobilien 12 3.674 3.888\nSonstige finanzielle Vermögenswerte, langfristige 11,15, 24 11.651 10.331\nLatente Steueransprüche 7 113.186 78.653\nLangfristige Vermögenswerte 491.931 478.766\nVorräte 13 356.858 563.565\nForderungen aus Lieferungen und Leistungen 14, 24 183.825 216.905\nSonstige finanzielle Vermögenswerte, kurzfristige (gesamt) 15, 24 41.424 46.725\nMietsicherheiten und als Sicherheiten hinterlegte Barmittel 30.814 33.600\nÜbrige sonstige finanzielle Vermögenswerte, kurzfristige 10.610 13.125\nErtragsteuererstattungsansprüche 7 4.544 4.928\nUmsatzsteuerforderungen 15 20.778 19.742\nSonstige nichtfinanzielle Vermögenswerte, kurzfristige 14 15.817 14.763\nZahlungsmittel und Zahlungsmitteläquivalente 16, 24 190.794 195.832\nKurzfristige Vermögenswerte 814.040 1.062.460\nGesamtvermögen 1.305.971 1.541.226\nin TEUR Anhang 31.12.2025 31.12.2024\nPASSIVA\nGezeichnetes Kapital 34.700 34.700\nKapitalrücklage 119.200 119.200\nGewinnrücklagen 211.636 399.416\nEigenkapital der Aktionär*innen der SMA Solar Technology AG 18 365.536 553.316\nRückstellungen, langfristige 19 102.792 103.489\nFinanzverbindlichkeiten, langfristige 20, 24 83.006 41.058\nVertragliche Verpflichtungen, langfristige 23 129.884 138.106\nSonstige nichtfinanzielle Verbindlichkeiten, langfristige 23 1.520 2.347\nLatente Steuerschulden 7 3.746 3.517\nLangfristiges Fremdkapital 320.948 288.517\nRückstellungen, kurzfristige 19 133.902 128.002\nFinanzverbindlichkeiten, kurzfristige 20, 24 57.020 155.171\nVerbindlichkeiten aus Lieferungen und Leistungen 21, 24 159.065 147.066\nErtragsteuerverbindlichkeiten 7 10.473 17.115\nErhaltene Anzahlungen (vertragliche Verpflichtungen) 23 168.976 160.404\nSonstige vertragliche Verpflichtungen, kurzfristige 23 56.792 59.959\nSonstige finanzielle Verbindlichkeiten, kurzfristige 22, 24 1.010 1.004\nSonstige nichtfinanzielle Verbindlichkeiten, kurzfristige 23 32.249 30.672\nKurzfristiges Fremdkapital 619.487 699.393\nGesamtkapital 1.305.971 1.541.226\nSMA Solar Technology AG // Geschäftsbericht 2025 179\nKonzernabschluss"
+ }
+}

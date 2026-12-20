@@ -1,0 +1,29 @@
+{
+ "id": "k-s-aktiengesellschaft-2025",
+ "company": "K+S Aktiengesellschaft",
+ "slug": "k-s-aktiengesellschaft",
+ "country": "DE",
+ "report_fy": 2025,
+ "layout": "pdf-text-en",
+ "source": {
+  "filing_url": "https://www.kpluss.com/.downloads/ir/2025/quartalsmitteilung-q4-2025/kpluss-annual-report-2025.pdf",
+  "text_storage_key": "markdown/pdf/8df5d5bc0a5b963944af981e3b5b92efb57e0466dc89528b71e4aa669a9d1921-v0.2.md",
+  "converter": "pdfium-text",
+  "text_sha256": "be7676416abbf7a5bc2483c39a10e5b13dc2272e84f4b98876f031eeafe0c521",
+  "pages": {
+   "IS": [
+    240
+   ],
+   "BS": [
+    242,
+    243
+   ]
+  }
+ },
+ "licence": "excerpt of a mandatory publication (annual financial report), statement pages only",
+ "pages": {
+  "240": "INCOME STATEMENT 1\nD.1\nin € million Note 2024 2025\nRevenues (1) 3,653.1 3,647.9\nCost of goods sold (2) -3,345.5 -4,763.1\nGross profit 307.6 -1,115.2\nSelling, general and administrative expenses (2) -188.8 -201.6\nOther operating income (3) 127.3 121.6\nOther operating expenses (4) -262.8 -237.2\nShare of profit or loss of equity-accounted investments (15) 8.5 0.8\n– thereof reversals of impairment losses (+)/impairment losses (-) (15) 4.5 -4.8\nIncome from equity investments, net (5) 2.9 2.6\nGains/(losses) on operating anticipatory hedges (6) -97.8 87.2\nEarnings after operating hedges 2-103.1 -1,341.8\nInterest income (7) 29.1 27.2\nInterest expense (7) -28.8 -22.3\nOther financial result (8) -5.6 0.8\nFinancial result -5.3 5.7\nEarnings before tax -108.4 -1,336.1\nIncome tax expense (9) 41.9 260.6\n– thereof deferred taxes 61.6 274.5\nEarnings for the year -66.5 -1,075.5\nNon-controlling interests 0.3 0.3\nEarnings after tax and non-controlling interests -66.8 -1,075.8\nEarnings per share in € (undiluted ≙ diluted) (11) -0.37 -6.01\n1 Rounding differences may arise in figures.\n2 Key indicators not defined in IFRS.\nCONTENT TO THE SHAREHOLDERS K+S ON THE CAPITAL MARKET COMBINED MANAGEMENT\nREPORT\nREMUNERATION REPORT CONSOLIDATED FINANCIAL\nSTATEMENTS\n240 K+S 2025 ANNUAL REPORT",
+  "242": "BALANCE SHEET\nBALANCE SHEET — ASSETS 1 D.3\nin € million Note Dec. 31, 2024 Dec. 31, 2025\nIntangible assets (12) 148.0 118.1\n– thereof goodwill from acquisitions of companies (12) 13.7 13.7\nProperty, plant, and equipment (12) 6,688.1 5,093.5\nInvestment properties (13) 1.9 1.9\nFinancial assets (14) 48.3 42.4\nInvestments accounted for using the equity method (15) 159.8 154.2\nOther financial assets (18, 19) 5.7 9.6\nOther non-financial assets 57.4 80.9\nSecurities and other financial assets (26) 61.3 17.1\nDeferred taxes (16) 37.8 6.8\nNon-current assets 7,208.3 5,524.6\nInventories (17) 678.3 702.5\nTrade receivables (18) 700.1 726.4\nOther financial assets (18, 19) 93.6 113.8\nOther non-financial assets 136.6 129.0\nIncome tax refund claims 50.2 38.0\nSecurities and other financial assets (26) 168.8 30.0\nCash and cash equivalents (30) 317.6 433.8\nCurrent assets 2,145.2 2,173.4\nASSETS 9,353.5 7,698.0\n1 Rounding differences may arise in figures.\nCONTENT TO THE SHAREHOLDERS K+S ON THE CAPITAL MARKET COMBINED MANAGEMENT\nREPORT\nREMUNERATION REPORT CONSOLIDATED FINANCIAL\nSTATEMENTS\n242 K+S 2025 ANNUAL REPORT",
+  "243": "BALANCE SHEET — EQUITY AND LIABILITIES 1 D.4\nin € million Note Dec. 31, 2024 Dec. 31, 2025\nIssued capital (20) 179.1 179.1\nCapital reserve (20) 658.3 658.3\nOther reserves and net retained earnings 5,375.0 4,046.8\nTotal equity attributable to shareholders of K+S Aktiengesellschaft 6,212.3 4,884.2\nNon-controlling interests 4.0 3.5\nEquity 6,216.3 4,887.7\nFinancial liabilities (25) 493.9 495.2\nOther financial liabilities (19, 25) 202.0 195.8\nOther non-financial liabilities 19.3 17.0\nProvisions for pensions and similar obligations (21) 6.9 9.2\nProvisions for mining obligations (22) 1,239.7 1,324.9\nOther provisions (22, 23) 141.5 127.6\nDeferred taxes (16) 324.1 7.3\nNon-current liabilities 2,427.4 2,177.1\nTrade payables (25) 316.1 301.2\nOther financial liabilities (19, 25) 141.8 98.1\nOther non-financial liabilities 57.9 48.4\nIncome tax liabilities 37.3 23.3\nProvisions (22, 24) 156.7 162.1\nCurrent liabilities 709.8 633.2\nEQUITY AND LIABILITIES 9,353.5 7,698.0\n1 Rounding differences may arise in figures.\nCONTENT TO THE SHAREHOLDERS K+S ON THE CAPITAL MARKET COMBINED MANAGEMENT\nREPORT\nREMUNERATION REPORT CONSOLIDATED FINANCIAL\nSTATEMENTS\n243 K+S 2025 ANNUAL REPORT"
+ }
+}

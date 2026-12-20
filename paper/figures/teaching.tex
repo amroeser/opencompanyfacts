@@ -1,0 +1,23 @@
+% Teaching scenario: a student's question, answered with the glossary and an explained, cited figure.
+% Screenshots: paper/tools/make_figure_shots.mjs (Siemens AG overview, fiscal year 2025).
+\begin{tikzpicture}[
+    font=\footnotesize,
+    shot/.style={inner sep=0pt, draw=black!35, line width=0.5pt},
+    num/.style={circle, fill=ofaccent, text=white, font=\scriptsize\bfseries, inner sep=1.2pt},
+    lab/.style={font=\scriptsize, text=black!75, align=left, anchor=north west},
+    arr/.style={-{Stealth[length=2mm]}, draw=ofaccent, line width=0.9pt},
+  ]
+  \node[draw=ofaccent, line width=0.8pt, rounded corners=6pt, fill=ofaccent!6, align=left, text width=38mm, inner sep=5pt,
+        anchor=north west] (q) at (0,0) {\textit{``Siemens reports a net income of 10.4 billion euros. Is this profit backed by cash?''}\\[3pt]
+        {\scriptsize a first-year student}};
+  \node[shot, anchor=north west] (g) at (46mm,0) {\includegraphics[width=44mm]{figures/shots/teach-glossary.png}};
+  \node[shot, anchor=north west] (e) at (97mm,0) {\includegraphics[width=50mm]{figures/shots/teach-explain.png}};
+  \node[num] at ([shift={(2.5mm,-2.5mm)}]g.north west) {1};
+  \node[num] at ([shift={(2.5mm,-2.5mm)}]e.north west) {2};
+  \draw[arr] (q.east) -- ([yshift=0mm]g.west |- q.east);
+  \draw[arr] ([yshift=-4mm]g.east) -- ([yshift=-4mm]e.west |- g.east);
+  \node[lab, text width=44mm] at ([yshift=-1.5mm]g.south west) {%
+    \textbf{Glossary} (English and German): what cash conversion means and how to read it.};
+  \node[lab, text width=50mm] at ([yshift=-1.5mm]e.south west) {%
+    \textbf{Explained figure:} 127.6\,\% for 2025, operating cash flow over net income, both inputs with their report page, so the student can check pages 43 and 45.};
+\end{tikzpicture}

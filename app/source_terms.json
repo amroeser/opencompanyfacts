@@ -1,0 +1,425 @@
+{
+ "_about": "Licence and conditions of every host Open Company Facts reads (app/source_targets.json targets, the regulation sources and the local model download). A key that starts with '.' covers every host that ends with it; an exact host wins. Checked by tests/api/test_source_inventory.py; docs/sources.md is generated from it by tools/source_inventory.py.",
+ "hosts": {
+  "www.sec.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://www.sec.gov/privacy#dissemination",
+   "conditions": "SEC fair access: declared User-Agent with a contact (SEC_USER_AGENT), at most 10 requests per second (app.sec_throttle keeps 5)"
+  },
+  "data.sec.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+   "conditions": "SEC fair access: declared User-Agent with a contact, at most 10 requests per second"
+  },
+  "api.bls.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://www.bls.gov/developers/termsOfService.htm",
+   "conditions": "API v2 with a free registration key for higher limits; cite BLS as the source"
+  },
+  "api.fdic.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://www.fdic.gov/about/website-policies",
+   "conditions": "BankFind API, no key"
+  },
+  "home.treasury.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://home.treasury.gov/subfooter/site-policies-and-notices",
+   "conditions": "daily par yield curve files"
+  },
+  "www.federalregister.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+   "conditions": "public API, no key; titles, dates and links are kept"
+  },
+  "api.gleif.org": {
+   "licence": "CC0 1.0",
+   "terms": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+   "conditions": "LEI reference data, free of charge, no key"
+  },
+  "mapping.gleif.org": {
+   "licence": "CC0 1.0",
+   "terms": "https://www.gleif.org/en/lei-data/lei-mapping/download-isin-to-lei-relationship-files",
+   "conditions": "ISIN-to-LEI relationship files"
+  },
+  "web.archive.org": {
+   "licence": "archived copies of the issuers' own publications (copyright of the issuer); Internet Archive terms of use",
+   "terms": "https://archive.org/about/terms",
+   "conditions": "CDX index and raw captures of report PDFs of known issuer hosts only, one request at a time, backoff on 503 and 504; robots.txt: none (404); treated like an issuer document (figures only, no text in exports)"
+  },
+  "www.wikidata.org": {
+   "licence": "CC0 1.0 (structured data)",
+   "terms": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+   "conditions": "Wikimedia User-Agent policy: descriptive User-Agent with a contact"
+  },
+  "dumps.wikimedia.org": {
+   "licence": "CC0 1.0 (Wikidata dump)",
+   "terms": "https://dumps.wikimedia.org/legal.html",
+   "conditions": "one download of the weekly JSON dump, no parallel connections"
+  },
+  "en.wikipedia.org": {
+   "licence": "CC BY-SA 4.0 (text)",
+   "terms": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+   "conditions": "index member lists only; articles are linked, not copied"
+  },
+  "de.wikipedia.org": {
+   "licence": "CC BY-SA 4.0 (text)",
+   "terms": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+   "conditions": "index member lists only; articles are linked, not copied"
+  },
+  "commons.wikimedia.org": {
+   "licence": "licence of each file (mostly CC BY-SA, CC BY or public domain)",
+   "terms": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+   "conditions": "logos and pictures are shown with author and licence of the file page"
+  },
+  "upload.wikimedia.org": {
+   "licence": "licence of each file (see its Commons page)",
+   "terms": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+   "conditions": "file downloads of the logos named on Wikidata; attribution from the Commons file page"
+  },
+  "thumb.wikimedia.org": {
+   "licence": "licence of each file (see its Commons page)",
+   "terms": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+   "conditions": "thumbnails of the same files"
+  },
+  "api.worldbank.org": {
+   "licence": "CC BY 4.0",
+   "terms": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+   "conditions": "World Development Indicators via the public API; cite the World Bank"
+  },
+  "api.imf.org": {
+   "licence": "IMF terms: free use of data with attribution",
+   "terms": "https://www.imf.org/en/About/copyright-and-terms",
+   "conditions": "World Economic Outlook series; cite the IMF"
+  },
+  "sdmx.oecd.org": {
+   "licence": "CC BY 4.0",
+   "terms": "https://www.oecd.org/en/about/terms-conditions.html",
+   "conditions": "SDMX API; cite the OECD"
+  },
+  "stats.bis.org": {
+   "licence": "BIS terms: free use with attribution",
+   "terms": "https://www.bis.org/terms_conditions.htm",
+   "conditions": "policy-rate series; cite the BIS"
+  },
+  "www.bis.org": {
+   "licence": "BIS terms: free use with attribution",
+   "terms": "https://www.bis.org/terms_conditions.htm",
+   "conditions": "publication feeds; titles and links are kept"
+  },
+  "data-api.ecb.europa.eu": {
+   "licence": "ECB reuse policy: free use with attribution",
+   "terms": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html",
+   "conditions": "statistical data warehouse API; cite the ECB"
+  },
+  "www.ecb.europa.eu": {
+   "licence": "ECB reuse policy: free use with attribution",
+   "terms": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html",
+   "conditions": "press feed; titles and links are kept"
+  },
+  "www.bankingsupervision.europa.eu": {
+   "licence": "ECB reuse policy: free use with attribution",
+   "terms": "https://www.bankingsupervision.europa.eu/home/disclaimer/html/index.en.html",
+   "conditions": "press feed; titles and links are kept"
+  },
+  "api.statistiken.bundesbank.de": {
+   "licence": "Bundesbank terms: free use with attribution",
+   "terms": "https://www.bundesbank.de/en/homepage/terms-of-use",
+   "conditions": "SDMX API, term structures; cite the Deutsche Bundesbank"
+  },
+  "www.bundesbank.de": {
+   "licence": "Bundesbank terms: free use with attribution",
+   "terms": "https://www.bundesbank.de/en/homepage/terms-of-use",
+   "conditions": "news feed; titles and links are kept"
+  },
+  ".europa.eu": {
+   "licence": "EU reuse policy (Commission Decision 2011/833/EU, CC BY 4.0) or the agency's own legal notice",
+   "terms": "https://commission.europa.eu/legal-notice_en",
+   "conditions": "titles, dates and links of publications, register records; cite the institution"
+  },
+  "eur-lex.europa.eu": {
+   "licence": "EU reuse policy (Commission Decision 2011/833/EU)",
+   "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+   "conditions": "Official Journal feed; titles and links are kept"
+  },
+  "registers.esma.europa.eu": {
+   "licence": "ESMA legal notice: reuse with attribution",
+   "terms": "https://www.esma.europa.eu/legal-notice",
+   "conditions": "FIRDS and other registers via the public Solr API"
+  },
+  "filings.xbrl.org": {
+   "licence": "issuers' own publications; index by XBRL International",
+   "terms": "https://filings.xbrl.org/docs/about",
+   "conditions": "polite crawling: one request at a time with pauses (app.ingest_esef)"
+  },
+  "api.company-information.service.gov.uk": {
+   "licence": "Open Government Licence v3.0 (Crown copyright)",
+   "terms": "https://developer.company-information.service.gov.uk/",
+   "conditions": "API key of this instance; 600 requests per 5 minutes"
+  },
+  "document-api.company-information.service.gov.uk": {
+   "licence": "Open Government Licence v3.0 (Crown copyright)",
+   "terms": "https://developer.company-information.service.gov.uk/",
+   "conditions": "API key of this instance; accounts documents"
+  },
+  "www.fca.org.uk": {
+   "licence": "FCA terms of use",
+   "terms": "https://www.fca.org.uk/legal",
+   "conditions": "published short-position file"
+  },
+  "api.edinet-fsa.go.jp": {
+   "licence": "Public Data License 1.0 (compatible with CC BY 4.0)",
+   "terms": "https://disclosure2dl.edinet-fsa.go.jp/guide/static/disclosure/WZEK0110.html",
+   "conditions": "API key of this instance; credit \"Source: EDINET\""
+  },
+  "opendart.fss.or.kr": {
+   "licence": "OpenDART terms of use",
+   "terms": "https://opendart.fss.or.kr/intro/terms.do",
+   "conditions": "API key of this instance; daily request quota"
+  },
+  "www.afm.nl": {
+   "licence": "AFM public registers",
+   "terms": "https://www.afm.nl/en/over-de-afm/disclaimer",
+   "conditions": "register exports of issuer notices"
+  },
+  "www.data.gouv.fr": {
+   "licence": "Licence Ouverte / Etalab 2.0",
+   "terms": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+   "conditions": "AMF short-position data set"
+  },
+  "amf.s3.sbg.io.cloud.ovh.net": {
+   "licence": "Licence Ouverte / Etalab 2.0 (file of the data.gouv.fr data set)",
+   "terms": "https://www.data.gouv.fr/",
+   "conditions": "the file the data set points to"
+  },
+  "www.cssf.lu": {
+   "licence": "CSSF legal notice",
+   "terms": "https://www.cssf.lu/en/legal-notice/",
+   "conditions": "publication feed; titles and links are kept"
+  },
+  "www.bundesfinanzministerium.de": {
+   "licence": "BMF terms of use",
+   "terms": "https://www.bundesfinanzministerium.de/Web/EN/Service/Imprint/imprint.html",
+   "conditions": "press feed; titles and links are kept"
+  },
+  "www.recht.bund.de": {
+   "licence": "official works, no copyright (§ 5 UrhG)",
+   "terms": "https://www.recht.bund.de/de/impressum/impressum_node.html",
+   "conditions": "Federal Law Gazette entries; titles and links are kept"
+  },
+  "search.dip.bundestag.de": {
+   "licence": "DIP terms: free use",
+   "terms": "https://dip.bundestag.de/%C3%BCber-dip/hilfe/api",
+   "conditions": "DIP API with the public key; legislative procedures"
+  },
+  "www.efrag.org": {
+   "licence": "EFRAG terms of use",
+   "terms": "https://www.efrag.org/en/legal-notice",
+   "conditions": "news; titles and links are kept"
+  },
+  "www.ifrs.org": {
+   "licence": "IFRS Foundation terms of use",
+   "terms": "https://www.ifrs.org/legal/",
+   "conditions": "news; titles and links are kept"
+  },
+  "www.iosco.org": {
+   "licence": "IOSCO terms of use",
+   "terms": "https://www.iosco.org/",
+   "conditions": "media releases; titles and links are kept"
+  },
+  "www.fsb.org": {
+   "licence": "FSB terms of use",
+   "terms": "https://www.fsb.org/terms-and-conditions/",
+   "conditions": "publications; titles and links are kept"
+  },
+  "api.openfigi.com": {
+   "licence": "OpenFIGI terms; FIGI identifiers are free to use (OMG standard)",
+   "terms": "https://www.openfigi.com/docs/terms-of-service",
+   "conditions": "mapping API, optional key for higher limits"
+  },
+  "api.gdeltproject.org": {
+   "licence": "GDELT: open data with citation",
+   "terms": "https://www.gdeltproject.org/about.html#termsofuse",
+   "conditions": "DOC 2.0 API; headlines and links only"
+  },
+  "oaipmh.arxiv.org": {
+   "licence": "CC0 1.0 (metadata)",
+   "terms": "https://info.arxiv.org/help/oa/index.html",
+   "conditions": "OAI-PMH harvesting with the published delays; titles and abstracts metadata only"
+  },
+  "oauth.reddit.com": {
+   "licence": "Reddit Data API terms",
+   "terms": "https://www.redditinc.com/policies/data-api-terms",
+   "conditions": "OAuth key of this instance; counts and links, no post text is republished"
+  },
+  "pages.stern.nyu.edu": {
+   "licence": "academic data set (A. Damodaran), free with citation",
+   "terms": "https://pages.stern.nyu.edu/~adamodar/",
+   "conditions": "country risk premium table, cited by name"
+  },
+  "mba.tuck.dartmouth.edu": {
+   "licence": "academic data set (K. French data library), free with citation",
+   "terms": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+   "conditions": "factor return files, cited by name"
+  },
+  "www.hauptversammlung.de": {
+   "licence": "site terms of use",
+   "terms": "https://www.hauptversammlung.de/",
+   "conditions": "links to issuers' AGM documents are followed; the documents are mandatory publications"
+  },
+  "api.factset.com": {
+   "licence": "licensed (FactSet subscription of this instance)",
+   "terms": "https://developer.factset.com/",
+   "conditions": "values shown on this instance only, cached for a day, never exported"
+  },
+  "financialmodelingprep.com": {
+   "licence": "licensed (FMP plan of this instance)",
+   "terms": "https://site.financialmodelingprep.com/terms-of-service",
+   "conditions": "values shown on this instance only, cached for a day, never exported"
+  },
+  "finnhub.io": {
+   "licence": "licensed (Finnhub plan of this instance)",
+   "terms": "https://finnhub.io/terms-of-service",
+   "conditions": "values shown on this instance only, cached for a day, never exported"
+  },
+  "api.twelvedata.com": {
+   "licence": "licensed (Twelve Data plan of this instance)",
+   "terms": "https://twelvedata.com/terms",
+   "conditions": "prices shown on this instance; not part of the bulk export"
+  },
+  "huggingface.co": {
+   "licence": "Apache-2.0 (Qwen3-4B-Instruct-2507 weights, GGUF conversion by unsloth)",
+   "terms": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+   "conditions": "one pinned download (revision fixed in app.trends.local_llm) for the local model of the trend radar; nothing is sent to the host"
+  },
+  "arstechnica.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.condenast.com/user-agreement",
+   "conditions": "RSS feed of Ars Technica: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "feeds.bbci.co.uk": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.bbc.co.uk/usingthebbc/terms",
+   "conditions": "RSS feed of BBC News: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "spectrum.ieee.org": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.ieee.org/about/help/site-terms-conditions.html",
+   "conditions": "RSS feed of IEEE Spectrum: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "t3n.de": {
+   "licence": "publisher's copyright",
+   "terms": "https://t3n.de/agb/",
+   "conditions": "RSS feed of t3n: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "techcrunch.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+   "conditions": "RSS feed of TechCrunch: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.cnbc.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.versantprivacy.com/terms",
+   "conditions": "RSS feed of CNBC: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.engadget.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+   "conditions": "RSS feed of Engadget: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.golem.de": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.golem.de/sonstiges/agb.html",
+   "conditions": "RSS feed of Golem.de: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.handelsblatt.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.handelsblatt.com/agb/",
+   "conditions": "RSS feed of Handelsblatt: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.heise.de": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.heise.de/Nutzungsbedingungen-4458185.html",
+   "conditions": "RSS feed of heise online: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.technologyreview.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.technologyreview.com/terms-of-service/",
+   "conditions": "RSS feed of MIT Technology Review: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.theguardian.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.theguardian.com/help/terms-of-service",
+   "conditions": "RSS feed of The Guardian: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.theverge.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.voxmedia.com/legal/terms-of-use",
+   "conditions": "RSS feed of The Verge: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.wired.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.condenast.com/user-agreement",
+   "conditions": "RSS feed of WIRED: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "www.zdnet.com": {
+   "licence": "publisher's copyright",
+   "terms": "https://www.ziffdavis.com/terms-of-use",
+   "conditions": "RSS feed of ZDNET: headline, link and date are kept for trend signals; no article text is stored or shown"
+  },
+  "api.coinpaprika.com": {
+   "licence": "CoinPaprika API free plan: attribution required (\"Data: CoinPaprika\")",
+   "terms": "https://coinpaprika.com/terms-of-use/",
+   "conditions": "no key, about 20,000 calls a month, a year of daily history; closes shown with the attribution, never exported; robots.txt: none (404)"
+  },
+  "api.coingecko.com": {
+   "licence": "CoinGecko API terms (demo plan, attribution required)",
+   "terms": "https://www.coingecko.com/en/api_terms",
+   "conditions": "fallback only with COINGECKO_API_KEY; robots.txt disallows /api/v3, so app.robots_gate refuses every request until the operator records a decision in app/robots_exceptions.json (none recorded: off)"
+  },
+  "gamma-api.polymarket.com": {
+   "licence": "Polymarket terms of use; public market data",
+   "terms": "https://polymarket.com/tos",
+   "conditions": "documented public API, no key; robots.txt: none (404); prices shown with a link to the market, never exported"
+  },
+  "api.elections.kalshi.com": {
+   "licence": "Kalshi terms of service; public market data",
+   "terms": "https://kalshi.com/regulatory/terms",
+   "conditions": "documented public market-data API, no key; robots.txt: none (404); prices shown with a link to the market, never exported"
+  },
+  "publicreporting.cftc.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://www.cftc.gov/WebPolicy/index.htm",
+   "conditions": "Commitments of Traders via the Socrata API, weekly; exported (cot_markets, cot_positions)"
+  },
+  "sanctionslistservice.ofac.treas.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://ofac.treasury.gov/sanctions-list-service",
+   "conditions": "SDN and consolidated list files, daily; redirects to a signed file on Treasury's S3 bucket; never exported"
+  },
+  "data.trade.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://www.trade.gov/consolidated-screening-list",
+   "conditions": "Consolidated Screening List (CSV) without its Treasury lists, daily; never exported"
+  },
+  "sanctionslist.fcdo.gov.uk": {
+   "licence": "Open Government Licence v3.0",
+   "terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "conditions": "UK Sanctions List (XML), daily; attribution to the FCDO; never exported"
+  },
+  "scsanctions.un.org": {
+   "licence": "United Nations terms of use (reuse terms for this project not settled)",
+   "terms": "https://www.un.org/en/about-us/terms-of-use",
+   "conditions": "UN Security Council Consolidated List; OFF by default: read only when SANCTIONS_LISTS names un_sc; redirects to a signed file on Azure blob storage; never exported"
+  },
+  "api.usaspending.gov": {
+   "licence": "US federal government work, public domain",
+   "terms": "https://www.usaspending.gov/about",
+   "conditions": "documented API, no key, one request per second; no robots.txt on the API host"
+  },
+  "api.sam.gov": {
+   "licence": "US federal government data; SAM.gov terms of use",
+   "terms": "https://sam.gov/content/about/terms-of-use",
+   "conditions": "optional, only with SAM_GOV_API_KEY (personal key: 10 requests a day); ultimate parent of US recipients"
+  }
+ }
+}

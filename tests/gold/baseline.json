@@ -1,0 +1,112 @@
+{
+ "tolerance": 0.02,
+ "extractors": {
+  "financials_pdf": {
+   "method": "pdf-text-2026.12 / locator v2.13",
+   "corpus_sha256": "4aa5d186258958ceed9fa1968ebd3d0a0b10f16b6f5f8d9ed7e87524ab7af5f8",
+   "cases": 76,
+   "tp": 46,
+   "fp": 0,
+   "fn": 97,
+   "precision": 1.0,
+   "recall": 0.3217,
+   "f1": 0.4868,
+   "strata": {
+    "pdf-text-de": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 2,
+     "precision": 1.0,
+     "recall": 0.8333,
+     "f1": 0.9091
+    },
+    "pdf-text-en": {
+     "tp": 34,
+     "fp": 0,
+     "fn": 13,
+     "precision": 1.0,
+     "recall": 0.7234,
+     "f1": 0.8395
+    },
+    "sec-10k-markdown": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 82,
+     "precision": 1.0,
+     "recall": 0.0238,
+     "f1": 0.0465
+    }
+   }
+  },
+  "verify_figures": {
+   "method": "a3cc9112f434",
+   "corpus_sha256": "4aa5d186258958ceed9fa1968ebd3d0a0b10f16b6f5f8d9ed7e87524ab7af5f8",
+   "cases": 193,
+   "tp": 40,
+   "fp": 15,
+   "fn": 27,
+   "precision": 0.7273,
+   "recall": 0.597,
+   "f1": 0.6557,
+   "strata": {
+    "pdf-text-de": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.875,
+     "f1": 0.9333
+    },
+    "pdf-text-en": {
+     "tp": 15,
+     "fp": 2,
+     "fn": 1,
+     "precision": 0.8824,
+     "recall": 0.9375,
+     "f1": 0.9091
+    },
+    "sec-10k-markdown": {
+     "tp": 18,
+     "fp": 13,
+     "fn": 25,
+     "precision": 0.5806,
+     "recall": 0.4186,
+     "f1": 0.4865
+    }
+   }
+  },
+  "guidance": {
+   "method": "guidance-rules-1.0",
+   "corpus_sha256": "4765ddcdd3e195a967e2cb0469f5edec83e0bfb5c6f13e5180f6249a01fd8f8d",
+   "cases": 15,
+   "tp": 8,
+   "fp": 14,
+   "fn": 20,
+   "precision": 0.3636,
+   "recall": 0.2857,
+   "f1": 0.32
+  },
+  "esg": {
+   "method": "bde189a82078",
+   "corpus_sha256": "c1e9586dd98a419629d3e620ef9457a965e0a5b35aff5eaf656f1b3b79a95356",
+   "cases": 15,
+   "tp": 14,
+   "fp": 1,
+   "fn": 22,
+   "precision": 0.9333,
+   "recall": 0.3889,
+   "f1": 0.549
+  },
+  "supply_chain": {
+   "method": "rules-1.0",
+   "corpus_sha256": "047f325a0545e68c6e143ed56166a603bac6f929a0ea6cca7da6e46697f58902",
+   "cases": 16,
+   "tp": 0,
+   "fp": 0,
+   "fn": 37,
+   "precision": 1.0,
+   "recall": 0.0,
+   "f1": 0.0
+  }
+ }
+}
